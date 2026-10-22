@@ -947,7 +947,7 @@ def delete_property(request, property_id):
 
 # Your existing view stays the same
 @login_required
-@admin_required
+@admin_or_secretary_required
 def property_sales_list(request):
     """View to list all property sales"""
     sales = PropertySale.objects.exclude(id__isnull=True).select_related(
