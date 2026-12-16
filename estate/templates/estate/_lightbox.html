@@ -1,0 +1,26 @@
+<div id="vcpLightbox" style="display:none;position:fixed;inset:0;background:rgba(5,12,30,.94);z-index:99999;align-items:center;justify-content:center">
+  <button type="button" data-act="close" aria-label="Close" style="position:absolute;top:18px;right:24px;background:none;border:0;color:#fff;font-size:38px;line-height:1;cursor:pointer">&times;</button>
+  <button type="button" data-act="prev" aria-label="Previous" style="position:absolute;left:18px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer">&#8249;</button>
+  <button type="button" data-act="next" aria-label="Next" style="position:absolute;right:18px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer">&#8250;</button>
+  <img src="" alt="" style="max-width:92vw;max-height:88vh;border-radius:8px;box-shadow:0 20px 70px rgba(0,0,0,.6)">
+  <div id="vcpLbCount" style="position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cbd5e8;font-size:14px"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var box = document.getElementById('vcpLightbox'), img = box.querySelector('img'), cnt = document.getElementById('vcpLbCount');
+  var links = Array.prototype.slice.call(document.querySelectorAll('a[data-lightbox]')), cur = 0;
+  function show(i) { cur = (i + links.length) % links.length; img.src = links[cur].href; cnt.textContent = (cur + 1) + ' / ' + links.length; box.style.display = 'flex'; }
+  function hide() { box.style.display = 'none'; img.src = ''; }
+  links.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); show(i); }); });
+  box.addEventListener('click', function (e) {
+    var act = e.target.getAttribute('data-act');
+    if (act === 'prev') show(cur - 1); else if (act === 'next') show(cur + 1); else if (act === 'close' || e.target === box) hide();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (box.style.display === 'none') return;
+    if (e.key === 'Escape') hide(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  var t0; box.addEventListener('touchstart', function (e) { t0 = e.touches[0].clientX; });
+  box.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - t0; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
+});
+</script>

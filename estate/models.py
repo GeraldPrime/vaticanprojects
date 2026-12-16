@@ -920,3 +920,97 @@ class SecretaryAdmin(models.Model):
         
     def __str__(self):
         return f"{self.full_name} - {self.email}"
+
+
+# ==============================================================================
+# CMS: EDITABLE ESTATES AND SITE PAGES (managed from the admin dashboard)
+# ==============================================================================
+
+class Estate(models.Model):
+    """An estate shown on the public website. Fully editable from the dashboard."""
+
+    name = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=220, unique=True, blank=True)
+    location = models.CharField(max_length=200, blank=True)
+    summary = models.CharField(
+        max_length=300, blank=True,
+        help_text="Short line shown on the estate card",
+    )
+    content = models.TextField(blank=True, help_text="Rich text write-up (HTML)")
+    price = models.CharField(
+        max_length=200, blank=True,
+        help_text="Free text, e.g. 'From N2,500,000 per plot'",
+    )
+    video_url = models.URLField(blank=True, help_text="YouTube or Vimeo link")
+    video_file = models.FileField(upload_to='estates/videos/', blank=True, null=True)
+    cover_image = models.ImageField(upload_to='estates/covers/', blank=True, null=True)
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['order', 'name']
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            from django.utils.text import slugify
+            base = slugify(self.name) or 'estate'
+            slug, n = base, 2
+            while Estate.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base}-{n}"
+                n += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
+
+    @property
+    def video_embed_url(self):
+        """Turn a YouTube/Vimeo watch link into an embeddable URL."""
+        import re
+        url = self.video_url or ''
+        m = re.search(r'(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})', url)
+        if m:
+            return f"https://www.youtube.com/embed/{m.group(1)}"
+        m = re.search(r'vimeo\.com/(\d+)', url)
+        if m:
+            return f"https://player.vimeo.com/video/{m.group(1)}"
+        return ''
+
+
+class EstateMedia(models.Model):
+    """A picture or flyer belonging to an estate."""
+
+    KIND_CHOICES = [('image', 'Picture'), ('flyer', 'Flyer')]
+
+    estate = models.ForeignKey(Estate, on_delete=models.CASCADE, related_name='media')
+    kind = models.CharField(max_length=10, choices=KIND_CHOICES, default='image')
+    file = models.FileField(upload_to='estates/media/')
+    caption = models.CharField(max_length=200, blank=True)
+    order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return f"{self.estate.name} - {self.get_kind_display()}"
+
+    @property
+    def is_pdf(self):
+        return self.file.name.lower().endswith('.pdf')
+
+
+class SitePage(models.Model):
+    """A simple editable content page (e.g. Vigor Partnership)."""
+
+    slug = models.SlugField(max_length=100, unique=True)
+    title = models.CharField(max_length=200)
+    content = models.TextField(blank=True, help_text="Rich text (HTML)")
+    is_active = models.BooleanField(default=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.title

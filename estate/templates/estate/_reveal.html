@@ -1,0 +1,12 @@
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || location.search.indexOf('noanim') > -1) {
+    els.forEach(function (e) { e.classList.add('in'); e.style.transition = 'none'; }); return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(function (e) { io.observe(e); });
+});
+</script>

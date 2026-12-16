@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from . import cms_views
 
 
 from django.conf import settings
@@ -15,7 +16,19 @@ urlpatterns = [
     path('home/', views.home, name='home'),
     path('about/', views.about, name='about'),
     path('buildingprojects/', views.buildingprojects, name='buildingprojects'),
-    path('estates/', views.estates, name='estates'),
+    path('estates/', cms_views.estates_public, name='estates'),
+    path('estates/<slug:slug>/', cms_views.estate_detail, name='estate_detail'),
+    path('page/<slug:slug>/', cms_views.site_page, name='site_page'),
+    path('vigor-partnership/', cms_views.site_page, {'slug': 'vigor-partnership'}, name='vigor_partnership'),
+    # Dashboard: editable estates and pages
+    path('user/estates-manage/', cms_views.estates_manage, name='estates_manage'),
+    path('user/estates-manage/new/', cms_views.estate_create, name='estate_create'),
+    path('user/estates-manage/<int:estate_id>/', cms_views.estate_edit, name='estate_edit'),
+    path('user/estates-manage/<int:estate_id>/delete/', cms_views.estate_delete, name='estate_delete'),
+    path('user/estates-manage/<int:estate_id>/toggle/', cms_views.estate_toggle, name='estate_toggle'),
+    path('user/estates-manage/media/<int:media_id>/delete/', cms_views.estate_media_delete, name='estate_media_delete'),
+    path('user/pages/<slug:slug>/', cms_views.page_edit, name='page_edit'),
+    path('user/editor-upload/', cms_views.editor_upload, name='editor_upload'),
     path('downloadables/', views.downloadables, name='downloadables'),
     path('contact/', views.contact, name='contact'),
     path('realtors-check/', views.realtors_check, name='realtors_check'),

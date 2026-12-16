@@ -1,0 +1,27 @@
+<style>
+  /* Shared clean/modern system: flat colour, one accent, big type, lots of space */
+  :root { --ink:#111827; --muted:#5d6472; --line:#e4e2dc; --paper:#faf9f6; --navy:#0b2a6f; --brass:#a9822f; }
+  .m { color: var(--ink); font-family: inherit; }
+  .m *, .m *::before, .m *::after { box-sizing: border-box; }
+  .m a { text-decoration: none; }
+  .m .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+  @media (min-width: 992px) { .m .wrap { padding-left: 90px; padding-right: 90px; } }
+  .m-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); }
+  .m-h1 { font-size: clamp(42px, 7vw, 92px); font-weight: 600; line-height: 1.02; letter-spacing: -.03em; color: #fff; margin: 14px 0 0; }
+  .m-h2 { font-size: clamp(30px, 4vw, 52px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; color: var(--ink); margin: 0 0 22px; }
+  .m-lead { font-size: 18px; line-height: 1.75; color: var(--muted); }
+  .m-hero { position: relative; display: flex; align-items: flex-end; color: #fff; background: #1b2230 center/cover no-repeat; min-height: min(78vh, 700px); padding: 150px 0 70px; }
+  .m-hero::before { content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(8,12,22,.55) 0%, rgba(8,12,22,.5) 40%, rgba(8,12,22,.82) 100%); }
+  .m-hero > .wrap { position: relative; width: 100%; }
+  .m-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 2px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border: 1px solid transparent; transition: background .2s, color .2s, border-color .2s; cursor: pointer; }
+  .m-btn.solid { background: var(--navy); color: #fff; }
+  .m-btn.solid:hover { background: #081f52; color:#fff; }
+  .m-btn.light { background: #fff; color: var(--ink); } .m-btn.light:hover { background: var(--paper); color: var(--ink); }
+  .m-btn.ghost { border-color: rgba(255,255,255,.65); color: #fff; } .m-btn.ghost:hover { background: #fff; color: var(--ink); }
+  .m-btn.outline { border-color: var(--ink); color: var(--ink); } .m-btn.outline:hover { background: var(--ink); color: #fff; }
+  .m-sec { padding: 110px 0; } .m-sec.paper { background: var(--paper); }
+  @media (max-width: 767px) { .m-sec { padding: 72px 0; } }
+  .rv { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; } .rv.in { opacity: 1; transform: none; }
+  .rv.d1 { transition-delay: .1s; } .rv.d2 { transition-delay: .2s; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+</style>

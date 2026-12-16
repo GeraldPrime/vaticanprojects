@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zxx">
     {% load static %}
+    {% load estate_nav %}{% get_nav_estates as nav_estates %}
 
   <head>
     <!-- Required meta tags -->
@@ -13,7 +14,7 @@
     />
 
     <!-- Title -->
-    <title>Vatican Gardens Projects || Home</title>
+    <title>Vatican City Properties Ltd || Your investment house</title>
     <!-- Favicon Icon -->
     <link
       rel="shortcut icon"
@@ -293,6 +294,23 @@
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script> -->
     
     
+    <style>
+      /* 9-item menu: keep each label on one line on desktop */
+      @media only screen and (min-width: 992px) {
+        .main-menu .navbar-collapse > ul > li > a { white-space: nowrap; font-size: 12px; }
+        .main-menu .navbar-collapse > ul > li { padding-left: 6px !important; padding-right: 6px !important; }
+        .main-header .logo img { height: 70px !important; }
+      }
+      @media only screen and (min-width: 1200px) {
+        .main-menu .navbar-collapse > ul > li > a { font-size: 13px; }
+        .main-menu .navbar-collapse > ul > li { padding-left: 9px !important; padding-right: 9px !important; }
+        .main-header .logo img { height: 85px !important; }
+      }
+      @media only screen and (min-width: 1400px) {
+        .main-menu .navbar-collapse > ul > li > a { font-size: 14px; }
+        .main-menu .navbar-collapse > ul > li { padding-left: 11px !important; padding-right: 11px !important; }
+      }
+    </style>
     {% block style %}
         
     {% endblock style %}
@@ -351,11 +369,12 @@
                       style="
                         height: 85px;
                         background-color: white;
-                        border-radius: 50%;
+                        border-radius: 8px;
+                        padding: 3px;
                       "
-                      src="/static/estate/images/anew/vatican_logo.png"
-                      alt="Logo"
-                      title="Logo"
+                      src="/static/estate/images/anew/vcp_logo.png"
+                      alt="Vatican City Properties Ltd"
+                      title="Vatican City Properties Ltd"
                   /></a>
                 </div>
               </div>
@@ -370,9 +389,10 @@
                           style="
                             height: 60px;
                             background-color: white;
-                            border-radius: 50%;
+                            border-radius: 8px;
+                            padding: 2px;
                           "
-                          src="/static/estate/images/anew/vatican_logo.png"
+                          src="/static/estate/images/anew/vcp_logo.png"
                           alt="Logo"
                           title="Logo"
                         />
@@ -398,42 +418,35 @@
                         <a href="{% url 'home' %}">Home</a>
                         <ul></ul>
                       </li>
-                      <li><a href="{% url 'about' %}">About Us</a></li>
+                      <li><a href="{% url 'about' %}">About</a></li>
 
                       <li class="dropdown">
-                        <a href="#">Properties</a>
+                        <a href="{% url 'estates' %}">Our Estates</a>
                         <ul>
-                          <li><a href="{% url 'estates' %}">Our Estates</a></li>
-                          <li>
-                            <a href="{% url 'buildingprojects' %}"
-                              >Building Projects</a
-                            >
-                          </li>
-                          <li><a href="{% url 'ishiagu' %}">Ishiagu New Market Shops</a></li>
+                          {% for nav_estate in nav_estates %}
+                          <li><a href="{% url 'estate_detail' nav_estate.slug %}">{{ nav_estate.name }}</a></li>
+                          {% endfor %}
                         </ul>
                       </li>
 
-                      <li><a href="{% url 'downloadables' %}">Downloadables</a></li>
+                      <li><a href="{% url 'vigor_partnership' %}">Vigor Partnership</a></li>
 
-                      <li><a href="{% url 'contact' %}">Contact us</a></li>
+                      <li><a href="{% url 'downloadables' %}">Downloads</a></li>
 
                       <li><a href="{% url 'gallery' %}">Gallery</a></li>
 
-                      <li><a href="{% url 'realtors_check' %}">Realtors Check</a></li>
-                      <!-- https://vaticanprojects.com/realtors -->
-                      
-                      <!-- Mobile-only registration button -->
-                      <li class="mobile-register-btn" style="display: none;">
-                        <a href="{% url 'realtor_register' %}" class="theme-btn style-three">
-                          Realtors Registration <i class="far fa-user-plus"></i>
-                        </a>
-                      </li>
+                      <li><a href="{% url 'realtors_check' %}">Check Realtor</a></li>
+
+                      <li><a href="{% url 'realtor_register' %}">Register Realtors</a></li>
+
+                      <li><a href="{% url 'contact' %}">Contact Us</a></li>
                     </ul>
                   </div>
                 </nav>
                 <!-- Main Menu End-->
               </div>
 
+              {% comment %}Register Realtors is now in the main menu
               <div class="menu-btns">
                 <a
                   href="{% url 'realtor_register' %}"
@@ -441,6 +454,7 @@
                   >Realtors Registeration <i class="far fa-user-plus"></i
                 ></a>
               </div>
+              {% endcomment %}
             </div>
           </div>
         </div>
@@ -504,9 +518,9 @@
                 <div class="footer-logo mb-50 text-center text-md-start">
                   <a
                     ><img
-                      style="height: 85px"
-                      src="/static/estate/images/anew/vatican_logo_square.png"
-                      alt="Logo"
+                      style="height: 95px; background-color: white; border-radius: 8px; padding: 3px"
+                      src="/static/estate/images/anew/vcp_logo.png"
+                      alt="Vatican City Properties Ltd"
                   /></a>
                 </div>
               </div>

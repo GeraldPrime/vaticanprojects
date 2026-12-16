@@ -1,0 +1,94 @@
+{% extends 'user/base.html' %}
+{% block title %}{% if estate %}Edit {{ estate.name }}{% else %}New Estate{% endif %}{% endblock title %}
+{% block body %}
+{% include 'user/_alerts.html' %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+      <div class="row"><div class="col-sm-12"><div class="page-title-box">
+        <div class="page-title-right"><ol class="breadcrumb m-0">
+          <li class="breadcrumb-item"><a href="{% url 'user' %}">Home</a></li>
+          <li class="breadcrumb-item"><a href="{% url 'estates_manage' %}">Estates</a></li>
+          <li class="breadcrumb-item active">{% if estate %}Edit{% else %}New{% endif %}</li>
+        </ol></div>
+        <h4 class="page-title">{% if estate %}Edit: {{ estate.name }}{% else %}Add Estate{% endif %}</h4>
+      </div></div></div>
+
+      <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="card"><div class="card-body">
+            <div class="mb-3"><label class="form-label">Estate name *</label>
+              <input type="text" name="name" class="form-control" required value="{{ estate.name|default:'' }}"></div>
+            <div class="row">
+              <div class="col-md-6 mb-3"><label class="form-label">Location</label>
+                <input type="text" name="location" class="form-control" value="{{ estate.location|default:'' }}"></div>
+              <div class="col-md-6 mb-3"><label class="form-label">Price</label>
+                <input type="text" name="price" class="form-control" placeholder="e.g. From N2,500,000 per plot" value="{{ estate.price|default:'' }}"></div>
+            </div>
+            <div class="mb-3"><label class="form-label">Short summary (shown on the estate card)</label>
+              <input type="text" name="summary" maxlength="300" class="form-control" value="{{ estate.summary|default:'' }}"></div>
+            <div class="mb-3"><label class="form-label">Write-up and other information</label>
+              <textarea name="content" class="rich-editor">{{ estate.content|default:'' }}</textarea></div>
+          </div></div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card"><div class="card-body">
+            <h5 class="mb-3">Publishing</h5>
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" name="is_active" id="is_active" {% if not estate or estate.is_active %}checked{% endif %}>
+              <label class="form-check-label" for="is_active">Visible on website</label></div>
+            <div class="mb-3"><label class="form-label">Display order</label>
+              <input type="number" min="0" name="order" class="form-control" value="{{ estate.order|default:0 }}"></div>
+            <button class="btn btn-primary w-100">Save</button>
+          </div></div>
+
+          <div class="card"><div class="card-body">
+            <h5 class="mb-3">Cover image</h5>
+            {% if estate.cover_image %}<img src="{{ estate.cover_image.url }}" class="img-fluid rounded mb-2" alt="">
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="remove_cover" id="rc"><label class="form-check-label" for="rc">Remove current cover</label></div>{% endif %}
+            <input type="file" name="cover_image" accept="image/*" class="form-control">
+          </div></div>
+
+          <div class="card"><div class="card-body">
+            <h5 class="mb-3">Video</h5>
+            <div class="mb-3"><label class="form-label">YouTube or Vimeo link</label>
+              <input type="url" name="video_url" class="form-control" value="{{ estate.video_url|default:'' }}"></div>
+            <label class="form-label">Or upload a video file</label>
+            {% if estate.video_file %}<p class="small mb-1">Current: {{ estate.video_file.name }}</p>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="remove_video_file" id="rv"><label class="form-check-label" for="rv">Remove uploaded video</label></div>{% endif %}
+            <input type="file" name="video_file" accept="video/*" class="form-control">
+            <small class="text-muted">For large videos a YouTube link is faster and lighter.</small>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="row"><div class="col-12"><div class="card"><div class="card-body">
+        <h5 class="mb-3">Pictures and flyers</h5>
+        <div class="row">
+          <div class="col-md-6 mb-3"><label class="form-label">Add pictures (you can select many)</label>
+            <input type="file" name="pictures" accept="image/*" multiple class="form-control"></div>
+          <div class="col-md-6 mb-3"><label class="form-label">Add flyers (images or PDF)</label>
+            <input type="file" name="flyers" accept="image/*,.pdf" multiple class="form-control"></div>
+        </div>
+        <p class="text-muted small">Files upload when you press Save.</p>
+        {% if estate and estate.media.all %}
+        <div class="row">
+          {% for m in estate.media.all %}
+          <div class="col-6 col-md-3 col-xl-2 mb-3 text-center">
+            {% if m.is_pdf %}<div class="border rounded p-4 mb-1"><i class="ri-file-pdf-line fs-1"></i></div>
+            {% else %}<img src="{{ m.file.url }}" class="img-fluid rounded mb-1" style="height:90px;object-fit:cover;width:100%" alt="">{% endif %}
+            <div class="small"><span class="badge bg-{% if m.kind == 'flyer' %}info{% else %}secondary{% endif %}">{{ m.get_kind_display }}</span></div>
+            <button type="submit" formaction="{% url 'estate_media_delete' m.id %}" formmethod="post" formnovalidate class="btn btn-sm btn-outline-danger mt-1" onclick="return confirm('Remove this file?');">Remove</button>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div></div></div></div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock body %}
+{% block scripts %}{% include 'user/_rich_editor.html' %}{% endblock scripts %}
