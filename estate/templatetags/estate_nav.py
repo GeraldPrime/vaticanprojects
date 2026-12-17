@@ -13,3 +13,17 @@ def get_nav_estates():
     except Exception:
         # e.g. migrations not yet applied
         return []
+
+
+@register.simple_tag
+def hero_image(key):
+    """URL of the hero image for a page: the admin upload if there is one, else the built-in default."""
+    from estate.heroes import DEFAULTS
+    try:
+        from estate.models import PageHero
+        hero = PageHero.objects.filter(key=key).exclude(image="").exclude(image__isnull=True).first()
+        if hero and hero.image:
+            return hero.image.url
+    except Exception:
+        pass
+    return DEFAULTS.get(key, "")

@@ -14,7 +14,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 
 from .helper import admin_required
-from .models import Estate, EstateMedia, SitePage
+from .heroes import HERO_SLOTS, VALID_KEYS, DEFAULTS
+from .models import Estate, EstateMedia, SitePage, PageHero
 
 
 # ---------------------------------------------------------------- helpers
@@ -59,6 +60,30 @@ def site_page(request, slug):
     return render(request, template, {"page": page})
 
 
+# Pre-filled write-up for a NEW estate: the admin types over it and deletes what does not apply.
+ESTATE_STARTER = """<h2>Describe this estate in one headline</h2>
+<p>Write a short introduction here: where the estate is, who it is for, and what makes it a good investment.</p>
+<h3>Why buy here</h3>
+<ul>
+<li>First key feature (for example: gated entrance with security)</li>
+<li>Second key feature (for example: tarred roads and drainage)</li>
+<li>Third key feature</li>
+<li>Fourth key feature</li>
+</ul>
+<h3>Available plots</h3>
+<table>
+<tr><th>Plot size</th><th>Price</th><th>Payment plan</th></tr>
+<tr><td>Example: 300 sqm</td><td>Example: price</td><td>Example: 6 months</td></tr>
+<tr><td>Example: 450 sqm</td><td>Example: price</td><td>Example: 9 months</td></tr>
+</table>
+<h3>Documents</h3>
+<ol>
+<li>First document (for example: deed of assignment)</li>
+<li>Second document (for example: survey plan)</li>
+</ol>
+<p>Delete any section you do not need. Use the toolbar to add pictures, links or more headings.</p>"""
+
+
 # ---------------------------------------------------------------- dashboard: estates
 
 @login_required
@@ -70,6 +95,32 @@ def estates_manage(request):
     })
 
 
+MAX_ROWS = 30
+
+
+def _clean_list(values, max_len=200):
+    """Trim, drop blanks, cap the number and length of rows."""
+    out = []
+    for v in values:
+        v = (v or "").strip()[:max_len]
+        if v:
+            out.append(v)
+        if len(out) >= MAX_ROWS:
+            break
+    return out
+
+
+def _clean_plots(sizes, prices, plans):
+    rows = []
+    for a, b, c in zip(sizes, prices, plans):
+        row = {"size": (a or "").strip()[:80], "price": (b or "").strip()[:80], "plan": (c or "").strip()[:80]}
+        if row["size"] or row["price"] or row["plan"]:
+            rows.append(row)
+        if len(rows) >= MAX_ROWS:
+            break
+    return rows
+
+
 def _save_estate_from_post(request, estate):
     p = request.POST
     estate.name = p.get("name", "").strip()
@@ -78,6 +129,13 @@ def _save_estate_from_post(request, estate):
     estate.price = p.get("price", "").strip()
     estate.video_url = p.get("video_url", "").strip()
     estate.content = clean_html(p.get("content", ""))
+    estate.layout_mode = p.get("layout_mode") if p.get("layout_mode") in ("free", "guided") else "free"
+    estate.headline = p.get("headline", "").strip()[:200]
+    estate.intro = p.get("intro", "").strip()[:3000]
+    estate.features = _clean_list(p.getlist("features"))
+    estate.documents = _clean_list(p.getlist("documents"))
+    estate.points = _clean_list(p.getlist("points"), 120)
+    estate.plots = _clean_plots(p.getlist("plot_size"), p.getlist("plot_price"), p.getlist("plot_plan"))
     estate.is_active = "is_active" in p
     try:
         estate.order = int(p.get("order") or 0)
@@ -105,12 +163,15 @@ def estate_create(request):
     if request.method == "POST":
         if not request.POST.get("name", "").strip():
             messages.error(request, "Estate name is required.")
-            return render(request, "user/estate_form.html", {"estate": None})
+            return render(request, "user/estate_form.html", {
+                "estate": None,
+                "starter_content": request.POST.get("content", ""),
+            })
         estate = Estate()
         _save_estate_from_post(request, estate)
         messages.success(request, f"'{estate.name}' created.")
         return redirect("estate_edit", estate_id=estate.id)
-    return render(request, "user/estate_form.html", {"estate": None})
+    return render(request, "user/estate_form.html", {"estate": None, "starter_content": ESTATE_STARTER})
 
 
 @login_required
@@ -195,3 +256,69 @@ def editor_upload(request):
         return JsonResponse({"error": "Image must be under 10MB."}, status=400)
     name = default_storage.save(f"editor/{uuid.uuid4().hex}{ext}", f)
     return JsonResponse({"url": default_storage.url(name)})
+
+
+# ---------------------------------------------------------------- dashboard: hero images
+
+def _optimise_hero(upload):
+    """Shrink very large photos so pages stay fast; returns a ContentFile (JPEG)."""
+    from io import BytesIO
+    from django.core.files.base import ContentFile
+    from PIL import Image
+    img = Image.open(upload)
+    img = img.convert("RGB")
+    img.thumbnail((2400, 2400))
+    buf = BytesIO()
+    img.save(buf, "JPEG", quality=85, optimize=True, progressive=True)
+    return ContentFile(buf.getvalue())
+
+
+@login_required
+@admin_required
+def hero_images(request):
+    existing = {h.key: h for h in PageHero.objects.all()}
+    slots = []
+    for key, label, where, default in HERO_SLOTS:
+        h = existing.get(key)
+        has_custom = bool(h and h.image)
+        slots.append({
+            "key": key, "label": label, "where": where,
+            "custom": has_custom,
+            "url": h.image.url if has_custom else default,
+        })
+    return render(request, "user/hero_images.html", {"slots": slots})
+
+
+@login_required
+@admin_required
+@require_POST
+def hero_image_save(request, key):
+    if key not in VALID_KEYS:
+        messages.error(request, "Unknown page.")
+        return redirect("hero_images")
+    hero, _ = PageHero.objects.get_or_create(key=key)
+    if request.POST.get("reset"):
+        if hero.image:
+            hero.image.delete(save=False)
+        hero.image = None
+        hero.save()
+        messages.success(request, "Hero image reset to the default.")
+        return redirect("hero_images")
+    f = request.FILES.get("image")
+    if not f:
+        messages.error(request, "Please choose an image first.")
+        return redirect("hero_images")
+    ext = os.path.splitext(f.name)[1].lower()
+    if ext not in _ALLOWED_IMG:
+        messages.error(request, "Only jpg, png or webp images are allowed.")
+        return redirect("hero_images")
+    try:
+        data = _optimise_hero(f)
+    except Exception:
+        messages.error(request, "That file could not be read as an image.")
+        return redirect("hero_images")
+    if hero.image:
+        hero.image.delete(save=False)
+    hero.image.save(f"{key}-{uuid.uuid4().hex[:8]}.jpg", data, save=True)
+    messages.success(request, "Hero image updated.")
+    return redirect("hero_images")

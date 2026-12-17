@@ -1,5 +1,6 @@
 {% extends 'estate/base.html' %}
 
+{% load estate_nav %}
 {% block style %}
 {% include 'estate/_modern_css.html' %}
 <style>
@@ -40,7 +41,7 @@
 {% block body %}
 <div class="m">
 
-<section class="m-hero" style="background-image:url(/static/estate/images/anew/vigor/hero.jpg); min-height:min(92vh,780px)">
+<section class="m-hero" style="background-image:url({% hero_image 'vigor' %}); min-height:min(92vh,780px)">
   <div class="wrap"><div class="vg-hero-row">
     <div>
       <div class="m-eyebrow rv" style="color:#fff;opacity:.85">A Vatican City Properties Ltd initiative</div>

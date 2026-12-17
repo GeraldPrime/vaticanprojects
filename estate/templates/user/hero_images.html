@@ -1,0 +1,39 @@
+{% extends 'user/base.html' %}
+{% block title %}Hero Images{% endblock title %}
+{% block body %}
+{% include 'user/_alerts.html' %}
+<div class="content-page"><div class="content"><div class="container-fluid">
+  <div class="row"><div class="col-sm-12"><div class="page-title-box">
+    <div class="page-title-right"><ol class="breadcrumb m-0">
+      <li class="breadcrumb-item"><a href="{% url 'user' %}">Home</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'frontend_extras' %}">Frontend Extras</a></li>
+      <li class="breadcrumb-item active">Hero Images</li>
+    </ol></div>
+    <h4 class="page-title">Hero Images</h4>
+  </div></div></div>
+
+  <p class="text-muted mb-3">These are the big banner photos at the top of each page. Pick a wide, bright photo (landscape works best). Large photos are shrunk automatically so the site stays fast. Estate pages use the cover image you set on each estate; the "fallback" below is only for estates without one.</p>
+
+  <div class="row">
+    {% for s in slots %}
+    <div class="col-md-6 col-xl-4">
+      <div class="card">
+        <div style="height:190px;background:#e9edf3 url('{{ s.url }}') center/cover no-repeat;border-radius:.25rem .25rem 0 0"></div>
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="mb-1">{{ s.label }}</h5>
+            {% if s.custom %}<span class="badge bg-success">Custom</span>{% else %}<span class="badge bg-secondary">Default</span>{% endif %}
+          </div>
+          <p class="text-muted small mb-3">{{ s.where }}</p>
+          <form method="post" action="{% url 'hero_image_save' s.key %}" enctype="multipart/form-data">{% csrf_token %}
+            <input type="file" name="image" accept="image/*" class="form-control form-control-sm mb-2" required>
+            <button class="btn btn-primary btn-sm">Replace image</button>
+            {% if s.custom %}<button type="submit" name="reset" value="1" formnovalidate class="btn btn-outline-secondary btn-sm" onclick="return confirm('Go back to the default image?');">Reset to default</button>{% endif %}
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div></div></div>
+{% endblock body %}

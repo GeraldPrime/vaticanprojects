@@ -28,8 +28,81 @@
             </div>
             <div class="mb-3"><label class="form-label">Short summary (shown on the estate card)</label>
               <input type="text" name="summary" maxlength="300" class="form-control" value="{{ estate.summary|default:'' }}"></div>
-            <div class="mb-3"><label class="form-label">Write-up and other information</label>
-              <textarea name="content" class="rich-editor">{{ estate.content|default:'' }}</textarea></div>
+            <hr class="my-4">
+            {% with mode=estate.layout_mode|default:"guided" %}
+            <h5 class="mb-1">Estate details</h5>
+            <p class="text-muted small mb-3">Choose how you want to write this estate's page. You can switch at any time; nothing you typed is lost.</p>
+            <div class="row g-3 mb-4" role="radiogroup" aria-label="How to write the details">
+              <div class="col-md-6">
+                <label class="mode-card {% if mode == 'guided' %}active{% endif %}" for="mode_guided">
+                  <input type="radio" name="layout_mode" id="mode_guided" value="guided" {% if mode == 'guided' %}checked{% endif %}>
+                  <span class="t">Guided form <span class="badge bg-success ms-1">Recommended</span></span>
+                  <span class="d">Fill in simple boxes: headline, features, plots and prices, documents. Always neat and consistent.</span>
+                </label>
+              </div>
+              <div class="col-md-6">
+                <label class="mode-card {% if mode == 'free' %}active{% endif %}" for="mode_free">
+                  <input type="radio" name="layout_mode" id="mode_free" value="free" {% if mode == 'free' %}checked{% endif %}>
+                  <span class="t">Free writing</span>
+                  <span class="d">Write it your own way with the editor: pictures, tables, colours and video inside the text.</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="panel-guided" {% if mode != 'guided' %}style="display:none"{% endif %}>
+              <div class="mb-3"><label class="form-label" for="headline">Headline</label>
+                <input type="text" id="headline" name="headline" maxlength="200" class="form-control" value="{{ estate.headline|default:'' }}" placeholder="e.g. A well planned estate for families and investors"></div>
+              <div class="mb-4"><label class="form-label" for="intro">Introduction</label>
+                <textarea id="intro" name="intro" rows="4" maxlength="3000" class="form-control" placeholder="Where is the estate, who is it for, and what makes it a good investment?">{{ estate.intro|default:'' }}</textarea></div>
+
+              <div class="mb-4">
+                <label class="form-label d-block">Why buy here (features)</label>
+                <div class="rep" data-min="3" data-tpl="tpl-feature">
+                  {% for f in estate.features %}<div class="rep-row"><input type="text" name="features" maxlength="200" class="form-control" value="{{ f }}" aria-label="Feature"><button type="button" class="rep-del" aria-label="Remove this row">&times;</button></div>{% endfor %}
+                </div>
+                <button type="button" class="btn btn-outline-primary btn-sm rep-add" data-target="tpl-feature">+ Add feature</button>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label d-block">Available plots</label>
+                <div class="rep" data-min="2" data-tpl="tpl-plot">
+                  {% for r in estate.plots %}
+                  <div class="rep-row plot">
+                    <div><label class="small text-muted">Plot size</label><input type="text" name="plot_size" maxlength="80" class="form-control" value="{{ r.size }}" placeholder="e.g. 300 sqm"></div>
+                    <div><label class="small text-muted">Price</label><input type="text" name="plot_price" maxlength="80" class="form-control" value="{{ r.price }}" placeholder="e.g. N2,500,000"></div>
+                    <div><label class="small text-muted">Payment plan</label><input type="text" name="plot_plan" maxlength="80" class="form-control" value="{{ r.plan }}" placeholder="e.g. 6 months"></div>
+                    <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>
+                  </div>
+                  {% endfor %}
+                </div>
+                <button type="button" class="btn btn-outline-primary btn-sm rep-add" data-target="tpl-plot">+ Add plot size</button>
+                <div class="form-text">Leave a row empty and it will not show. The payment plan column is hidden if you never fill it in.</div>
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label d-block">Documents</label>
+                <div class="rep" data-min="2" data-tpl="tpl-document">
+                  {% for d in estate.documents %}<div class="rep-row"><input type="text" name="documents" maxlength="200" class="form-control" value="{{ d }}" aria-label="Document"><button type="button" class="rep-del" aria-label="Remove this row">&times;</button></div>{% endfor %}
+                </div>
+                <button type="button" class="btn btn-outline-primary btn-sm rep-add" data-target="tpl-document">+ Add document</button>
+              </div>
+            </div>
+
+            <div id="panel-free" {% if mode != 'free' %}style="display:none"{% endif %}>
+              <label class="form-label">Write-up and other information</label>
+              <textarea name="content" class="rich-editor">{% if estate %}{{ estate.content }}{% else %}{{ starter_content }}{% endif %}</textarea>
+              {% if not estate %}<small class="text-muted">This is a starting layout. Type over the sample text and delete any section you do not need.</small>{% endif %}
+            </div>
+            {% endwith %}
+          </div></div>
+
+          <div class="card"><div class="card-body">
+            <h5 class="mb-1">Side panel points</h5>
+            <p class="text-muted small mb-3">The short reassurance lines next to the Enquire button. Leave empty to use the standard three (site inspection, documented process, professional team).</p>
+            <div class="rep" data-min="3" data-tpl="tpl-point">
+              {% for pt in estate.points %}<div class="rep-row"><input type="text" name="points" maxlength="120" class="form-control" value="{{ pt }}" aria-label="Point"><button type="button" class="rep-del" aria-label="Remove this row">&times;</button></div>{% endfor %}
+            </div>
+            <button type="button" class="btn btn-outline-primary btn-sm rep-add" data-target="tpl-point">+ Add point</button>
           </div></div>
         </div>
 
@@ -87,6 +160,74 @@
         {% endif %}
       </div></div></div></div>
       </form>
+
+      <template id="tpl-feature"><div class="rep-row"><input type="text" name="features" maxlength="200" class="form-control" aria-label="Feature" placeholder="e.g. Gated entrance with 24 hour security"><button type="button" class="rep-del" aria-label="Remove this row">&times;</button></div></template>
+      <template id="tpl-document"><div class="rep-row"><input type="text" name="documents" maxlength="200" class="form-control" aria-label="Document" placeholder="e.g. Deed of assignment"><button type="button" class="rep-del" aria-label="Remove this row">&times;</button></div></template>
+      <template id="tpl-point"><div class="rep-row"><input type="text" name="points" maxlength="120" class="form-control" aria-label="Point" placeholder="e.g. Site inspection available"><button type="button" class="rep-del" aria-label="Remove this row">&times;</button></div></template>
+      <template id="tpl-plot"><div class="rep-row plot">
+        <div><label class="small text-muted">Plot size</label><input type="text" name="plot_size" maxlength="80" class="form-control" placeholder="e.g. 300 sqm"></div>
+        <div><label class="small text-muted">Price</label><input type="text" name="plot_price" maxlength="80" class="form-control" placeholder="e.g. N2,500,000"></div>
+        <div><label class="small text-muted">Payment plan</label><input type="text" name="plot_plan" maxlength="80" class="form-control" placeholder="e.g. 6 months"></div>
+        <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>
+      </div></template>
+
+      <style>
+        .mode-card { display:block; position:relative; cursor:pointer; border:2px solid #dfe3ea; border-radius:10px; padding:16px 18px 16px 48px; height:100%; transition:border-color .2s, background .2s; }
+        .mode-card:hover { border-color:#9db4e6; }
+        .mode-card.active { border-color:#0b2a6f; background:#f3f6fd; }
+        .mode-card input { position:absolute; left:18px; top:20px; width:18px; height:18px; cursor:pointer; }
+        .mode-card .t { display:block; font-weight:700; font-size:15px; margin-bottom:4px; }
+        .mode-card .d { display:block; font-size:13px; color:#5d6472; line-height:1.5; }
+        .rep-row { display:flex; gap:8px; margin-bottom:8px; align-items:flex-end; }
+        .rep-row > input { flex:1; }
+        .rep-row.plot { display:grid; grid-template-columns: 1fr 1fr 1fr 44px; align-items:end; }
+        .rep-del { flex:0 0 44px; width:44px; height:44px; border:1px solid #dfe3ea; background:#fff; border-radius:6px; font-size:22px; line-height:1; color:#9a2a2a; cursor:pointer; }
+        .rep-del:hover { background:#fdeeee; border-color:#e3a3a3; }
+        .rep-del:focus-visible, .mode-card input:focus-visible { outline:2px solid #0b2a6f; outline-offset:2px; }
+        @media (max-width: 767px) {
+          .rep-row.plot { grid-template-columns: 1fr 44px; }
+          .rep-row.plot > div { grid-column: 1; }
+          .rep-row.plot .rep-del { grid-column: 2; grid-row: 1; align-self:start; }
+        }
+      </style>
+      <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // mode picker
+        var radios = document.querySelectorAll('input[name=layout_mode]');
+        function applyMode() {
+          var m = document.querySelector('input[name=layout_mode]:checked').value;
+          document.getElementById('panel-guided').style.display = (m === 'guided') ? '' : 'none';
+          document.getElementById('panel-free').style.display = (m === 'free') ? '' : 'none';
+          document.querySelectorAll('.mode-card').forEach(function (c) { c.classList.toggle('active', c.querySelector('input').checked); });
+        }
+        radios.forEach(function (r) { r.addEventListener('change', applyMode); });
+
+        // repeatable rows
+        function addRow(rep) {
+          var tpl = document.getElementById(rep.dataset.tpl);
+          rep.appendChild(tpl.content.firstElementChild.cloneNode(true));
+        }
+        document.querySelectorAll('.rep').forEach(function (rep) {
+          var min = parseInt(rep.dataset.min || '1', 10);
+          while (rep.children.length < min) addRow(rep);
+        });
+        document.addEventListener('click', function (e) {
+          var add = e.target.closest('.rep-add');
+          if (add) {
+            var rep = add.previousElementSibling;
+            addRow(rep);
+            var inp = rep.lastElementChild.querySelector('input'); if (inp) inp.focus();
+            return;
+          }
+          var del = e.target.closest('.rep-del');
+          if (del) {
+            var row = del.closest('.rep-row'), rep2 = row.parentElement;
+            if (rep2.children.length <= 1) { row.querySelectorAll('input').forEach(function (i) { i.value = ''; }); }
+            else { row.remove(); }
+          }
+        });
+      });
+      </script>
     </div>
   </div>
 </div>

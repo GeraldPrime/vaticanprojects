@@ -941,6 +941,15 @@ class Estate(models.Model):
         max_length=200, blank=True,
         help_text="Free text, e.g. 'From N2,500,000 per plot'",
     )
+    LAYOUT_CHOICES = [('free', 'Free writing (editor)'), ('guided', 'Guided form (boxes)')]
+    layout_mode = models.CharField(max_length=10, choices=LAYOUT_CHOICES, default='free')
+    # Guided form fields (used when layout_mode == 'guided')
+    headline = models.CharField(max_length=200, blank=True)
+    intro = models.TextField(blank=True)
+    features = models.JSONField(default=list, blank=True)    # ["Gated entrance", ...]
+    plots = models.JSONField(default=list, blank=True)       # [{"size": "", "price": "", "plan": ""}, ...]
+    documents = models.JSONField(default=list, blank=True)   # ["Deed of assignment", ...]
+    points = models.JSONField(default=list, blank=True)      # side panel checkmarks; empty = defaults
     video_url = models.URLField(blank=True, help_text="YouTube or Vimeo link")
     video_file = models.FileField(upload_to='estates/videos/', blank=True, null=True)
     cover_image = models.ImageField(upload_to='estates/covers/', blank=True, null=True)
@@ -965,6 +974,16 @@ class Estate(models.Model):
                 n += 1
             self.slug = slug
         super().save(*args, **kwargs)
+
+    @property
+    def plots_has_plan(self):
+        return any((r.get('plan') or '').strip() for r in (self.plots or []))
+
+    @property
+    def has_details(self):
+        if self.layout_mode == 'guided':
+            return bool(self.headline or self.intro or self.features or self.plots or self.documents)
+        return bool(self.content)
 
     @property
     def video_embed_url(self):
@@ -1014,3 +1033,14 @@ class SitePage(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class PageHero(models.Model):
+    """Admin-uploaded hero (banner) image for a page. Falls back to the built-in default when empty."""
+
+    key = models.CharField(max_length=50, unique=True)
+    image = models.ImageField(upload_to='heroes/', blank=True, null=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.key

@@ -1,9 +1,10 @@
 {% extends 'estate/base.html' %}
+{% load estate_nav %}
 {% load static %}
 
 {% block body %}
 <!-- Banner Section Start -->
-<section class="banner-area pt-220 pb-250 rpt-150 rpb-100 corner-shapes-wrap" style="background-image: url(/static/estate/images/anew/building-with-colorful-walls.jpg);">
+<section class="banner-area pt-220 pb-250 rpt-150 rpb-100 corner-shapes-wrap" style="background-image: url({% hero_image 'gallery' %});">
     <div class="corner-shapes"></div>
     <div class="container container-1170 pb-200 rpb-0">
         <div class="row align-items-center justify-content-between">

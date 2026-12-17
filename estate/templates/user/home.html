@@ -326,13 +326,25 @@ function updateSummaryStatistics() {
     // Update the summary section values
     document.getElementById('current-month-sales').textContent = '₦' + formatNumber(currentMonthSales);
     document.getElementById('previous-month-sales').textContent = '₦' + formatNumber(previousMonthSales);
-    document.getElementById('growth-percentage').textContent = growthPercentage.toFixed(2) + '%';
-    if (growthPercentage >= 0) {
-        document.getElementById('growth-percentage').classList.add('text-success');
+    if (currentMonthSales === 0) {
+        document.getElementById('growth-percentage').textContent = 'No sales yet';
+        document.getElementById('growth-percentage').classList.add('text-muted');
     } else {
-        document.getElementById('growth-percentage').classList.add('text-danger');
+        document.getElementById('growth-percentage').textContent = growthPercentage.toFixed(2) + '%';
+        if (growthPercentage >= 0) {
+            document.getElementById('growth-percentage').classList.add('text-success');
+        } else {
+            document.getElementById('growth-percentage').classList.add('text-danger');
+        }
     }
     document.getElementById('total-commissions').textContent = '₦' + formatNumber(totalCommissions);
+}
+
+// Months after the last month with data become null so the line stops instead of running flat along zero
+function trimTrailingZeros(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i >= 0 && !out[i]; i--) { out[i] = null; }
+    return out;
 }
 
 // Render the monthly sales and commission chart
@@ -344,7 +356,7 @@ function renderMonthlySalesChart() {
             type: 'column'
         }, {
             name: 'Commissions',
-            data: chartData.commissions,
+            data: trimTrailingZeros(chartData.commissions),
             type: 'line'
         }],
         chart: {
@@ -352,29 +364,35 @@ function renderMonthlySalesChart() {
             type: 'line',
             stacked: false,
             toolbar: {
-                show: true,
-                tools: {
-                    download: true,
-                    selection: true,
-                    zoom: true,
-                    zoomin: true,
-                    zoomout: true,
-                    pan: true,
-                    reset: true
-                }
+                show: false
+            },
+            zoom: {
+                enabled: false
             },
             animations: {
                 enabled: true,
                 easing: 'easeinout',
-                speed: 800
+                speed: 500
             }
         },
         dataLabels: {
             enabled: false
         },
+        // straight segments: a smoothed line overshoots and invents dips that are not in the data
         stroke: {
-            width: [0, 4],
-            curve: 'smooth'
+            width: [0, 3],
+            curve: 'straight'
+        },
+        markers: {
+            size: [0, 5],
+            strokeWidth: 2,
+            hover: { size: 7 }
+        },
+        plotOptions: {
+            bar: {
+                columnWidth: '45%',
+                borderRadius: 4
+            }
         },
         colors: [colors.primary, colors.success],
         xaxis: {
@@ -422,23 +440,12 @@ function renderMonthlySalesChart() {
             }
         },
         fill: {
-            type: ['gradient', 'solid'],
-            gradient: {
-                shade: 'light',
-                type: "vertical",
-                shadeIntensity: 0.1,
-                inverseColors: false,
-                opacityFrom: 0.85,
-                opacityTo: 0.55,
-                stops: [0, 100]
-            }
+            type: 'solid',
+            opacity: [0.9, 1]
         },
         legend: {
             position: 'top',
-            horizontalAlign: 'right'
-        },
-        annotations: {
-            points: getSignificantPoints(chartData.sales, chartData.months)
+            horizontalAlign: 'left'
         }
     };
 

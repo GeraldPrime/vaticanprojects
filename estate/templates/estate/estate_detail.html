@@ -1,5 +1,6 @@
 {% extends 'estate/base.html' %}
 
+{% load estate_nav %}
 {% block style %}
 {% include 'estate/_modern_css.html' %}
 <style>
@@ -63,7 +64,7 @@
 
 {% block body %}
 <div class="m">
-<section class="m-hero" style="background-image:url('{% if estate.cover_image %}{{ estate.cover_image.url }}{% else %}/static/estate/images/anew/vigor/hero.jpg{% endif %}')">
+<section class="m-hero" style="background-image:url('{% if estate.cover_image %}{{ estate.cover_image.url }}{% else %}{% hero_image 'estate_default' %}{% endif %}')">
   <div class="wrap">
     <div class="m-eyebrow rv" style="color:#fff;opacity:.85"><a href="{% url 'estates' %}" style="color:#fff">Our Estates</a>{% if estate.location %} &nbsp;/&nbsp; {{ estate.location }}{% endif %}</div>
     <h1 class="m-h1 rv d1" style="font-size:clamp(36px,5.6vw,76px);max-width:980px">{{ estate.name }}</h1>
@@ -81,8 +82,22 @@
 <section class="m-sec" style="padding-top:80px">
   <div class="wrap"><div class="row g-5">
     <div class="col-lg-8">
-      {% if estate.content %}
-      <div class="ed-block rv"><h2 class="ed-h">About this estate</h2><div class="ed-content">{{ estate.content|safe }}</div></div>
+      {% if estate.has_details %}
+      <div class="ed-block rv"><h2 class="ed-h">About this estate</h2>
+        {% if estate.layout_mode == 'guided' %}
+        <div class="ed-content">
+          {% if estate.headline %}<h2>{{ estate.headline }}</h2>{% endif %}
+          {% if estate.intro %}<p>{{ estate.intro|linebreaksbr }}</p>{% endif %}
+          {% if estate.features %}<h3>Why buy here</h3><ul>{% for f in estate.features %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+          {% if estate.plots %}<h3>Available plots</h3>
+          <table><thead><tr><th>Plot size</th><th>Price</th>{% if estate.plots_has_plan %}<th>Payment plan</th>{% endif %}</tr></thead>
+          <tbody>{% for r in estate.plots %}<tr><td>{{ r.size|default:"-" }}</td><td>{{ r.price|default:"-" }}</td>{% if estate.plots_has_plan %}<td>{{ r.plan|default:"-" }}</td>{% endif %}</tr>{% endfor %}</tbody></table>{% endif %}
+          {% if estate.documents %}<h3>Documents</h3><ol>{% for d in estate.documents %}<li>{{ d }}</li>{% endfor %}</ol>{% endif %}
+        </div>
+        {% else %}
+        <div class="ed-content">{{ estate.content|safe }}</div>
+        {% endif %}
+      </div>
       {% else %}
       <div class="ed-block ed-soon rv"><h3>Full details coming soon</h3><p class="m-lead" style="font-size:17px">We are preparing the complete information, pictures and flyers for {{ estate.name }}. Contact us for prices, availability and a site inspection.</p><a href="{% url 'contact' %}" class="m-btn solid">Enquire now</a></div>
       {% endif %}
@@ -121,7 +136,7 @@
         <a href="{% url 'contact' %}" class="m-btn solid">Enquire about this estate</a>
         <a href="https://wa.me/2348091647093?text=Hello%2C%20I%20am%20interested%20in%20{{ estate.name|urlencode }}" target="_blank" rel="noopener" class="m-btn outline">WhatsApp us</a>
         <a href="tel:+2347083600327" class="m-btn outline">Call +234 708 360 0327</a>
-        <ul><li>Site inspection available</li><li>Documented, transparent process</li><li>Professional development team</li></ul>
+        <ul>{% for pt in estate.points %}<li>{{ pt }}</li>{% empty %}<li>Site inspection available</li><li>Documented, transparent process</li><li>Professional development team</li>{% endfor %}</ul>
       </aside>
     </div>
   </div></div>
