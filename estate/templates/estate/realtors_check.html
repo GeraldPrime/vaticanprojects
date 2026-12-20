@@ -601,25 +601,25 @@
     }
 
     function shareWhatsApp() {
-        const message = `Join Vatican Gardens as a realtor with my referral code: ${document.getElementById("referralCode").textContent.trim()}\n\nRegister here: ${document.getElementById("referralLink").value}`;
+        const message = `Join Vatican City Properties as a realtor with my referral code: ${document.getElementById("referralCode").textContent.trim()}\n\nRegister here: ${document.getElementById("referralLink").value}`;
         const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
         window.open(url, "_blank");
     }
 
     function shareTwitter() {
-        const message = `Join Vatican Gardens as a realtor with my referral code: ${document.getElementById("referralCode").textContent.trim()}`;
+        const message = `Join Vatican City Properties as a realtor with my referral code: ${document.getElementById("referralCode").textContent.trim()}`;
         const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}&url=${encodeURIComponent(document.getElementById("referralLink").value)}`;
         window.open(url, "_blank");
     }
 
     function shareTelegram() {
-        const message = `Join Vatican Gardens as a realtor with my referral code: ${document.getElementById("referralCode").textContent.trim()}\n\nRegister here: ${document.getElementById("referralLink").value}`;
+        const message = `Join Vatican City Properties as a realtor with my referral code: ${document.getElementById("referralCode").textContent.trim()}\n\nRegister here: ${document.getElementById("referralLink").value}`;
         const url = `https://t.me/share/url?url=${encodeURIComponent(document.getElementById("referralLink").value)}&text=${encodeURIComponent(message)}`;
         window.open(url, "_blank");
     }
 
     function shareEmail() {
-        const subject = "Join Vatican Gardens - Real Estate Opportunity";
+        const subject = "Join Vatican City Properties - Real Estate Opportunity";
         const body = `Hi,\n\nI'd like to invite you to join Vatican Gardens as a realtor.\n\nUse my referral code: ${document.getElementById("referralCode").textContent.trim()}\n\nRegister directly here: ${document.getElementById("referralLink").value}\n\nBest regards`;
         const url = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         window.location.href = url;

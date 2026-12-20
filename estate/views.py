@@ -464,11 +464,13 @@ def signin(request):
         user = None
 
         if "@" in username:  # Email login case
-            user = authenticate(
-                request,
-                username=User.objects.filter(email=username).first().username,
-                password=password,
-            )
+            matched = User.objects.filter(email=username).first()
+            if matched is not None:
+                user = authenticate(
+                    request,
+                    username=matched.username,
+                    password=password,
+                )
         else:  # Username login case
             user = authenticate(request, username=username, password=password)
 
