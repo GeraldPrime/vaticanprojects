@@ -47,7 +47,7 @@
 <section id="estates" class="bg-obsidian text-on-obsidian">
         <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-md grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
           <a href="{% url 'estates' %}" class="group bg-dark-surface-container-low p-gutter-md flex items-center gap-gutter-md rounded-none border border-dark-outline-variant transition-colors duration-state-change hover:bg-dark-surface-container-high h-full">
-            <img src="/static/estate/images/anew/design/home-2.jpg" alt="Serviced residential estate roads and solar lighting" class="w-24 h-24 shrink-0 object-cover">
+            <img src="{% hero_image 'home_tile_estates' %}" alt="Serviced residential estate roads and solar lighting" class="w-24 h-24 shrink-0 object-cover">
             <div class="flex flex-col gap-gutter-xs">
               <h2 class="font-title text-title-lg text-on-obsidian uppercase">Our Estates</h2>
               <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
@@ -59,7 +59,7 @@
             </div>
           </a>
           <a href="{% url 'buildingprojects' %}" class="group bg-dark-surface-container-low p-gutter-md flex items-center gap-gutter-md rounded-none border border-dark-outline-variant transition-colors duration-state-change hover:bg-dark-surface-container-high h-full">
-            <img src="/static/estate/images/anew/design/home-3.jpg" alt="Contemporary residential building project" class="w-24 h-24 shrink-0 object-cover">
+            <img src="{% hero_image 'home_tile_buildings' %}" alt="Contemporary residential building project" class="w-24 h-24 shrink-0 object-cover">
             <div class="flex flex-col gap-gutter-xs">
               <h2 class="font-title text-title-lg text-on-obsidian uppercase">Building Projects</h2>
               <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
@@ -71,7 +71,7 @@
             </div>
           </a>
           <a href="{% url 'ishiagu' %}" class="group bg-dark-surface-container-low p-gutter-md flex items-center gap-gutter-md rounded-none border border-dark-outline-variant transition-colors duration-state-change hover:bg-dark-surface-container-high h-full">
-            <img src="/static/estate/images/anew/design/home-4.jpg" alt="Ishiagu New Market commercial shops" class="w-24 h-24 shrink-0 object-cover">
+            <img src="{% hero_image 'home_tile_shops' %}" alt="Ishiagu New Market commercial shops" class="w-24 h-24 shrink-0 object-cover">
             <div class="flex flex-col gap-gutter-xs">
               <h2 class="font-title text-title-lg text-on-obsidian uppercase">Market Shops</h2>
               <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
@@ -191,7 +191,7 @@
 {% endfor %}
 <article class="bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col h-full">
   <a href="{% url 'ishiagu' %}" class="block aspect-[3/4] w-full overflow-hidden bg-light-surface-container-high">
-    <img src="{% static 'estate/images/anew/design/home-9.jpg' %}" alt="Ishiagu New Market Shops" class="w-full h-full object-cover">
+    <img src="{% hero_image 'ishiagu_card' %}" alt="Ishiagu New Market Shops" class="w-full h-full object-cover">
   </a>
   <div class="p-gutter-md flex flex-col justify-between flex-1 gap-gutter-sm">
     <div>

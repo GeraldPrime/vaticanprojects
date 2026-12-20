@@ -113,7 +113,7 @@
 </section>
 {% endif %}
 {% endblock %}
-{% block style %}<style>.vx-exec,.vx-exec p,.vx-exec h3{color:#fff}.vx-exec span.font-label{color:#D4B26A}.vx-exec .font-headline,.vx-exec .font-mono{color:#D4B26A}.vx-exec .font-body{color:#e5e2da}.vx-exec button,.vx-exec input{color:#121212}</style>{% endblock %}
+{% block style %}<style>.vx-exec,.vx-exec p,.vx-exec h3{color:#fff}.vx-exec span.font-label{color:#D4B26A}.vx-exec .font-headline,.vx-exec .font-mono{color:#D4B26A}.vx-exec .font-body{color:#e5e2da}.vx-exec input{color:#121212}.vx-exec button{color:#D4B26A;border-color:#D4B26A}.vx-exec button.bg-light-primary{background:#D4B26A;color:#121212}.vx-exec button:hover{background:#D4B26A;color:#121212}</style>{% endblock %}
 {% block scripts %}
 <script>
 function vxCopy(id){var el=document.getElementById(id);el.select();el.setSelectionRange(0,99999);try{navigator.clipboard.writeText(el.value)}catch(e){document.execCommand('copy')}}
