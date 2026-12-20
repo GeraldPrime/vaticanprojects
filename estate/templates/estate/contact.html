@@ -1,151 +1,42 @@
 {% extends 'estate/base.html' %}
 
-{% load estate_nav %}
 {% block body %}
-    
-    <!-- Banner Section Start -->
-    <section class="banner-area pt-220 pb-250 rpy-150 corner-shapes-wrap" style="background-image: url({% hero_image 'contact' %});">
-        <div class="corner-shapes"></div>
-        <div class="container container-1170 pb-200 rpb-0">
-            <div class="row align-items-center justify-content-between">
-                <div class="col-xl-8 col-lg-12">
-                    <div class="banner-content wow fadeInUp delay-0-2s">
-                        <nav aria-label="breadcrumb" class="mb-35 rmb-20">
-                            <ol class="breadcrumb wow fadeInUp delay-0-4s">
-                                <li class="breadcrumb-item"><a href="{% url 'home' %}">home</a></li>
-                                <li class="breadcrumb-item active">contact</li>
-                            </ol>
-                        </nav>
-                        <h1>Get in touch now</h1>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Banner Section End -->
+<div class="vx">
+  <section class="vx-sec">
+    <div class="vx-wrap vx-split" style="align-items:start">
+      <div>
+        <div class="vx-eyebrow">Reach out</div>
+        <h1 class="vx-h1">Contact us</h1>
+        <p class="vx-muted" style="margin:18px 0 32px">Book a site inspection, request a plot allocation or ask about Ishiagu market shops. We're here to help you.</p>
+        <div class="vx-item" style="margin-bottom:24px"><div class="vx-eyebrow">Head office</div><h3>23 Liberty Estate Phase 2, by Library Bus Stop, Independence Layout, Enugu</h3></div>
+        <div class="vx-eyebrow">Direct phone</div><p><a class="vx-mono" style="color:inherit" href="tel:+2347083600327">+234 708 360 0327</a></p>
+        <div class="vx-eyebrow">Email</div><p><a style="color:inherit" href="mailto:info@vaticanprojects.com">info@vaticanprojects.com</a></p>
+      </div>
+      <div class="vx-panel">
+        <div class="vx-eyebrow">Direct enquiry</div>
+        <h2 style="margin-bottom:24px">Send a message</h2>
+        {% for message in messages %}<div class="vx-msg {{ message.tags }}" role="alert">{{ message }}</div>{% endfor %}
+        <form id="contactForm" method="post">
+          {% csrf_token %}
+          <div class="vx-field"><label for="name">Name</label><input class="vx-in" type="text" id="name" name="name" autocomplete="name" required></div>
+          <div class="vx-field"><label for="email">Email</label><input class="vx-in" type="email" id="email" name="email" autocomplete="email" required></div>
+          <div class="vx-field"><label for="message">Message</label><textarea class="vx-in" id="message" name="message" rows="6" required></textarea></div>
+          <button type="submit" class="vx-btn" style="width:100%">Send a message</button>
+        </form>
+      </div>
+    </div>
+  </section>
 
-    <!-- Contact Form Area start -->
-    <section class="contact-area py-120">
-        <div class="container">
-            
-            <!-- Display Messages -->
-            {% if messages %}
-                <div class="row">
-                    <div class="col-12">
-                        {% for message in messages %}
-                            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
-                                {{ message }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            {% endif %}
-            
-            <div class="row justify-content-between">
-                <div class="col-xl-4 col-lg-5 wow fadeInLeft delay-0-2s">
-                    <div class="section-title mb-60">
-                        <span class="sub-title mb-60">WRITE A MESSAGE</span>
-                        <h2>We're here to help You</h2>
-                    </div>
-                    <div class="contact-info-item">
-                        <div class="icon">
-                            <i class="fas fa-phone-volume"></i>
-                        </div>
-                        <div class="content">
-                            <span class="title">Have any question?</span>
-                            <span class="text"><span>call</span> <a href="tel:+2347083600327">+2347083600327</a></span>
-                        </div>
-                    </div>
-                    <div class="contact-info-item">
-                        <div class="icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="content">
-                            <span class="title">Write email</span>
-                            <span class="text"><a href="mailto:info@vaticanprojects.com">info@vaticanprojects.com</a></span>
-                        </div>
-                    </div>
-                    <div class="contact-info-item">
-                        <div class="icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="content">
-                            <span class="title">Head Office</span>
-                            <span class="text">23 Liberty Estate Phase 2, By Library Bustop, Independence Layout, Enugu.</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-7 wow fadeInRight delay-0-2s">
-                    <form id="contactForm" class="contact-form rmt-55 contactForm" method="post">
-                        {% csrf_token %}
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" class="form-control" value="" placeholder="Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" class="form-control" value="" placeholder="Email" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea name="message" id="message" class="form-control" rows="9" placeholder="Message" required></textarea>
-                        </div>
-                        <div class="form-group text-center mb-0">
-                            <button type="submit" class="theme-btn style-three w-100">Send a message</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Contact Form Area end -->
-    
-    <!-- Services Area start -->
-    <section class="sservices-area bgc-secondary pt-120 pb-80">
-        <div class="container">
-            <h3>offices</h3>
-            <div class="row gap-40">
-                <div class="col-xl-3 col-lg-4 col-sm-6">
-                    <div class="service-item wow fadeInUp delay-0-2s">
-                        <div class="icon">
-                            <i class="fal fa-landmark"></i>
-                        </div>
-                        <h5>Awka Office<br></h5>
-                        <p>Hall Mart Plaza, By Udoka Bustop, By Kwata Bridge, Awka, Anambra State.</p>
-                        <p><i class="fas fa-phone-alt"></i> 08135570158</p>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-4 col-sm-6">
-                    <div class="service-item wow fadeInUp delay-0-4s">
-                        <div class="icon">
-                            <i class="fal fa-location"></i>
-                        </div>
-                        <h5>Lagos Office<br></h5>
-                        <p>3 Nwachukwu Drive, Besides Meal and Event, Opposite Atunike Plaza, Okota Road, Lagos.</p>
-                        <p><i class="fas fa-phone-alt"></i> 09084823980</p>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-4 col-sm-6">
-                    <div class="service-item wow fadeInUp delay-0-6s">
-                        <div class="icon">
-                            <i class="fal fa-landmark"></i>
-                        </div>
-                        <h5>Asaba Office<br></h5>
-                        <p>Suite 26, De-Park Plaza, 135 Ibusa Road, Off Coker Bustop, Asaba, Delta State.</p>
-                        <p><i class="fas fa-phone-alt"></i> 07017827131</p>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-4 col-sm-6">
-                    <div class="service-item wow fadeInUp delay-0-8s">
-                        <div class="icon">
-                            <i class="fal fa-landmark"></i>
-                        </div>
-                        <h5>Owerri Office<br></h5>
-                        <p>Plot CR/27 House Area V, By Holy Rosary Bustop, New Owerri, Port Harcourt Expressway, Owerri, Imo State.</p>
-                        <p><i class="fas fa-phone-alt"></i> 07039146609</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Services Area end -->
-    
+  <section class="vx-sec dark">
+    <div class="vx-wrap">
+      <h2 class="vx-h2" style="margin-bottom:32px">Our offices</h2>
+      <div class="vx-grid c4">
+        <div class="vx-item"><h3>Awka Office</h3><p>Hall Mart Plaza, By Udoka Bustop, By Kwata Bridge, Awka, Anambra State.</p><p class="vx-mono">08135570158</p></div>
+        <div class="vx-item"><h3>Lagos Office</h3><p>3 Nwachukwu Drive, Besides Meal and Event, Opposite Atunike Plaza, Okota Road, Lagos.</p><p class="vx-mono">09084823980</p></div>
+        <div class="vx-item"><h3>Asaba Office</h3><p>Suite 26, De-Park Plaza, 135 Ibusa Road, Off Coker Bustop, Asaba, Delta State.</p><p class="vx-mono">07017827131</p></div>
+        <div class="vx-item"><h3>Owerri Office</h3><p>Plot CR/27 House Area V, By Holy Rosary Bustop, New Owerri, Port Harcourt Expressway, Owerri, Imo State.</p><p class="vx-mono">07039146609</p></div>
+      </div>
+    </div>
+  </section>
+</div>
 {% endblock body %}

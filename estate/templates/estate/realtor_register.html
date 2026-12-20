@@ -277,9 +277,26 @@
             font-size: 13px;
         }
     </style>
-  </head>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Raleway:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/estate/vendor/fontawesome-5.14.0.min.css">
+    <link rel="stylesheet" href="/static/estate/css/vx.css?v=3">
+    <style>body{background:var(--vx-paper) !important;padding:0 !important;display:block !important;font-family:var(--vx-body) !important}
+      .vx-head .vx-wrap{box-sizing:border-box}
+      .page-wrapper *:not(i){font-family:var(--vx-body)} .page-wrapper h2,.page-wrapper .section-title{font-family:var(--vx-head)}
+      .registration-container{background:var(--vx-paper)}
+      .registration-card{border-radius:0;box-shadow:none;border-color:var(--vx-line)}
+      .registration-card .card-header{background:var(--vx-ink);border:0;border-radius:0}
+      .registration-card .card-header h2{text-transform:uppercase}
+      .registration-card .form-control{border-radius:0;border-color:var(--vx-line);font-size:16px;min-height:48px}
+      .registration-card .form-control:focus{border-color:var(--vx-ink);box-shadow:0 0 0 2px var(--vx-ink)}
+      .registration-card .btn-register{border-radius:0;background:var(--vx-ink);border-color:var(--vx-ink);min-height:52px;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+      .registration-card .btn-register:hover{background:#333}
+      .registration-card .file-upload-label{border-radius:0}
+      .registration-card .text-primary{color:var(--vx-ink) !important}</style>
+</head>
   
   <body>
+{% include 'estate/_vx_header.html' %}
     {% include 'user/_alerts.html' %}
     <div class="page-wrapper">
       <!-- Preloader -->
@@ -296,14 +313,14 @@
                       style="
                         height: 85px;
                         background-color: white;
-                        border-radius: 50%;
+                        border-radius: 0;
                       "
-                      src="/static/estate/images/anew/vatican_logo.png"
+                      src="/static/estate/images/anew/vcp_logo.png"
                       alt="Logo"
                       title="Logo"
                   /></a>
                 </div>
-                    <h2>Join Vatican Garden Projects</h2>
+                    <h2>Join Vatican City Properties</h2>
                     <p>Become a Professional Realtor Today !!</p>
                 </div>
                 
@@ -494,5 +511,6 @@
             button.disabled = true;
         });
     </script>
-  </body>
+  {% include 'estate/_vx_footer.html' %}
+</body>
 </html>

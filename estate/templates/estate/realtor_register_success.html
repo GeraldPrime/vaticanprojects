@@ -185,9 +185,15 @@
             background: linear-gradient(135deg, #563d7c, #6f42c1);
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Raleway:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/estate/vendor/fontawesome-5.14.0.min.css">
+    <link rel="stylesheet" href="/static/estate/css/vx.css?v=3">
+    <style>body{background:var(--vx-paper) !important;padding:0 !important;display:block !important;font-family:var(--vx-body) !important}
+      .vx-head .vx-wrap{box-sizing:border-box}</style>
 </head>
 
 <body>
+{% include 'estate/_vx_header.html' %}
     {% include 'user/_alerts.html' %}
     <div class="success-card">
         <div class="success-icon">
@@ -261,6 +267,7 @@
             });
         }
     </script>
+{% include 'estate/_vx_footer.html' %}
 </body>
 
 </html>

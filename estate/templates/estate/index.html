@@ -1,569 +1,63 @@
 {% extends 'estate/base.html' %}
-
-
 {% load estate_nav %}
-{% block style %}
-  
-<style>
-  .responsive-title {
-    font-family: "Playfair Display", serif;
-    font-size: 3rem; /* Default for PCs */
-    font-weight: bold;
-  }
-
-  /* Adjust size for tablets */
-  @media (max-width: 992px) {
-    .responsive-title {
-      font-size: 2.5rem;
-    }
-  }
-
-  /* Adjust size for mobile devices */
-  @media (max-width: 768px) {
-    .responsive-title {
-      font-size: 2rem;
-    }
-  }
-
-  /* Smaller mobile screens */
-  @media (max-width: 480px) {
-    .responsive-title {
-      font-size: 1.8rem;
-    }
-  }
-</style>
-{% endblock style %}
-  
-
 
 {% block body %}
-        
-      <!-- Hero Section Start -->
-      <!-- <section class="hero-area py-250 rpt-150 corner-shapes-wrap" style="background-image: url(/static/estate/images/anew/house6.png);"> -->
-      <!-- <section class="hero-area py-250 rpt-150 corner-shapes-wrap" style="background-image: url(/static/estate/images/anew/house29.jpg);"> -->
-        <section
-        class="hero-area py-250 rpt-150 corner-shapes-wrap"
-        style="background-image: url({% hero_image 'home' %})"
-      >
-        <div class="corner-shapes"></div>
-        <div class="container container-1170 pb-200 rpb-0">
-          <div class="row align-items-center justify-content-between">
-            <div class="col-xl-7 col-lg-8">
-           x   <div class="hero-content rmb-65 wow fadeInUp delay-0-1s">
-                <h1>Trusted. Transparent. Tailored for You.</h1>
-                <a
-                  href="{% url 'estates' %}"
-                  class="theme-btn style-two wow fadeInUp delay-0-3s"
-                  >Explore Vatican City Properties</a
-                >
-                <!-- <a class="theme-btn wow fadeInUp delay-0-4s"><i class="far fa-book-open"></i>Where Dreams Meet Addresses.</a> -->
-                <a class="theme-btn wow fadeInUp delay-0-4s"
-                  ><i class="far fa-book-open"></i>... your investment house</a
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Hero Section End -->
-
-      <!-- About Area start -->
-      <section class="about-area pt-120">
-        <div class="container">
-          <div class="row rel z-1 justify-content-center">
-            <div class="col-xl-8 col-lg-11">
-              <div class="section-title text-center">
-                <span class="sub-title mb-55 wow fadeInUp"
-                  >About VARTICAN GARDENS PROJECTS</span
-                >
-              </div>
-              <div class="about-logo-icon wow zoomIn delay-0-4s">
-                <img
-                  style="opacity: 0.2"
-                  src="/static/estate/images/anew/vatican_logo.png"
-                  alt="Logo Icon"
-                />
-              </div>
-            </div>
-            <div class="col-xl-8 col-lg-11">
-              <div class="section-title mb-65 rmb-45 wow fadeInUp">
-                <!-- <h2 style="font-family: 'Playfair Display', serif;">VATICAN GARDENS PROJECTS: <br>Your Trusted Real Estate developement Partner</h2> -->
-                <!-- <h2 ><b style="font-family: 'Playfair Display', serif; font-size:3rem">VATICAN GARDENS PROJECTS: </b><br>Your Trusted Real Estate developement Partner</h2> -->
-                <h2>
-                  <b class="responsive-title">VATICAN GARDENS PROJECTS: </b
-                  ><br />Your Trusted Real Estate developement Company
-                </h2>
-              </div>
-            </div>
-            <div class="col-xl-6 col-lg-8">
-              <div class="section-text wow fadeInUp">
-                <p>
-                  We don’t just sell properties—we help you make your dream home
-                  ownership a reality. With years of experience in the real
-                  estate developement, we specialize in site and service and
-                  building developement real estates. providing the finest
-                  properties tailored to meet your needs.
-                </p>
-                <p>
-                  We believe real estate isn’t just about buying and
-                  selling—it's about creating a future. Whether you're searching
-                  for your dream home, or looking for a real estate investment
-                  oportunity, we’re here to make the journey smooth, rewarding,
-                  and exciting.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- About Area end -->
-
-      <!-- Introducing Area start -->
-      <section class="introducing-area pt-100">
-        <div class="container">
-          <div class="row justify-content-between">
-            <div class="col-lg-5">
-              <div class="introducing-left-image wow">
-               
-                <img src="/static/estate/images/anew/house21.jpg" alt="About Left" loading="lazy"  />
-              </div>
-            </div>
-            <div class="col-lg-6">
-              <div class="row">
-                <div class="col-xl-8">
-                  <div
-                    class="introducing-right-content mt-120 mb-200 rmb-150 wow"
-                  >
-                    <div class="section-title mb-35">
-                      <h3>More Than Just Transactions</h3>
-                    </div>
-
-                    <p>
-                      We take the time to understand your needs, lifestyle, and
-                      aspirations so that every recommendation is tailored to
-                      your goals. Whether you’re a first-time home buyer, a
-                      seasoned real estate investor, or a family looking for a
-                      fresh start in real estate, we treat every interaction as
-                      an opportunity to build trust, transparency, and long-term
-                      relationships.
-                    </p>
-                    <a href="{% url 'about' %}" class="theme-btn mt-25"
-                      ><i class="far fa-book-open"></i> See more about us</a
-                    >
-                  </div>
-                </div>
-              </div>
-              <div class="introducing-right-image wow">
-                <div class="section-title mb-35">
-                  <h3>Why Choose Us?</h3>
-                </div>
-                <p>
-                  <li>
-                    ✅ <b>Expert Guidance:</b> Our team of professionals is
-                    dedicated to helping you navigate the real estate market
-                    with ease.
-                  </li>
-                </p>
-                <p>
-                  <li>
-                    <b>✅ Market Insights:</b> Stay ahead with exclusive access
-                    to the latest listings, trends, and investment
-                    opportunities.
-                  </li>
-                </p>
-                <p>
-                  <li>
-                    ✅ <b>Seamless Experience:</b> From property search to
-                    closing the deal, we handle everything so you can move
-                    forward stress-free.
-                  </li>
-                </p>
-                <p>
-                  <li>
-                    ✅ <b>Personalized Service:</b> We listen, understand, and
-                    match you with the perfect property based on your lifestyle
-                    and budget.
-                  </li>
-                </p>
-
-                <!-- <img src="/static/estate/images/about/about-right.jpg" alt="About Right"> -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Introducing Area end -->
-
-      
-
-      <!-- Video Area start -->
-      <!-- <section class="video-area pt-140 pb-110 bgs-cover overlay" style="background-image: url(/static/estate/images/anew/house18.jpg);"> -->
-      <!-- <section class="video-area pt-140 pb-110 bgs-cover overlay" style="background-image: url(/static/estate/images/anew/apartment-building-city-with-copy-space.jpg);"> -->
-      <section
-        class="video-area pt-140 pb-110 bgs-cover overlay"
-        style="background-image: url({% hero_image 'home_banner' %})"
-      >
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-xl-6 col-lg-8 col-md-10">
-              <div
-                class="video-content-part text-center wow fadeInUp delay-0-2s"
-              >
-                <div
-                  class="section-title mt-55 text-white wow fadeInUp delay-0-4s"
-                >
-                  <h2>Now Selling: Homes That Tell Your Story.</h2>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Video Area end -->
-
-     
-
-      <div class="mb-10"></div>
-
-      <!-- Image Slide Show Area start -->
-      <div class="slideshow-area pb-120 rel z-1">
-        <div class="container">
-          <div class="slideshow-images wow">
-            
-            <img src="/static/estate/images/anew/bungalow (2).webp" alt="Slide Show" loading="lazy" />
-            <img src="/static/estate/images/anew/bungalow (7).webp" alt="Slide Show" loading="lazy"  />
-            <img src="/static/estate/images/anew/bungalow (8).webp" alt="Slide Show" loading="lazy"  />
-            <img src="/static/estate/images/anew/3.webp" alt="Slide Show" loading="lazy"  />
-            <img src="/static/estate/images/anew/4.webp" alt="Slide Show" loading="lazy"  />
-           
-          </div>
-          <div class="navi-pagi-area mt-40">
-            <button class="slideshow-prev">
-              <i class="fal fa-long-arrow-left"></i>
-            </button>
-            <button class="slideshow-next">
-              <i class="fal fa-long-arrow-right"></i>
-            </button>
-            <span class="slideshowpagi paginginfo"></span>
-          </div>
-        </div>
+{% get_estates as estates %}
+<div class="vx">
+  <section class="vx-sec" style="padding-top:48px;text-align:center">
+    <div class="vx-wrap">
+      <div class="vx-eyebrow">Vatican City Properties Ltd</div>
+      <h1 class="vx-h1" style="font-size:clamp(46px,10vw,120px)">Vatican City</h1>
+      <p class="vx-lead" style="margin:12px 0 28px">Your investment house</p>
+      <div class="vx-figure" style="margin:0 auto;max-width:980px;height:clamp(260px,46vw,540px);background-image:url('{% hero_image 'home' %}')"></div>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px">
+        <a href="{% url 'estates' %}" class="vx-btn">Explore estates</a>
+        <a href="{% url 'contact' %}" class="vx-btn line">Schedule inspection</a>
       </div>
-      <!-- Image Slide Show Area end -->
+    </div>
+  </section>
 
-      <!-- Benefits Area start -->
-      <section class="benefits-area pt-120 pb-105">
-        <div class="container">
-          <div class="row gap-40">
-            <div class="col-xl-6 col-lg-8">
-              <div class="section-title mb-60 wow fadeInUp delay-0-1s">
-                <span class="sub-title mb-60">Benefits</span>
-                <h2>Grab these perks now. Affordablility and Luxury</h2>
-              </div>
-            </div>
+  <section class="vx-sec dark tight">
+    <div class="vx-wrap vx-grid c3">
+      <div class="vx-item"><h3>Our Estates</h3><p class="vx-muted">Site and service communities across Enugu, Asaba, Igbariam and Owerri.</p><a class="vx-link" href="{% url 'estates' %}">Explore estates &rarr;</a></div>
+      <div class="vx-item"><h3>Building Projects</h3><p class="vx-muted">Completed, ongoing and proposed residences built for comfort and value.</p><a class="vx-link" href="{% url 'buildingprojects' %}">View buildings &rarr;</a></div>
+      <div class="vx-item"><h3>Market Shops</h3><p class="vx-muted">Shops at Ishiagu Modern Market with flexible payment plans.</p><a class="vx-link" href="{% url 'ishiagu' %}">Inspect shops &rarr;</a></div>
+    </div>
+  </section>
 
-            <div class="col-xl-3 col-lg-4 col-6 col-small">
-              <div class="benefit-item wow fadeInUp delay-0-1s">
-                <div class="icon">
-                  <i class="fal fa-badge-dollar"></i>
-                </div>
-                <div class="content">
-                  <h6>Best prices</h6>
-                  <p>
-                    We offer the best deals in the market—ensuring that you get
-                    maximum value for your investment.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-6 col-small">
-              <div class="benefit-item wow fadeInUp delay-0-1s">
-                <div class="icon">
-                  <i class="fal fa-fan-table"></i>
-                </div>
-                <div class="content">
-                  <h6>Ventilation and space</h6>
-                  <p>
-                    Enjoy airy, well-ventilated spaces that provide natural
-                    light and fresh air, promoting a healthy and comfortable
-                    lifestyle.
-                  </p>
-                </div>
-              </div>
-            </div>
-         
-            <div class="col-xl-3 col-lg-4 col-6 col-small">
-              <div class="benefit-item wow fadeInUp delay-0-1s">
-                <div class="icon">
-                  <i class="fal fa-faucet-drip"></i>
-                </div>
-                <div class="content">
-                  <h6>Water Supply</h6>
-                  <p>
-                    We understand the importance of clean, uninterrupted water
-                    supply. Our properties are located in areas with 24/7 water
-                    availability.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-6 col-small">
-              <div class="benefit-item wow fadeInUp delay-0-1s">
-                <div class="icon">
-                  <i class="fal fa-water"></i>
-                </div>
-                <div class="content">
-                  <h6>Good Drainage System</h6>
-                  <p>
-                    Our properties feature a well-planned drainage system
-                    designed to prevent flooding, manage wastewater efficiently,
-                    and ensure a clean, hygienic environment.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-6 col-small">
-              <div class="benefit-item wow fadeInUp delay-0-1s">
-                <div class="icon">
-                  <i class="fal fa-border-all"></i>
-                </div>
-                <div class="content">
-                  <h6>Perimeter Fencing</h6>
-                  <p>
-                    Security and privacy are key! Our properties come with
-                    high-quality perimeter fencing, providing enhanced security,
-                    defined boundaries, and controlled access.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-6 col-small">
-              <div class="benefit-item wow fadeInUp delay-0-1s">
-                <div class="icon">
-                  <i class="fal fa-plug"></i>
-                </div>
-                <div class="content">
-                  <h6>Power Supply</h6>
-                  <p>
-                    Our properties come with access to stable electricity and
-                    backup power solutions where necessary, so you can enjoy a
-                    stress-free and convenient lifestyle.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-6 col-small">
-              <div class="benefit-item wow fadeInUp delay-0-1s">
-                <div class="icon">
-                  <i class="fal fa-lock-alt"></i>
-                </div>
-                <div class="content">
-                  <h6>Security</h6>
-                  <p>
-                    Your safety is our priority. Our properties are located in
-                    secure neighborhoods with gated access, CCTV surveillance,
-                    and security personnel, so you and your loved ones can live
-                    with peace of mind.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-6 col-small">
-              <div class="benefit-item wow fadeInUp delay-0-1s">
-                <div class="icon">
-                  <i class="fal fa-road"></i>
-                </div>
-                <div class="content">
-                  <h6>Good Road Network</h6>
-                  <p>
-                    Seamless connectivity is essential! Our properties are
-                    located in areas with well-paved roads, easy access to major
-                    highways, and smooth transportation routes
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-6 col-small">
-              <div class="benefit-item wow fadeInUp delay-0-1s">
-                <div class="icon">
-                  <i class="fal fa-solar-panel"></i>
-                </div>
-                <div class="content">
-                  <h6>Solar Street Lamps & Poles</h6>
-                  <p>
-                    We prioritize eco-friendly and energy-efficient solutions
-                    with solar-powered street lights that provide bright,
-                    reliable, and sustainable illumination.
-                  </p>
-                </div>
-              </div>
-            </div>
+  <section class="vx-sec stone">
+    <div class="vx-wrap vx-split">
+      <div>
+        <div class="vx-eyebrow">More than just transactions</div>
+        <h2 class="vx-h2">Your trusted<br>investment house</h2>
+        <p class="vx-lead" style="margin-top:20px">We don't just sell properties; we help you make your dream home ownership a reality. We specialize in site and service estates and building developments, with properties tailored to your needs.</p>
+        <p class="vx-muted">Whether you are a first time home buyer, a seasoned investor or a family looking for a fresh start, we treat every interaction as an opportunity to build trust, transparency and long term relationships.</p>
+        <a href="{% url 'about' %}" class="vx-btn">See more about us</a>
+      </div>
+      <img class="vx-img" src="/static/estate/images/anew/design/cliff.jpg" alt="Estate homes">
+    </div>
+  </section>
 
-            <!-- <div class="col-12">
-                        <a href="#" class="more-btn mt-5">More Benefits <i class="fal fa-angle-down"></i></a>
-                    </div> -->
-          </div>
-        </div>
-      </section>
-      <!-- Benefits Area end -->
+  <section class="vx-sec tight line"><div class="vx-wrap">{% include 'estate/_vx_reasons.html' %}</div></section>
 
-      <!-- Counter Area start -->
-      <section class="counter-area pb-110 rpb-100">
-        <div class="container">
-          <div class="row">
-            <div class="col-xl-3 col-lg-4 col-6">
-              <div class="counter-item wow fadeInUp delay-0-1s">
-                <span class="counter-count">8</span>
-                <h6>Estates</h6>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-6">
-              <div class="counter-item wow fadeInUp delay-0-1s">
-                <span class="counter-count">50</span>
-                <h6>Buildings</h6>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-6">
-              <div class="counter-item wow fadeInUp delay-0-1s">
-                <span class="counter-count">30,000<sup>m2</sup></span>
-                <h6>of available land</h6>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-6">
-              <div class="counter-item wow fadeInUp delay-0-1s">
-                <span class="counter-count">5</span>
-                <h6>States in the federation</h6>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Counter Area end -->
+  <section class="vx-sec line">
+    <div class="vx-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px">
+        <div><div class="vx-eyebrow">Now selling</div><h2 class="vx-h2">Homes that tell your story</h2><p class="vx-muted" style="max-width:640px;margin:14px 0 0">Discover our premium estates, properties and successful real estate projects that redefine modern living. Each development is designed with top tier infrastructure, comfort and elegance.</p></div>
+        <a class="vx-link" href="{% url 'estates' %}">See all estates</a>
+      </div>
+      <div class="vx-grid c3">{% include 'estate/_vx_cards.html' %}</div>
+    </div>
+  </section>
 
- 
+  <section class="vx-figure" style="margin:0;border:0;height:clamp(240px,40vw,480px);background-image:url('{% hero_image 'home_banner' %}')" aria-label="Now selling"></section>
 
-      <!-- Developer/properties Area start -->
-      <section class="developer-area rel z-1 py-120 rpb-100">
-        <div class="container">
-          <div class="row justify-content-between pb-25">
-            <div class="col-lg-12">
-              <div class="section-title wow fadeInRight">
-                <span class="sub-title mb-65">Projects</span>
-              </div>
-            </div>
-            <div class="col-lg-5">
-              <div class="section-title mb-35 wow fadeInRight">
-                <h2>Explore Our Estates, Properties & Projects</h2>
-              </div>
-            </div>
-            <div class="col-lg-6">
-              <div class="section-text mb-25 wow fadeInLeft">
-                <p>
-                  Discover our premium estates, stunning properties, and
-                  successful real estate projects that redefine modern living.
-                  Each development is designed with top-tier infrastructure,
-                  comfort, and elegance, ensuring the perfect blend of luxury
-                  and affordability.
-                </p>
-              </div>
-              <div class="socials mb-35 wow fadeInLeft">
-                <b><a>also see our socials</a></b>
-                <div class="social-style-one">
-                  <a href="https://www.facebook.com/share/1BX61CGSGs/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                  <a href="https://youtube.com/@vaticantv244?si=5MaLBS78_IR_n_aY" target="_blank"><i class="fab fa-youtube"></i></a>
-                  <a href="https://www.tiktok.com/@vaticangardenprojects?_t=ZM-8vAqIRJLJ0H&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
-                  <a href="https://wa.me/2348091647093" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                  <!-- <a href="#"><i class="fab fa-instagram"></i></a> -->
-                  
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row gap-40">
-            <div class="col-xl-4 col-md-6">
-              <div class="developer-item wow fadeInUp">
-                <img
-                  height="660px"
-                  src="/static/estate/images/anew/house16.jpg"
-                  alt="Developer"
-                  loading="lazy" 
-                />
-                <div class="developer-content">
-                  <div class="icon"><i class="fal fa-building"></i></div>
-                  <h3><a href="">CANAAN CITY ESTATE ITUKU OZALLA, ENUGU</a></h3>
-                  <p>
-                    Canaan City Estate Ituku Ozalla, Enugu is designed as a site
-                    and service estate with proposed infrastructures to offer
-                    great residential lifestyle and a commercial hub that will
-                    guarantee safety and serenity.
-                  </p>
-                  <a href="{% url 'estates' %}" class="details-btn"
-                    ><i class="fal fa-long-arrow-right"></i
-                  ></a>
-                  <!-- <a class="details-btn" href="project-details.html"><i class="fal fa-long-arrow-right"></i></a> -->
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-4 col-md-6">
-              <div class="developer-item wow fadeInUp">
-                <img
-                  height="660px"
-                  src="/static/estate/images/anew/house18.jpg"
-                  alt="Developer"
-                  loading="lazy" 
-                />
-                <div class="developer-content">
-                  <div class="icon"><i class="fal fa-warehouse"></i></div>
-                  <h3><a href="">REDAN CITY OBINZE OWERRI</a></h3>
-                  <p>
-                    Redan City Obinze Owerri indeed is a promising development,
-                    offering a blend of residential and commercial spaces
-                    designed to foster a vibrant and dynamic REDAN community.
-                    Prioritizing safety and serenity underscores a commitment to
-                    creating an environment where residents can thrive and
-                    businesses can flourish.
-                  </p>
-                  <a href="{% url 'estates' %}" class="details-btn"
-                    ><i class="fal fa-long-arrow-right"></i
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-4 col-md-6">
-              <div class="developer-item wow fadeInUp">
-                <img
-                  height="660px"
-                  src="/static/estate/images/anew/house20.jpg"
-                  alt="Developer"
-                  loading="lazy" 
-                />
-                <div class="developer-content">
-                  <div class="icon"><i class="fal fa-gopuram"></i></div>
-                  <h3><a>VATICAN GARDEN ESTATE IGBARIAM ANAMBRA</a></h3>
-                  <p>
-                    Vatican Gardens Estate Igbariam is designed as a site and
-                    service Estate with infrastructures to offer great
-                    residential lifestyle and a commercial hub that will
-                    guarantee safety and serenity.
-                  </p>
-                  <a href="{% url 'estates' %}" class="details-btn"
-                    ><i class="fal fa-long-arrow-right"></i
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-12">
-              <a
-                href="{% url 'estates' %}"
-                class="theme-btn mt-10 wow fadeInUp delay-0-2s"
-                >See all projects</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Developer Area end -->
-
-
-
-      
+  <section class="vx-sec paper2 line">
+    <div class="vx-wrap">
+      <div class="vx-eyebrow">Infrastructure</div>
+      <h2 class="vx-h2" style="margin-bottom:40px">Affordability meets permanence</h2>
+      {% include 'estate/_vx_benefits.html' %}
+    </div>
+  </section>
+</div>
 {% endblock body %}

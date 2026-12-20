@@ -1,0 +1,50 @@
+{% load estate_nav %}{% get_nav_estates as nav_estates %}
+{% with u=request.resolver_match.url_name %}
+<div class="vx">
+  <div class="vx-top">
+    <div class="vx-wrap">
+      <span>Trusted · Transparent · Tailored for you</span>
+      <a href="tel:+2347083600327">+234 708 360 0327</a>
+    </div>
+  </div>
+</div>
+<header class="vx vx-head">
+  <div class="vx-wrap">
+    <nav class="side" aria-label="Primary">
+      <ul>
+        <li><a href="{% url 'home' %}" class="{% if u == 'home' %}on{% endif %}">Home</a></li>
+        <li><a href="{% url 'about' %}" class="{% if u == 'about' %}on{% endif %}">About</a></li>
+        <li class="vx-dd">
+          <a href="{% url 'estates' %}" class="{% if u == 'estates' or u == 'estate_detail' %}on{% endif %}">Our Estates</a>
+          {% if nav_estates %}<ul>{% for e in nav_estates %}<li><a href="{% url 'estate_detail' e.slug %}">{{ e.name }}</a></li>{% endfor %}</ul>{% endif %}
+        </li>
+        <li><a href="{% url 'vigor_partnership' %}" class="{% if u == 'vigor_partnership' %}on{% endif %}">Vigor Partnership</a></li>
+      </ul>
+    </nav>
+    <a href="{% url 'home' %}" class="vx-logo"><img src="/static/estate/images/anew/vcp_logo.png" alt="Vatican City Properties Ltd"></a>
+    <nav class="side right" aria-label="Secondary">
+      <ul>
+        <li><a href="{% url 'downloadables' %}" class="{% if u == 'downloadables' %}on{% endif %}">Downloads</a></li>
+        <li><a href="{% url 'gallery' %}" class="{% if u == 'gallery' %}on{% endif %}">Gallery</a></li>
+        <li><a href="{% url 'realtors_check' %}" class="{% if u == 'realtors_check' %}on{% endif %}">Check Realtor</a></li>
+        <li><a href="{% url 'realtor_register' %}">Register</a></li>
+        <li><a href="{% url 'contact' %}" class="{% if u == 'contact' %}on{% endif %}">Contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="vx-burger" aria-label="Open menu" aria-expanded="false" aria-controls="vxDrawer"
+      onclick="var d=document.getElementById('vxDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+  </div>
+  <nav class="vx-drawer" id="vxDrawer" aria-label="Mobile">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'about' %}">About Us</a>
+    <a href="{% url 'estates' %}">Our Estates</a>
+    {% for e in nav_estates %}<a class="sub" href="{% url 'estate_detail' e.slug %}">{{ e.name }}</a>{% endfor %}
+    <a href="{% url 'vigor_partnership' %}">Vigor Partnership</a>
+    <a href="{% url 'downloadables' %}">Downloads</a>
+    <a href="{% url 'gallery' %}">Gallery</a>
+    <a href="{% url 'realtors_check' %}">Check Realtor</a>
+    <a href="{% url 'realtor_register' %}">Register Realtors</a>
+    <a href="{% url 'contact' %}">Contact Us</a>
+  </nav>
+</header>
+{% endwith %}

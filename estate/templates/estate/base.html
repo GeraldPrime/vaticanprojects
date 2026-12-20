@@ -315,7 +315,9 @@
         
     {% endblock style %}
         
-  </head>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Raleway:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/estate/css/vx.css?v=5">
+    </head>
   <body>
     <div class="page-wrapper">
       <!-- Preloader -->
@@ -355,224 +357,14 @@
         </div>
       </div>
 
-      <!-- main header -->
-      <header class="main-header">
-        <!--Header-Upper-->
-        <div class="header-upper">
-          <div class="container clearfix">
-            <div class="header-inner rel d-flex align-items-center">
-              <div class="logo-outer">
-                <!-- <div class="logo"><a ><img style="height: 85px;" src="/static/estate/images/anew/vatican_logo.png" alt="Logo" title="Logo"></a></div> -->
-                <div class="logo">
-                  <a
-                    ><img
-                      style="
-                        height: 85px;
-                        background-color: white;
-                        border-radius: 8px;
-                        padding: 3px;
-                      "
-                      src="/static/estate/images/anew/vcp_logo.png"
-                      alt="Vatican City Properties Ltd"
-                      title="Vatican City Properties Ltd"
-                  /></a>
-                </div>
-              </div>
-
-              <div class="nav-outer mx-auto clearfix">
-                <!-- Main Menu -->
-                <nav class="main-menu navbar-expand-lg">
-                  <div class="navbar-header py-10">
-                    <div class="mobile-logo">
-                      <a>
-                        <img
-                          style="
-                            height: 60px;
-                            background-color: white;
-                            border-radius: 8px;
-                            padding: 2px;
-                          "
-                          src="/static/estate/images/anew/vcp_logo.png"
-                          alt="Logo"
-                          title="Logo"
-                        />
-                      </a>
-                    </div>
-
-                    <!-- Toggle Button -->
-                    <button
-                      type="button"
-                      class="navbar-toggle"
-                      data-bs-toggle="collapse"
-                      data-bs-target=".navbar-collapse"
-                    >
-                      <span class="icon-bar"></span>
-                      <span class="icon-bar"></span>
-                      <span class="icon-bar"></span>
-                    </button>
-                  </div>
-
-                  <div class="navbar-collapse collapse clearfix">
-                    <ul class="navigation clearfix">
-                      <li>
-                        <a href="{% url 'home' %}">Home</a>
-                        <ul></ul>
-                      </li>
-                      <li><a href="{% url 'about' %}">About</a></li>
-
-                      <li class="dropdown">
-                        <a href="{% url 'estates' %}">Our Estates</a>
-                        <ul>
-                          {% for nav_estate in nav_estates %}
-                          <li><a href="{% url 'estate_detail' nav_estate.slug %}">{{ nav_estate.name }}</a></li>
-                          {% endfor %}
-                        </ul>
-                      </li>
-
-                      <li><a href="{% url 'vigor_partnership' %}">Vigor Partnership</a></li>
-
-                      <li><a href="{% url 'downloadables' %}">Downloads</a></li>
-
-                      <li><a href="{% url 'gallery' %}">Gallery</a></li>
-
-                      <li><a href="{% url 'realtors_check' %}">Check Realtor</a></li>
-
-                      <li><a href="{% url 'realtor_register' %}">Register Realtors</a></li>
-
-                      <li><a href="{% url 'contact' %}">Contact Us</a></li>
-                    </ul>
-                  </div>
-                </nav>
-                <!-- Main Menu End-->
-              </div>
-
-              {% comment %}Register Realtors is now in the main menu
-              <div class="menu-btns">
-                <a
-                  href="{% url 'realtor_register' %}"
-                  class="theme-btn style-three"
-                  >Realtors Registeration <i class="far fa-user-plus"></i
-                ></a>
-              </div>
-              {% endcomment %}
-            </div>
-          </div>
-        </div>
-        <!--End Header Upper-->
-      </header>
+      {% include 'estate/_vx_header.html' %}
 
       
       {% block body %}
         
       {% endblock body %}
         
-      <!-- footer area start -->
-      <footer class="main-footer rel z-1">
-        <div
-          class="footer-top pt-120 pb-190"
-          style="background-image: url(/static/estate/images/footer/footer-top-bg.jpg)"
-        >
-          <div class="container">
-            <div class="row gap-100 justify-content-center">
-              <div class="col-xl-4 col-lg-7">
-                <div class="section-title text-white mb-50">
-                  <span class="sub-title mb-50 rmb-20">Potential Client?</span>
-                  <h2 style="color: whitesmoke;">Reach Out</h2>
-                </div>
-                <!-- <a href="https://webmail.webserver247.com/" class="theme-btn style-two mt-35"><i class="fal fa-envelope"></i>Check mail</a> -->
-              </div>
-              <div class="col-xl-3 col-lg-5">
-                <div class="footer-top-text mb-50">
-                  23 Liberty Estate Phase 2 by library bustop independence
-                  layout <b>Enugu</b> <br />
-                  <!-- <a class="d-inline-block mt-30" href="#"><small><i class="fas fa-location"></i> Look at the map</small></a> -->
-                </div>
-              </div>
-              <div class="col-xl-3">
-                
-                <div class="footer-top-text mb-50">
-                  <!-- <a href="callto:2348091647093">+234 809 164 7093</a><br> -->
-                  <a href="tel:+2347083600327">+2347083600327</a><br />
-                  <!-- <a href="mailto:info@dax.com">info@dax.com</a><br> -->
-                  <a href="mailto:info@vaticanprojects.com"
-                    >info@vaticanprojects.com</a
-                  ><br />
-                  <a href="{% url 'contact' %}" class="theme-btn style-two mt-35"
-                    ><i class="fal fa-envelope"></i> Send a Message</a
-                  >
-                </div>
-              </div>
-            </div>
-            <a
-              href="https://webmail.webserver247.com/"
-              class="theme-btn style-two mt-35"
-              ><i class="fal fa-envelope"></i>Check mail</a
-            >
-          </div>
-        </div>
-
-        <div class="footer-bottom pt-100 pb-70">
-          <div class="container">
-            <div class="row">
-              <div class="col-xl-2 col-md-4">
-                <div class="footer-logo mb-50 text-center text-md-start">
-                  <a
-                    ><img
-                      style="height: 95px; background-color: white; border-radius: 8px; padding: 3px"
-                      src="/static/estate/images/anew/vcp_logo.png"
-                      alt="Vatican City Properties Ltd"
-                  /></a>
-                </div>
-              </div>
-              <div class="col-xl-5 col-md-8">
-                <div
-                  class="footer-text text-white mb-50 text-center text-md-start"
-                >
-                  <b>Why Wait?</b> Your Dream Home Awaits! Don't miss out on
-                  exclusive listings and unbeatable deals. Whether you're
-                  buying, selling, or investing, we make the process easy and
-                  hassle-free.
-                </div>
-              </div>
-              <div class="col-xl-2 col-md-4">
-                <div class="footer-social text-center text-md-start">
-                  <div class="social-style-one mb-50">
-                    <a
-                      href="https://www.facebook.com/share/1BX61CGSGs/?mibextid=wwXIfr"
-                      target="_blank"
-                      ><i class="fab fa-facebook-f"></i
-                    ></a>
-                    <a
-                      href="https://youtube.com/@vaticantv244?si=5MaLBS78_IR_n_aY"
-                      target="_blank"
-                      ><i class="fab fa-youtube"></i
-                    ></a>
-                    <a
-                      href="https://www.tiktok.com/@vaticangardenprojects?_t=ZM-8vAqIRJLJ0H&_r=1"
-                      target="_blank"
-                      ><i class="fab fa-tiktok"></i
-                    ></a>
-                    <a href="https://wa.me/2348091647093" target="_blank"
-                      ><i class="fab fa-whatsapp"></i
-                    ></a>
-                    <!-- <a href="+234 809 164 7093"><i class="fab fa-whatsapp"></i></a> -->
-                    <!-- <a href="#"><i class="fab fa-twitter"></i></a>
-                                    <a href="#"><i class="fab fa-instagram"></i></a> -->
-                  </div>
-                </div>
-              </div>
-              <div class="col-xl-3 col-md-8">
-                <div
-                  class="copyright-area mb-50 text-xl-end text-center text-md-start"
-                >
-                  <!-- © 2023 DAX Residental Complex. All Rights Reserved / <a href="#">Privaci Policy</a> / <a href="#">Cookies</a> -->
-                  <p>© made by <a href="https://geralddevs.vercel.app/" target="_blank" rel="noopener noreferrer">Gerald Devs</a></p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      {% include 'estate/_vx_footer.html' %}
       <!-- footer area end -->
 
       <!-- Scroll Top Button -->
