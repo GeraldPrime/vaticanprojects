@@ -1037,6 +1037,9 @@ class SitePage(models.Model):
     slug = models.SlugField(max_length=100, unique=True)
     title = models.CharField(max_length=200)
     content = models.TextField(blank=True, help_text="Rich text (HTML)")
+    video_file = models.FileField(upload_to='pages/videos/', blank=True, null=True)
+    video_title = models.CharField(max_length=150, blank=True)
+    video_description = models.CharField(max_length=300, blank=True, help_text="Short description shown beside the video")
     is_active = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)
 

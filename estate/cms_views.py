@@ -230,6 +230,19 @@ def page_edit(request, slug):
         page.title = request.POST.get("title", "").strip() or page.title
         page.content = clean_html(request.POST.get("content", ""))
         page.is_active = "is_active" in request.POST
+        page.video_title = request.POST.get("video_title", "").strip()[:150]
+        page.video_description = request.POST.get("video_description", "").strip()[:300]
+        vf = request.FILES.get("video_file")
+        if vf:
+            if os.path.splitext(vf.name)[1].lower() not in {".mp4", ".webm", ".mov", ".m4v"}:
+                messages.error(request, "Video must be an mp4, webm or mov file. Nothing was saved.")
+                return redirect("page_edit", slug=page.slug)
+            if vf.size > 150 * 1024 * 1024:
+                messages.error(request, "Video must be under 150MB. Nothing was saved.")
+                return redirect("page_edit", slug=page.slug)
+            page.video_file = vf
+        elif request.POST.get("remove_video_file"):
+            page.video_file = None
         page.save()
         messages.success(request, f"'{page.title}' saved.")
         return redirect("page_edit", slug=page.slug)
