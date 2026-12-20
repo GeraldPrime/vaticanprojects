@@ -1,80 +1,199 @@
 {% extends 'estate/base.html' %}
-{% load estate_nav %}
-
+{% load static estate_nav %}
+{% block title %}About Us | Vatican City Properties{% endblock %}
 {% block body %}
-<div class="vx">
-  <section class="vx-intro">
-    <div class="vx-wrap">
-      <div class="vx-eyebrow">About Vatican City Properties Ltd</div>
-      <div class="row1">
-        <h1 class="vx-h1">Crafting dreams,<br>building legacies</h1>
-        <p class="vx-muted">A premier real estate development and management company in Nigeria.</p>
-      </div>
-      <div class="vx-figure" style="background-image:url('{% hero_image 'about' %}')"></div>
+<section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                About Vatican Gardens Projects
+              </span>
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">
+                Your Trusted Real Estate Development Company
+              </h1>
+            </div>
+            <div class="lg:col-span-4 lg:text-right">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Building enduring site-and-service communities and architectural homes across five Nigerian states.
+              </p>
+            </div>
+          </div>
+          <div class="border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <img src="{% hero_image 'about' %}" alt="Minimalist architectural concrete courtyard with reflection pool" class="w-full h-[440px] object-cover">
+          </div>
+        </div>
+      </section>
+<section class="bg-obsidian text-on-obsidian border-b border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">
+              Our Philosophy
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-on-obsidian text-balance">
+              More Than Just Transactions
+            </h2>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg max-w-prose">
+            <p class="font-body text-body-lg text-on-obsidian text-pretty">
+              We don&#39;t just sell properties—we help you make your dream home ownership a reality. With years of experience in real estate development, we specialize in site-and-service estates and residential building developments tailored to meet your needs.
+            </p>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              We believe real estate isn&#39;t just about buying and selling—it&#39;s about creating a future. We take the time to understand your needs, lifestyle, and aspirations so that every recommendation is aligned with your goals. Whether you are a first-time homebuyer, a seasoned real estate investor, or a family looking for a fresh start, we treat every interaction as an opportunity to build trust, transparency, and long-term relationships.
+            </p>
+          </div>
+        </div>
+      </section>
+<section class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Who We Are</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Vision, Mission &amp; Core Values</h2>
     </div>
-  </section>
-
-  <section class="vx-sec dark">
-    <div class="vx-wrap vx-split" style="align-items:start">
-      <div><div class="vx-eyebrow">What we do</div><h2 class="vx-h2">More than just<br>transactions</h2></div>
-      <div>
-        <p class="vx-lead">Vatican City Properties Ltd is a premier real estate development and management company in Nigeria, dedicated to transforming the landscape of property ownership and investment. With a reputation for excellence, integrity and innovation, we specialize in creating world class residential and mixed use development estates that blend modern architecture with functionality and sustainability.</p>
-        <p class="vx-muted">We take the time to understand your needs, lifestyle and aspirations so that every recommendation is tailored to your goals. Our commitment doesn't end at closing: we stay connected, offering guidance, market insights and support whenever you need it.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <span class="font-mono text-mono-md text-light-on-surface-variant">01 · VISION</span>
+        <h3 class="font-title text-title-lg text-light-primary">Our Vision</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">To be the cornerstone of real estate excellence in Nigeria, setting the benchmark for innovation, sustainability, and trust that create a global legacy of prosperity and beauty for generations to come.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="vx-sec stone">
-    <div class="vx-wrap vx-split">
-      <img class="vx-img" src="/static/estate/images/anew/design/residence.jpg" alt="Residential development">
-      <div>
-        <div class="vx-eyebrow">Vision statement</div>
-        <p class="vx-lead">To be the cornerstone of real estate excellence in Nigeria, setting the benchmark for innovation, sustainability, and trust that create a global legacy of prosperity and beauty for generations to come.</p>
-        <div class="vx-eyebrow" style="margin-top:32px">Mission statement</div>
-        <p class="vx-lead">Our mission is to deliver exceptional value to our clients by offering tailored real estate solutions that meet their needs, whether for investment, living, or business purposes. We are guided by a commitment to quality and community development.</p>
-        <div class="vx-eyebrow" style="margin-top:32px">Our core values</div>
-        <p class="vx-mono">Service · Excellence · Integrity · Responsibility · Accountability</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="vx-sec"><div class="vx-wrap">
-    <div class="vx-eyebrow">Why choose us</div>
-    <h2 class="vx-h2" style="margin-bottom:40px">Four pillars of trust</h2>
-    {% include 'estate/_vx_reasons.html' %}
-  </div></section>
-
-  <section class="vx-sec paper2 line"><div class="vx-wrap">
-    <div class="vx-eyebrow">Benefits from our estates and buildings</div>
-    <h2 class="vx-h2" style="margin-bottom:40px">Built in from the start</h2>
-    {% include 'estate/_vx_benefits.html' %}
-  </div></section>
-
-  <section class="vx-sec dark">
-    <div class="vx-wrap">
-      <div class="vx-eyebrow">What our clients say</div>
-      <h2 class="vx-h2" style="margin-bottom:40px">In their words</h2>
-      <div class="vx-grid c2">
-        <div class="vx-item"><p style="font-size:18px;color:var(--vx-paper)">&ldquo;Finding a home was stress free with them! The process was smooth, and I got a great deal. Highly recommend their services!&rdquo;</p></div>
-        <div class="vx-item"><p style="font-size:18px;color:var(--vx-paper)">&ldquo;Their estates are well planned, with good roads and constant power. I&rsquo;m really happy with my investment!&rdquo;</p></div>
-        <div class="vx-item"><p style="font-size:18px;color:var(--vx-paper)">&ldquo;From my first inquiry to moving in, their team was professional and supportive. The security and drainage systems are top notch!&rdquo;</p></div>
-        <div class="vx-item"><p style="font-size:18px;color:var(--vx-paper)">&ldquo;I love the estate&rsquo;s clean environment, reliable water supply, and spacious layout. It&rsquo;s the best real estate decision I&rsquo;ve made!&rdquo;</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="vx-sec">
-    <div class="vx-wrap">
-      <div class="vx-eyebrow">Find us in multiple locations across Nigeria</div>
-      <h2 class="vx-h2" style="margin-bottom:40px">Always within reach</h2>
-      <div class="vx-grid c3">
-        <div class="vx-item"><h3>Enugu (Head office)</h3><p>23 Liberty Estate Phase 2, By Library Bustop, Independence Layout, Enugu.</p></div>
-        <div class="vx-item"><h3>Lagos</h3><p>3 Nwachukwu Drive, Besides Meal and Event, Opposite Atunike Plaza, Okota Road, Lagos.</p></div>
-        <div class="vx-item"><h3>Asaba</h3><p>Suite 26, De-Park Plaza, 135 Ibusa Road, Off Coker Bustop, Asaba, Delta State.</p></div>
-        <div class="vx-item"><h3>Awka</h3><p>Hall Mart Plaza, By Udoka Bustop, By Kwata Bridge, Awka, Anambra State.</p></div>
-        <div class="vx-item"><h3>Owerri</h3><p>Plot CR/27 House Area V, By Holy Rosary Bustop, New Owerri, Port Harcourt Expressway, Owerri, Imo State.</p></div>
+      <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <span class="font-mono text-mono-md text-light-on-surface-variant">02 · MISSION</span>
+        <h3 class="font-title text-title-lg text-light-primary">Our Mission</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Our mission is to deliver exceptional value to our clients by offering tailored real estate solutions that meet their needs, whether for investment, living, or business purposes. We are guided by a commitment to quality and community development.</p>
       </div>
     </div>
-  </section>
-</div>
-{% endblock body %}
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-md">
+      <div class="border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">01</span><span class="font-title text-title-lg text-light-primary">Service</span></div>
+      <div class="border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">02</span><span class="font-title text-title-lg text-light-primary">Excellence</span></div>
+      <div class="border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">03</span><span class="font-title text-title-lg text-light-primary">Integrity</span></div>
+      <div class="border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">04</span><span class="font-title text-title-lg text-light-primary">Responsibility</span></div>
+      <div class="border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">05</span><span class="font-title text-title-lg text-light-primary">Accountability</span></div>
+      
+    </div>
+  </div>
+</section>
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5">
+            <div class="border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+              <img src="/static/estate/images/anew/design/home-5.jpg" alt="Cantilevered concrete architecture by Vatican Gardens" class="w-full h-[460px] object-cover">
+            </div>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                Why Choose Us
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary text-balance">
+                Four Pillars of Trust
+              </h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <div class="border-t border-light-primary pt-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">verified_user</span>
+                  <h3 class="font-title text-title-lg text-light-primary">Expert Guidance</h3>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">
+                  Our team of professionals is dedicated to helping you navigate the real estate market with clarity and ease.
+                </p>
+              </div>
+              <div class="border-t border-light-primary pt-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">insights</span>
+                  <h3 class="font-title text-title-lg text-light-primary">Market Insights</h3>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">
+                  Stay ahead with exclusive access to emerging corridors, verified listings, and high-yield investment phases.
+                </p>
+              </div>
+              <div class="border-t border-light-primary pt-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">handshake</span>
+                  <h3 class="font-title text-title-lg text-light-primary">Seamless Experience</h3>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">
+                  From property search and site inspection to closing the deal, we handle every step so you move forward stress-free.
+                </p>
+              </div>
+              <div class="border-t border-light-primary pt-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">tune</span>
+                  <h3 class="font-title text-title-lg text-light-primary">Personalized Service</h3>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">
+                  We listen, understand, and match you with the right estate plot or building based on your lifestyle and budget.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+<section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg tabular-nums border-b border-light-outline-variant pb-section-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-display text-display-lg-mobile lg:text-display-lg text-light-primary">8</p>
+              <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Estates Developed</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-display text-display-lg-mobile lg:text-display-lg text-light-primary">50+</p>
+              <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Buildings Completed</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-display text-headline-lg text-light-primary">30,000m²</p>
+              <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Available Land</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-display text-display-lg-mobile lg:text-display-lg text-light-primary">5</p>
+              <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">States in Nigeria</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-xl">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                Headquarters
+              </span>
+              <h2 class="font-headline text-headline-md text-light-primary">
+                23 Liberty Estate Phase 2, Independence Layout, Enugu
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Visit our Enugu office by Library Bus Stop or explore our active estates across Enugu, Imo, Anambra, and Ebonyi.
+              </p>
+            </div>
+            <a href="{% url 'estates' %}" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+              <span>Explore Our Estates</span>
+            </a>
+          </div>
+        </div>
+      </section>
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">In Their Words</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">What Our Clients Say</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+    <figure class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span><blockquote class="font-body text-body-md text-light-on-surface text-pretty">Finding a home was stress-free with them! The process was smooth, and I got a great deal. Highly recommend their services!</blockquote><figcaption class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Verified Client</figcaption></figure>
+    <figure class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span><blockquote class="font-body text-body-md text-light-on-surface text-pretty">Their estates are well-planned, with good roads and constant power. I'm really happy with my investment!</blockquote><figcaption class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Verified Client</figcaption></figure>
+    <figure class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span><blockquote class="font-body text-body-md text-light-on-surface text-pretty">From my first inquiry to moving in, their team was professional and supportive. The security and drainage systems are top-notch!</blockquote><figcaption class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Verified Client</figcaption></figure>
+    <figure class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span><blockquote class="font-body text-body-md text-light-on-surface text-pretty">I love the estate's clean environment, reliable water supply, and spacious layout. It's the best real estate decision I've made!</blockquote><figcaption class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Verified Client</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Visit Us</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Our Offices</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Office</span><h3 class="font-title text-title-lg text-light-primary">Enugu · Head Office</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">23 Liberty Estate Phase 2, By Library Bustop, Independence Layout, Enugu.</p></div>
+    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Office</span><h3 class="font-title text-title-lg text-light-primary">Lagos</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">3 Nwachukwu Drive, Besides Meal and Event, Opposite Atunike Plaza, Okota Road, Lagos.</p><a href="tel:09084823980" class="font-mono text-mono-md text-light-primary underline underline-offset-4">09084823980</a></div>
+    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Office</span><h3 class="font-title text-title-lg text-light-primary">Asaba</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Suite 26, De-Park Plaza, 135 Ibusa Road, Off Coker Bustop, Asaba, Delta State.</p><a href="tel:07017827131" class="font-mono text-mono-md text-light-primary underline underline-offset-4">07017827131</a></div>
+    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Office</span><h3 class="font-title text-title-lg text-light-primary">Awka</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Hall Mart Plaza, By Udoka Bustop, By Kwata Bridge, Awka, Anambra State.</p><a href="tel:08135570158" class="font-mono text-mono-md text-light-primary underline underline-offset-4">08135570158</a></div>
+    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Office</span><h3 class="font-title text-title-lg text-light-primary">Owerri</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Plot CR/27 House Area V, By Holy Rosary Bustop, New Owerri, Port Harcourt Expressway, Owerri, Imo State.</p><a href="tel:07039146609" class="font-mono text-mono-md text-light-primary underline underline-offset-4">07039146609</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

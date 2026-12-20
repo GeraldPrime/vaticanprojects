@@ -1,18 +1,17 @@
 """Registry of editable hero (banner) images: key, label, where it shows, and the built-in default."""
 
 _IMG = "/static/estate/images/anew/"
+_D = _IMG + "design/"
 
 HERO_SLOTS = [
-    ("home", "Home page", "The big banner at the top of the home page", _IMG + "design/monolith.jpg"),
-    ("about", "About page", "Banner at the top of About", _IMG + "design/courtyard.jpg"),
-    ("estates", "Our Estates page", "Banner above the list of estates", _IMG + "design/masterplan.jpg"),
-    ("estate_default", "Estate pages (fallback)", "Used on an estate page that has no cover image of its own", _IMG + "design/masterplan.jpg"),
+    ("home", "Home page", "The large picture under the VATICAN title on the home page", _D + "home-1.jpg"),
+    ("home_banner", "Home page: investment house picture", "The picture beside 'Your Trusted Investment House'", _D + "home-5.jpg"),
+    ("about", "About page", "The wide picture under the heading on About", _D + "about-1.jpg"),
+    ("estates", "Our Estates page", "The wide picture above the list of estates", _D + "estates-1.jpg"),
+    ("estate_default", "Estate pages (fallback)", "Used on an estate page that has no cover image of its own", _D + "estates-1.jpg"),
+    ("buildings", "Building Projects page", "The wide picture at the top of Building Projects", _D + "build-1.jpg"),
+    ("ishiagu", "Ishiagu Market page", "The wide picture at the top of Ishiagu New Market Shops", _D + "ishiagu-1.jpg"),
     ("vigor", "Vigor Partnership page", "Banner at the top of Vigor Partnership", _IMG + "vigor/hero.jpg"),
-    ("downloads", "Downloads page", "Banner at the top of Downloads", _IMG + "formpic1.jpg"),
-    ("gallery", "Gallery page", "Banner at the top of Gallery", _IMG + "building-with-colorful-walls.jpg"),
-    ("realtors_check", "Check Realtor page", "Banner at the top of Check Realtor", _IMG + "manonlaptop.jpg"),
-    ("contact", "Contact page", "Banner at the top of Contact Us", _IMG + "womanmakingcallss.jpg"),
-    ("home_banner", "Home page: 'Now Selling' banner", "The photo behind 'Now Selling' further down the home page", _IMG + "design/valley.jpg"),
 ]
 
 DEFAULTS = {k: d for k, _l, _w, d in HERO_SLOTS}

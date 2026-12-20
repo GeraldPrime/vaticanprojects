@@ -986,6 +986,15 @@ class Estate(models.Model):
         return bool(self.content)
 
     @property
+    def state_key(self):
+        """Filter key for the estates page, taken from the location text."""
+        t = f"{self.location} {self.name}".lower()
+        for key, words in (("enugu", ("enugu",)), ("imo", ("owerri", "imo", "obinze")), ("anambra", ("anambra", "igbariam", "awka")), ("delta", ("asaba", "delta")), ("ebonyi", ("ebonyi", "ishiagu"))):
+            if any(w in t for w in words):
+                return key
+        return "other"
+
+    @property
     def video_embed_url(self):
         """Turn a YouTube/Vimeo watch link into an embeddable URL."""
         import re

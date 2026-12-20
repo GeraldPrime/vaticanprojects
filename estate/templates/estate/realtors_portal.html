@@ -1,0 +1,133 @@
+{% extends 'estate/base.html' %}
+{% load static estate_nav %}
+{% block title %}Realtors Portal | Vatican City Properties{% endblock %}
+{% block body %}
+<section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+              Realtors Portal · Check &amp; Register
+            </span>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">
+              Partner With Vatican Gardens
+            </h1>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Verify an accredited Vatican Gardens realtor by ID or phone number, or submit your registration to join our regional sales network.
+            </p>
+          </div>
+        </div>
+      </section>
+<section class="bg-light-surface-container-low border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <div id="check" class="lg:col-span-5 bg-light-surface border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Buyer Protection</span>
+        <h2 class="font-headline text-headline-md text-light-primary">Check Realtors</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Confirm that a representative is officially registered with Vatican City Properties before making any commitment.</p>
+      </div>
+      <form id="verify-form" method="get" action="{% url 'realtors_check' %}" class="flex flex-col gap-gutter-md">
+  <div class="flex flex-col gap-gutter-xs"><label for="search_query" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Referral Code, Name or Phone</label><input id="search_query" name="search_query" type="text" value="{{ search_query|default:'' }}" placeholder="e.g. 44709285, name or phone" class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <button type="submit" class="bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Verify Realtor</span></button>
+</form>
+    </div>
+    <div id="register" class="lg:col-span-7 bg-light-surface border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Accreditation Form</span>
+        <h2 class="font-headline text-headline-md text-light-primary">Realtors Registration</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Complete the form below to receive your official referral code and registration link.</p>
+      </div>
+      <form id="register-form" method="post" action="{% url 'realtor_register' %}" enctype="multipart/form-data" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+  {% csrf_token %}
+  <div class="flex flex-col gap-gutter-xs"><label for="reg-fn" class="font-label text-label-sm uppercase tracking-widest text-light-primary">First Name</label><input id="reg-fn" name="first_name" type="text" required placeholder="Adaeze" value="{{ form_data.first_name|default:'' }}"  class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="flex flex-col gap-gutter-xs"><label for="reg-ln" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Last Name</label><input id="reg-ln" name="last_name" type="text" required placeholder="Nwosu" value="{{ form_data.last_name|default:'' }}"  class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="flex flex-col gap-gutter-xs"><label for="reg-email" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Email Address</label><input id="reg-email" name="email" type="email" required placeholder="adaeze@agency.com" value="{{ form_data.email|default:'' }}"  class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="flex flex-col gap-gutter-xs"><label for="reg-phone" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Phone Number</label><input id="reg-phone" name="phone" type="tel" required placeholder="+234 800 000 0000" value="{{ form_data.phone|default:'' }}"  class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="sm:col-span-2 flex flex-col gap-gutter-xs"><label for="reg-address" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Address</label><textarea id="reg-address" name="address" rows="2" required class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0">{{ form_data.address|default:'' }}</textarea></div>
+  <div class="flex flex-col gap-gutter-xs"><label for="reg-country" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Country</label><input id="reg-country" name="country" type="text" required value="{{ form_data.country|default:'Nigeria' }}" class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="flex flex-col gap-gutter-xs"><label for="reg-image" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Profile Photo</label><input id="reg-image" name="image" type="file" accept="image/*" class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="flex flex-col gap-gutter-xs"><label for="reg-bank" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Bank Name</label><input id="reg-bank" name="bank_name" type="text" required placeholder="Bank name" value="{{ form_data.bank_name|default:'' }}"  class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="flex flex-col gap-gutter-xs"><label for="reg-accnum" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Account Number</label><input id="reg-accnum" name="account_number" type="text" required placeholder="0123456789" value="{{ form_data.account_number|default:'' }}"  class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="sm:col-span-2 flex flex-col gap-gutter-xs"><label for="reg-accname" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Account Name</label><input id="reg-accname" name="account_name" type="text" required placeholder="Account holder name" value="{{ form_data.account_name|default:'' }}"  class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="sm:col-span-2 flex flex-col gap-gutter-xs"><label for="reg-sponsor" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Sponsor Code</label><input id="reg-sponsor" name="sponsor_code" type="text" readonly value="{{ sponsor_code|default:'44709285' }}" class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0 opacity-70"><span class="font-body text-body-sm text-light-on-surface-variant">{% if referral_code %}You were referred by a realtor with code {{ sponsor_code }}.{% else %}Default sponsor code applied.{% endif %}</span></div>
+  <div class="sm:col-span-2 pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+    <span class="font-body text-body-sm text-light-on-surface-variant">You receive your referral code and link as soon as you register.</span>
+    <button type="submit" class="bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Complete Registration</span></button>
+  </div>
+</form>
+    </div>
+  </div>
+</section>
+{% if search_performed and realtor %}
+<section id="result" class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Search Result</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">{{ realtor.full_name }}</h2></div>
+      <span class="px-gutter-sm py-gutter-xs bg-success text-on-success font-label text-label-sm uppercase">{% if realtor.is_executive %}Verified Executive Realtor{% else %}Verified Realtor{% endif %}</span>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+      <div class="lg:col-span-4 bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        {% if realtor.image %}<img src="{{ realtor.image.url }}" alt="{{ realtor.full_name }}" class="w-32 h-32 object-cover border border-light-outline-variant">{% endif %}
+        <div class="border-t border-light-outline-variant pt-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Email</span><p class="font-body text-body-md text-light-primary mt-gutter-xs break-words">{{ realtor.email }}</p></div><div class="border-t border-light-outline-variant pt-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Phone</span><p class="font-body text-body-md text-light-primary mt-gutter-xs break-words">{{ realtor.phone }}</p></div><div class="border-t border-light-outline-variant pt-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Address</span><p class="font-body text-body-md text-light-primary mt-gutter-xs break-words">{{ realtor.address }}, {{ realtor.country }}</p></div><div class="border-t border-light-outline-variant pt-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Joined</span><p class="font-body text-body-md text-light-primary mt-gutter-xs break-words">{{ realtor.created_at|date:"M d, Y" }}</p></div>
+        {% if realtor.sponsor %}<div class="border-t border-light-outline-variant pt-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Referred By</span><p class="font-body text-body-md text-light-primary mt-gutter-xs break-words">{{ realtor.sponsor.full_name }} ({{ realtor.sponsor.referral_code }})</p></div>{% endif %}
+      </div>
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Total Commission</span><p class="font-headline text-headline-md text-light-primary mt-gutter-xs">₦{{ realtor.total_commission }}</p></div>
+          <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Paid</span><p class="font-headline text-headline-md text-light-primary mt-gutter-xs">₦{{ realtor.paid_commission }}</p></div>
+          <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Unpaid</span><p class="font-headline text-headline-md text-light-primary mt-gutter-xs">₦{{ realtor.unpaid_commission }}</p></div>
+        </div>
+        <div class="bg-stone-mid text-on-stone-mid border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Referral Code</span>
+          <div id="referralCode" class="font-mono text-headline-md text-light-primary tabular-nums">{{ realtor.referral_code }}</div>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Share this code with potential realtors to earn commission on their sales.</p>
+          <div class="flex flex-col sm:flex-row gap-gutter-sm">
+            <input type="text" id="referralLink" readonly value="{{ BASE_URL }}{% url 'realtor_register_with_referral' realtor.referral_code %}" class="flex-1 w-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0">
+            <button type="button" onclick="vxCopy('referralLink')" class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none transition-colors duration-state-change">Copy Link</button>
+            <button type="button" onclick="vxCopyText('referralCode')" class="border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change">Copy Code</button>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" onclick="shareWhatsApp()" class="border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change">WhatsApp</button>
+            <button type="button" onclick="shareTwitter()" class="border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change">Twitter</button>
+            <button type="button" onclick="shareTelegram()" class="border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change">Telegram</button>
+            <button type="button" onclick="shareEmail()" class="border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change">Email</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% if direct_referrals %}
+    <div class="flex flex-col gap-gutter-sm"><h3 class="font-title text-title-lg text-light-primary">Direct Referrals</h3>
+    <div class="overflow-x-auto border border-light-outline-variant"><table class="w-full"><thead><tr><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Name</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Code</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Date Joined</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Total Sales</th></tr></thead><tbody>
+    {% for referral in direct_referrals %}<tr><td class="p-gutter-sm border-b border-light-outline-variant font-body text-body-md text-light-primary">{{ referral.full_name }}</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md">{{ referral.referral_code }}</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md">{{ referral.created_at|date:"M d, Y" }}</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md">₦{{ referral.total_commission }}</td></tr>{% endfor %}
+    </tbody></table></div></div>
+    {% endif %}
+    {% if commissions %}
+    <div class="flex flex-col gap-gutter-sm"><h3 class="font-title text-title-lg text-light-primary">Commissions</h3>
+    <div class="overflow-x-auto border border-light-outline-variant"><table class="w-full"><thead><tr><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Description</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Property</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Amount</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Created</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Status</th></tr></thead><tbody>
+    {% for commission in commissions %}<tr><td class="p-gutter-sm border-b border-light-outline-variant font-body text-body-md">{{ commission.description }}</td><td class="p-gutter-sm border-b border-light-outline-variant font-body text-body-md">{{ commission.property_reference }}</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md">₦{{ commission.amount }}</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md">{{ commission.created_at|date:"M d, Y" }}</td><td class="p-gutter-sm border-b border-light-outline-variant font-label text-label-sm uppercase">{% if commission.is_paid %}Paid {{ commission.paid_date|date:"M d, Y" }}{% else %}Unpaid{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div></div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+function vxCopy(id){var el=document.getElementById(id);el.select();el.setSelectionRange(0,99999);try{navigator.clipboard.writeText(el.value)}catch(e){document.execCommand('copy')}}
+function vxCopyText(id){var t=document.getElementById(id).textContent.trim();try{navigator.clipboard.writeText(t)}catch(e){}}
+function _code(){return document.getElementById("referralCode").textContent.trim()}
+function _link(){return document.getElementById("referralLink").value}
+function shareWhatsApp(){window.open("https://wa.me/?text="+encodeURIComponent("Join Vatican City Properties as a realtor with my referral code: "+_code()+"\n\nRegister here: "+_link()),"_blank")}
+function shareTwitter(){window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent("Join Vatican City Properties as a realtor with my referral code: "+_code())+"&url="+encodeURIComponent(_link()),"_blank")}
+function shareTelegram(){window.open("https://t.me/share/url?url="+encodeURIComponent(_link())+"&text="+encodeURIComponent("Join Vatican City Properties as a realtor with my referral code: "+_code()),"_blank")}
+function shareEmail(){window.location.href="mailto:?subject="+encodeURIComponent("Join Vatican City Properties - Real Estate Opportunity")+"&body="+encodeURIComponent("Hi,\n\nUse my referral code: "+_code()+"\n\nRegister directly here: "+_link()+"\n\nBest regards")}
+(function(){
+  var p=location.pathname, t=null;
+  if(p.indexOf('/realtor/register')===0||p.indexOf('realtor-register')>-1) t=document.getElementById('register');
+  else if(document.getElementById('result')) t=document.getElementById('result');
+  if(t) setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},150);
+})();
+</script>
+{% endblock %}

@@ -1,1387 +1,269 @@
 {% extends 'estate/base.html' %}
-
-
-{% block style %}
-<style>
-    /* Base styles for the slideshow area */
-    .slideshow-area {
-        width: 50%;              /* 50% of the parent's width */
-        max-width: 400px;        /* Maximum width on larger screens */
-        margin: 0 auto;          /* Center horizontally */
-        /* Optionally, control height using an aspect ratio if needed */
-    }
-
-    /* Make sure the images fill the container but keep their aspect ratio */
-    .slideshow-images {
-        width: 100%;
-        overflow: hidden;       /* Hide overflow if using object-fit or cropping */
-    }
-
-    .slideshow-images img {
-        width: 100%;            /* Image takes full container width */
-        height: auto;           /* Height adjusts automatically */
-        object-fit: cover;      /* Ensures the image fills the container (change to 'contain' if you prefer letterboxing) */
-    }
-
-    /* Responsive adjustments for smaller screens */
-    @media (max-width: 768px) {
-        .slideshow-area {
-            width: 100%;         /* Wider relative to screen on smaller devices */
-            max-width: none;     /* Remove max-width constraint */
-        }
-    }
-
-    /* Responsive adjustments for the image max-width */
-    .w-md-80 {
-        max-width: 80%; /* Default for medium and larger screens */
-    }
-
-    @media (max-width: 767.98px) { /* Small screens */
-        .w-md-80 {
-            max-width: 95%;
-        }
-    }
-
-    @media (max-width: 575.98px) { /* Extra small screens */
-        .w-md-80 {
-            max-width: 100%;
-        }
-
-        .carousel-control-prev {
-            left: 10px; /* Maintain some spacing on extra small screens */
-        }
-
-        .carousel-control-next {
-            right: 10px; /* Maintain some spacing on extra small screens */
-        }
-    }
-
-    /* Add some general horizontal spacing between the buttons */
-    .carousel-control-prev {
-        margin-right: 15px; /* Add space to the right of the previous button */
-    }
-
-    .carousel-control-next {
-        margin-left: 15px; /* Add space to the left of the next button */
-    }
-
-</style>
-{% endblock style %}
-
-
+{% load static estate_nav %}
+{% block title %}Building Projects | Vatican City Properties{% endblock %}
 {% block body %}
-    
-
-    
-    
-
-            <!-- Banner Section Start -->
-
-            <div class="vx"><section class="vx-intro"><div class="vx-wrap">
-  <div class="vx-eyebrow">Building projects</div>
-  <div class="row1"><h1 class="vx-h1">Our building<br>projects</h1><p class="vx-muted">Completed, ongoing and proposed buildings: a statement of comfort and strategic investment.</p></div>
-</div></section></div>
-
-        <!-- Banner Section End -->
-
-
-            <section class="cities-area rel z-2 pt-120 pb-80 mb-50">
-                <div class="container">
-                    <div class="row justify-content-between">
-                        <div class="col-lg-12">
-                            <div class="section-title wow fadeInUp delay-0-2s">
-                                <span class="sub-title mb-65">Unparalleled
-                                    Architectural Landmarks</span>
-                            </div>
-                        </div>
-                        <div class="col-xl-5 col-lg-7">
-                            <div
-                                class="section-title text-white mb-35 wow fadeInUp delay-0-4s">
-                                <h2><span>Architectural Excellence</span> That
-                                    Redefines Modern Living</h2>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 mb-35">
-                            <div class="cities-select wow fadeInUp delay-0-2s">
-                                <h3>Discover:</h3>
-                                <div
-                                    class="text-white text-uppercase font-weight-500">
-                                    Our ongoing and completed developments set a new
-                                    benchmark in contemporary construction.
-                                    With a mix of completed structures, ongoing
-                                    projects, and visionary proposals, each building
-                                    is a statement of sophistication, comfort, and
-                                    strategic investment. These aren’t just
-                                    buildings—
-                                    they are experiences designed to elevate living
-                                    standards while delivering lasting value.
-                                    Whether securing a home or investing in
-                                    future-forward developments, the opportunity is
-                                    now.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <div class="container py-5">
-
-                <!-- Hero Section -->
-                <section class="mb-5 text-center">
-                    <h2 class="mb-3">Canaan City Estate Buildings</h2>
-                    <p class="lead mb-4">Modern Smart Homes</p>
-
-
-   
-                    <div id="estateCarousel" class="carousel slide" data-bs-ride="carousel">
-                        <div class="carousel-inner">
-                    
-                            <div class="carousel-item active">
-                                <div class="d-flex justify-content-center">
-                                    <img src="/static/estate/images/anew/house8.jpg"
-                                         class="d-block rounded shadow-sm w-md-80"
-                                         alt="Image 1"
-                                         loading="lazy"
-                                         style="height: 400px; object-fit: cover;">
-                                </div>
-                            </div>
-                    
-                            <div class="carousel-item">
-                                <div class="d-flex justify-content-center">
-                                    <img src="/static/estate/images/anew/house9.jpg"
-                                         class="d-block rounded shadow-sm w-md-80"
-                                         alt="Image 2"
-                                         loading="lazy"
-                                         style="height: 400px; object-fit: cover;">
-                                </div>
-                            </div>
-                    
-                        </div>
-                    
-                        <button class="carousel-control-prev" type="button" data-bs-target="#estateCarousel" data-bs-slide="prev" style="background-color: rgba(0, 0, 0, 0.5); border-radius: 50%; width: 40px; height: 40px; top: 50%; transform: translateY(-50%); left: 10px;">
-                            <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(100%);"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                    
-                        <button class="carousel-control-next" type="button" data-bs-target="#estateCarousel" data-bs-slide="next" style="background-color: rgba(0, 0, 0, 0.5); border-radius: 50%; width: 40px; height: 40px; top: 50%; transform: translateY(-50%); right: 10px;">
-                            <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(100%);"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-                    
-                    
-
-                    
-                    <!-- <img src="/static/estate/images/anew/house8.jpg"
-                        alt="Canaan City Estate"
-                        class="img-fluid rounded shadow-sm mb-4"> -->
-
-                    <h4>Estate Facilities:</h4>
-                    <ul class="list-unstyled property-features mb-3">
-                        <li>Well Planned Estate Layout</li>
-                        <li>Well Gated Community</li>
-                        <li>Enhanced Security</li>
-                        <li>Dedicated Transformer</li>
-                        <li>Wide Internal Roads</li>
-                        <li>Well Planned Drainage System</li>
-                        <li>Solar Powered Street Light</li>
-                        <li>Ancillary Facilities</li>
-                        <li>No commercial activities allowed</li>
-                    </ul>
-                    <p class="text-muted">Besides the City of David Estate,
-                        Ituku-Ozalla, Enugu.</p>
-                </section>
-
-                <section class="property-section">
-
-                    <!-- 3-Bedroom Bungalow -->
-                    <div class="row mb-15">
-                        <div class="col-12">
-                            <div class="card shadow-sm">
-                                <div class="row no-gutters">
-                                    <!-- Main Image -->
-
-                                    <div class="col-md-4 d-flex flex-column">
-                                        <img
-                                            src="/static/estate/images/anew/bungalow (1).png"
-                                            alt="4‑Bedroom Duplex - Front View"
-                                            class="img-fluid rounded-top mb-2"
-                                            loading="lazy"
-                                            style>
-
-                                        <img
-                                            src="/static/estate/images/anew/bungalow (2).webp"
-                                            loading="lazy"
-                                            alt="4‑Bedroom Duplex - Side View"
-                                            class="img-fluid rounded-bottom">
-                                    </div>
-                                    <!-- Content -->
-                                    <div class="col-md-8">
-                                        <div class="card-body">
-                                            <h2 class="card-title">3‑Bedroom
-                                                Bungalow</h2>
-                                            <p>
-                                                <strong>Building Area:</strong>
-                                                132m<sup>2</sup> |
-                                                <strong>Plot Area:</strong>
-                                                460m<sup>2</sup>
-                                            </p>
-                                            <p><strong>Fence:</strong> 1.2m front,
-                                                1.8m sides</p>
-                                            <p><strong>Gate House:</strong>
-                                                8.6m<sup>2</sup></p>
-                                            <p><strong>Restrooms:</strong> 3 Ensuite
-                                                + 1 Visitor</p>
-
-                                            <h5 class="mt-4">Price</h5>
-                                            <p>
-                                                <strong>Outright:</strong> N65M |
-                                                <em>Installment Available</em>
-                                            </p>
-
-                                            <div class="row">
-                                                <!-- Features List -->
-                                                <div class="col-sm-8">
-                                                    <h5 class="mt-3">Premium
-                                                        Features:</h5>
-                                                    <ul
-                                                        class="list-unstyled property-features">
-                                                        <li>Wardrobe</li>
-                                                        <li>Casement Windows</li>
-                                                        <li>Kitchen Cabinets</li>
-                                                        <li>Stampe Flooring</li>
-                                                        <li>POP Ceiling</li>
-                                                        <li>Sanitary Wares</li>
-                                                        <li>Tank Stand/Tank</li>
-                                                        <li>Solar CCTV Camera</li>
-                                                    </ul>
-                                                </div>
-
-                                               
-                                                <div class="slideshow-area">
-                                                    <div class="container">
-                                                        <div class="slideshow-images">
-                                                            <a href="/static/estate/images/anew/bungalow (3).png" class="popup-gallery">
-                                                                <img src="/static/estate/images/anew/bungalow (3).png" loading="lazy" alt="Slide Show">
-                                                            </a>
-                                                            <a href="/static/estate/images/anew/bungalow (4).png" class="popup-gallery">
-                                                                <img src="/static/estate/images/anew/bungalow (4).png" loading="lazy" alt="Slide Show">
-                                                            </a>
-                                                            <a href="/static/estate/images/anew/BUNGALOW COLOUR PLAN_page-0001.jpg" loading="lazy" class="popup-gallery">
-                                                                <img style="height: 160px;" src="/static/estate/images/anew/BUNGALOW COLOUR PLAN_page-0001.jpg" alt="Slide Show">
-                                                            </a>
-                                                        </div>
-                                                        <div class="navi-pagi-area" style="margin-top: 5px !important;">
-                                                            <button class="slideshow-prev"><i class="fal fa-long-arrow-left"></i></button>
-                                                            <button class="slideshow-next"><i class="fal fa-long-arrow-right"></i></button>
-                                                            <span class="slideshowpagi paginginfo"></span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                
-
-
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 4‑Bedroom Duplex -->
-                    <div class="row mb-5">
-                        <div class="col-12">
-                            <div class="card shadow-sm">
-                                <div class="row no-gutters">
-                                    <div class="col-md-4 d-flex flex-column">
-                                        <img src="/static/estate/images/anew/duplex1.png"
-                                            alt="4‑Bedroom Duplex - Front View"
-                                            class="img-fluid rounded-top mb-2"
-                                            style>
-
-                                        <img src="/static/estate/images/anew/duplex2.png"
-                                            alt="4‑Bedroom Duplex - Side View"
-                                            class="img-fluid rounded-bottom">
-                                    </div>
-
-                                    <div class="col-md-8">
-                                        <div class="card-body">
-                                            <h2 class="card-title">4‑Bedroom Fully
-                                                Detached Duplex</h2>
-                                            <p>
-                                                <strong>Building Area:</strong>
-                                                229.7m<sup>2</sup> |
-                                                <strong>Plot Area:</strong>
-                                                460m<sup>2</sup>
-                                            </p>
-                                            <p>
-                                                <strong>BQ Area:</strong>
-                                                14.2m<sup>2</sup> |
-                                                <strong>Gate House:</strong>
-                                                8.6m<sup>2</sup>
-                                            </p>
-                                            <p><strong>Fence:</strong> 1.2m front,
-                                                1.8m sides</p>
-                                            <p><strong>Restrooms:</strong> 4 Ensuite
-                                                + 1 Visitor</p>
-
-                                            <h5 class="mt-4">Price</h5>
-                                            <p>
-                                                <strong>Outright:</strong> N100M |
-                                                <em>Installment Available</em>
-                                            </p>
-
-                                            <div class="row">
-                                                <div class="col-sm-8">
-                                                    <h5 class="mt-3">Premium
-                                                        Features:</h5>
-                                                    <ul
-                                                        class="list-unstyled property-features">
-                                                        <li>Wardrobe</li>
-                                                        <li>Casement Windows</li>
-                                                        <li>Kitchen Cabinets</li>
-                                                        <li>Stampe Flooring</li>
-                                                        <li>POP Ceiling</li>
-                                                        <li>Sanitary Wares</li>
-                                                        <li>Tank Stand/Tank</li>
-                                                        <li>Solar CCTV Camera</li>
-                                                    </ul>
-                                                </div>
- 
-
-                                            <div class="slideshow-area">
-                                                <div class="container">
-                                                    <div class="slideshow-images">
-                                                        <a href="/static/estate/images/anew/duplex3.png" class="popup-gallery">
-                                                            <img src="/static/estate/images/anew/duplex3.png" loading="lazy" alt="Slide Show">
-                                                        </a>
-                                                        <a href="/static/estate/images/anew/duplex4.png" class="popup-gallery">
-                                                            <img src="/static/estate/images/anew/duplex4.png" loading="lazy" alt="Slide Show">
-                                                        </a>
-                                                        <a href="/static/estate/images/anew/duplex5.png" class="popup-gallery">
-                                                            <img src="/static/estate/images/anew/duplex5.png" loading="lazy" alt="Slide Show">
-                                                        </a>
-                                                        <a href="/static/estate/images/anew/DUPLEX EDITED_page-0001.jpg" class="popup-gallery">
-                                                            <img src="/static/estate/images/anew/DUPLEX EDITED_page-0001.jpg" loading="lazy" alt="Slide Show">
-                                                        </a>
-                                                    </div>
-                                                    <div class="navi-pagi-area" style="margin-top: 5px !important;">
-                                                        <button class="slideshow-prev"><i class="fal fa-long-arrow-left"></i></button>
-                                                        <button class="slideshow-next"><i class="fal fa-long-arrow-right"></i></button>
-                                                        <span class="slideshowpagi paginginfo"></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </section>
-
-                <section class="my-5 py-3 bg-light">
-                    <div class="row">
-                        <div class="col-md-8 offset-md-2">
-                            <h2 class="mb-4">Features:</h2>
-                            <ul class="list-unstyled property-features">
-                                <li>POP ceiling</li>
-                                <li>Casement window</li>
-                                <li>Screeded wall</li>
-                                <li>Kitchen cabinet</li>
-                                <li>Wardrobe</li>
-                                <li>Tank Stand/Tank</li>
-                                <li>Floored Compound</li>
-                                <li>Doors</li>
-                                <li>Tiles</li>
-                                <li>Sanitary Wares</li>
-                                <li>Solar CCTV</li>
-                                <li>Painting</li>
-                            </ul>
-
-                            <h2 class="mt-4 mb-4">Building Options:</h2>
-                            <ul class="list-unstyled property-features">
-                                <li>Royal</li>
-                                <li>Advanced Carcass</li>
-                                <li>Carcass</li>
-                            </ul>
-
-                            <h2 class="mt-4 mb-4">Outright Purchase:</h2>
-                            <p>Maximum Consideration of Outright Payment Is: 90 days
-                                Or 3 months</p>
-                            <p>5% Discount Applies</p>
-
-                            <h2 class="mt-4 mb-4">Payment Options:</h2>
-                            <ul class="list-unstyled property-features">
-                                <li>Outright purchase</li>
-                                <li>Installment Purchase
-                                    <ul>
-                                        <li>Maximum of 1 year with 10% interest</li>
-                                        <li>No Discount For Payment Which Exceeds 90
-                                            Days</li>
-                                        <li>Upward review of cost of building
-                                            applies should Down payment exceeds
-                                            3months</li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="my-5">
-                    <div class="row">
-                        <div class="col-md-8 offset-md-2">
-                            <h2 class="mb-4">1 Year Payment Plan Sample</h2>
-                            <div class="table-responsive">
-                                <table class="table table-bordered table-striped">
-                                    <thead>
-                                        <tr>
-                                            <th>Building Prototype</th>
-                                            <th>Total Price</th>
-                                            <th>Down Payment</th>
-                                            <th>Monthly Payment</th>
-                                            <th>Yearly Payment</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>4 Bedroom Duplex</td>
-                                            <td>N100,000,000</td>
-                                            <td>N40,000,000</td>
-                                            <td>N5,274,953</td>
-                                            <td>N63,299,439</td>
-                                        </tr>
-                                        <tr>
-                                            <td>3 Bedroom Bungalow</td>
-                                            <td>N65,000,000</td>
-                                            <td>N30,000,000</td>
-                                            <td>N3,077,000</td>
-                                            <td>N36,925,000</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Carcasses -->
-                <section class="my-5">
-                    <div class="row">
-                        <div class="col-md-8 offset-md-2">
-                            <h2 class="mb-4">Building Prototypes Options</h2>
-                            <div class="table-responsive">
-                                <table class="table table-bordered table-striped">
-                                    <thead>
-                                        <tr>
-                                            <th></th>
-                                            <th>Carcass</th>
-                                            <th>Advanced Carcass</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <th>4 Bedroom Duplex</th>
-                                            <td><img
-                                                    src="/static/estate/images/anew/carcass5.jpg"
-                                                    alt="Carcass Duplex"
-                                                    loading="lazy"
-                                                    class="img-fluid rounded shadow-sm"></td>
-                                            <td><img
-                                                    src="/static/estate/images/anew/carcass3.jpg"
-                                                    alt="Advanced Carcass Duplex"
-                                                    loading="lazy"
-                                                    class="img-fluid rounded shadow-sm"></td>
-                                        </tr>
-                                        <tr>
-                                            <th>3 Bedroom Bungalow</th>
-                                            <td><img
-                                                    src="/static/estate/images/anew/carcass8.jpg"
-                                                    alt="Carcass Duplex"
-                                                    loading="lazy"
-                                                    class="img-fluid rounded shadow-sm"></td>
-                                            <td><img
-                                                    src="/static/estate/images/anew/carcass1.jpg"
-                                                    alt="Advanced Carcass Duplex"
-                                                    class="img-fluid rounded shadow-sm"></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="my-5 py-3 bg-light">
-                    <div class="row">
-                        <div class="col-md-8 offset-md-2">
-                            <h2 class="mb-4">Advance Carcass - 4 Bedroom Duplex</h2>
-                            <p class="lead">N 70,000,000 INITIAL PAYMENT N30m
-                                INSTALLMENT AVAILABLE</p>
-                            <img src="/static/estate/images/anew/carcass3.jpg"
-                                alt="Advanced Carcass Details"
-                                loading="lazy"
-                                class="img-fluid rounded shadow-sm mb-4">
-                            <ul class="list-unstyled property-features">
-                                <li>BUILDING AREA: 229.7m<sup>2</sup></li>
-                                <li>BQ AREA: 14.2m<sup>2</sup></li>
-                                <li>GATE HOUSE AREA: 8.6m<sup>2</sup></li>
-                                <li>PLOT AREA: 460m<sup>2</sup></li>
-                                <li>FENCE CONST. DETAILS: 1.2m at the front and 1.8m
-                                    on all other sides</li>
-                                <li>NUMBER OF RESTROOMS: 4 Ensuite Bedrooms + 1
-                                    Visitors Restroom.</li>
-                            </ul>
-                            <p class="text-muted">Note. The external features of the
-                                house, like design and painting, must align with the
-                                uniqueness of the buildings in the estate.</p>
-                            <p class="text-muted">Note: Cost Of Carcass and Advanced
-                                Carcass Can Be Negotiated</p>
-                            <p class="text-muted">COMPLETED STRUCTURAL WORK, ROOFED
-                                AND PLASTERED ONLY</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="my-5">
-                    <div class="row">
-                        <div class="col-md-8 offset-md-2">
-                            <h2 class="mb-4">Carcass - 4 Bedroom Duplex</h2>
-                            <p class="lead">N65,000,000 INITIAL PAYMENT N30m
-                                INSTALLMENT AVAILABLE</p>
-                            <img src="/static/estate/images/anew/carcass5.jpg"
-                                alt="Carcass Details"
-                                class="img-fluid rounded shadow-sm mb-4">
-                            <ul class="list-unstyled property-features">
-                                <li>BUILDING AREA: 229.7m<sup>2</sup></li>
-                                <li>BQ AREA: 14.2m<sup>2</sup></li>
-                                <li>GATE HOUSE AREA: 8.6m<sup>2</sup></li>
-                                <li>PLOT AREA: 460m<sup>2</sup></li>
-                                <li>FENCE CONST. DETAILS: 1.2m at the front and 1.8m
-                                    on all other sides</li>
-                                <li>NUMBER OF RESTROOMS: 4 Ensuite Bedrooms + 1
-                                    Visitors Restroom.</li>
-                            </ul>
-                            <p class="text-muted">Note. The external features of the
-                                house, like design and painting, must align with the
-                                uniqueness of the buildings in the estate.</p>
-                            <p class="text-muted">Note: Cost Of Carcass and Advanced
-                                Carcass Can Be Negotiated</p>
-                            <p class="text-muted">COMPLETED STRUCTURAL WORK AND ROOF
-                                ONLY</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="my-5 py-3 bg-light">
-                    <div class="row">
-                        <div class="col-md-8 offset-md-2">
-                            <h2 class="mb-4">Advance Carcass - 3 Bedroom
-                                Bungalow</h2>
-                            <p class="lead">43,000,000 INITIAL PAYMENT N20m
-                                INSTALLMENT AVAILABLE</p>
-                            <img src="/static/estate/images/anew/carcass1.jpg"
-                                alt="Advanced Carcass Bungalow Details"
-                                class="img-fluid rounded shadow-sm mb-4">
-                            <ul class="list-unstyled property-features">
-                                <li>BUILDING AREA: 132m<sup>2</sup></li>
-                                <li>PLOT AREA: 460m<sup>2</sup></li>
-                                <li>FENCE CONST. DETAILS: 1.2m at the front and 1.8m
-                                    on all other sides</li>
-                                <li>GATE HOUSE: 8.6m<sup>2</sup></li>
-                                <li>NUMBER OF RESTROOMS: 3 Ensuite Bedrooms + 1
-                                    Visitors Restroom.</li>
-                            </ul>
-                            <p class="text-muted">Note. The external features of the
-                                house, like design and painting, must align with the
-                                uniqueness of the buildings in the estate.</p>
-                            <p class="text-muted">Note: Cost Of Carcass and Advanced
-                                Carcass Can Be Negotiated</p>
-                            <p class="text-muted">COMPLETED STRUCTURAL WORK, ROOFED
-                                AND PLASTERED ONLY</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="my-5">
-                    <div class="row">
-                        <div class="col-md-8 offset-md-2">
-                            <h2 class="mb-4">Carcass - 3 Bedroom Bungalow</h2>
-                            <p class="lead">N40,000,000 INITIAL PAYMENT N20m</p>
-                            <img src="/static/estate/images/anew/carcass8.jpg"
-                                alt="Carcass Bungalow Details"
-                                loading="lazy"
-                                class="img-fluid rounded shadow-sm mb-4">
-                            <ul class="list-unstyled property-features">
-                                <li>BUILDING AREA: 132m<sup>2</sup></li>
-                                <li>PLOT AREA: 460m<sup>2</sup></li>
-                                <li>FENCE CONST. DETAILS: 1.2m at the front and 1.8m
-                                    on all other sides</li>
-                                <li>GATE HOUSE: 8.6m<sup>2</sup></li>
-                                <li>NUMBER OF RESTROOMS: 3 Ensuite Bedrooms + 1
-                                    Visitors Restroom.</li>
-                            </ul>
-                            <p class="text-muted">Note: Cost Of Carcass and Advanced
-                                Carcass Can Be Negotiated</p>
-                            <p class="text-muted">COMPLETED STRUCTURAL WORK AND ROOF
-                                ONLY</p>
-                        </div>
-                    </div>
-                </section>
-
+<section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                Residential Architecture · 50+ Completed Structures
+              </span>
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">
+                Building Projects
+              </h1>
             </div>
-
-            <div class="container py-5">
-                <section class="mb-5">
-                    <div class="row">
-                        <div class="col-md-8 offset-md-2 text-center">
-                            <h1 class="mb-4">Redan City Estate</h1>
-                            <p class="lead mb-4">Southeast REDAN City</p>
-
-                            <div id="estateCarousel2" class="carousel slide" data-bs-ride="carousel">
-                                <div class="carousel-inner">
-                            
-                                    <div class="carousel-item active">
-                                        <div class="d-flex justify-content-center">
-                                            <img src="/static/estate/images/anew/duplex5.png"
-
-                                                 class="d-block rounded shadow-sm w-md-80"
-                                                 alt="Image 1"
-                                                 loading="lazy"
-                                                 style="height: 400px; object-fit: cover;">
-                                        </div>
-                                    </div>
-                            
-                                    <div class="carousel-item">
-                                        <div class="d-flex justify-content-center">
-                                            <img src="/static/estate/images/anew/bungalow (9).png"
-                                                 class="d-block rounded shadow-sm w-md-80"
-                                                 alt="Image 2"
-                                                 loading="lazy"
-                                                 style="height: 400px; object-fit: cover;">
-                                        </div>
-                                    </div>
-                            
-                                </div>
-                            
-                                <button class="carousel-control-prev" type="button" data-bs-target="#estateCarousel2" data-bs-slide="prev" style="background-color: rgba(0, 0, 0, 0.5); border-radius: 50%; width: 40px; height: 40px; top: 50%; transform: translateY(-50%); left: 10px;">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                            
-                                <button class="carousel-control-next" type="button" data-bs-target="#estateCarousel2" data-bs-slide="next" style="background-color: rgba(0, 0, 0, 0.5); border-radius: 50%; width: 40px; height: 40px; top: 50%; transform: translateY(-50%); right: 10px;">
-                                    <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            
-                            <!-- <img src="/static/estate/images/anew/house9.jpg"
-                                alt="Redan City Estate"
-                                class="img-fluid rounded shadow-sm mb-4"> -->
-                            <h4>Estate Facilities:</h4>
-                            <ul class="list-unstyled property-features">
-                                <li>Well Planned Estate Layout</li>
-                                <li>Well Gated Community</li>
-                                <li>Enhanced Security</li>
-                                <li>Dedicated Transformer</li>
-                                <li>Well Planed Drainage System</li>
-                                <li>Solar Powered Street Light</li>
-                                <li>Ancillary Facilities</li>
-                            </ul>
-                            <p class="text-muted">Enugu: By City of David Estate,
-                                Enugu. Owerri:</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="property-section">
-                    <div class="row mb-15">
-                        <div class="col-12">
-                            <div class="card shadow-sm">
-                                <div class="row no-gutters">
-                                    <div class="col-md-4 d-flex flex-column">
-                                        <img
-                                            src="/static/estate/images/anew/5bedroomduplex.jpg"
-                                            alt="5-Bedroom Duplex - Front View"
-                                            class="img-fluid rounded-top mb-2">
-                                        <img src="/static/estate/images/anew/4bedroomduplexside.jpg"
-                                            alt="5-Bedroom Duplex - Side View"
-                                            loading="lazy"
-                                            class="img-fluid rounded-bottom">
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="card-body">
-                                            <h2 class="card-title">5-Bedroom
-                                                Duplex</h2>
-                                            <p>
-                                                <strong>Plot Area:</strong> 500sqm |
-                                                <strong>Building Area:</strong>
-                                                277.23sqm
-                                            </p>
-                                            <p><strong>BQ Area:</strong>
-                                                25.37sqm</p>
-                                            <p><strong>Gate House:</strong>
-                                                18sqm</p>
-                                            <p><strong>Restrooms:</strong> All
-                                                en-suite + One Visitors Restroom</p>
-
-                                            <h5 class="mt-4">Price</h5>
-                                            <p>
-                                                <strong>Outright:</strong>
-                                                N157,000,000 |
-                                                <em>Installment Available</em>
-                                            </p>
-
-                                            <div class="row">
-                                                <div class="col-sm-8">
-                                                    <h5 class="mt-3">Premium
-                                                        Features:</h5>
-                                                    <ul
-                                                        class="list-unstyled property-features">
-                                                        <li>Wardrobe</li>
-                                                        <li>Casement Windows</li>
-                                                        <li>Kitchen Cabinet</li>
-                                                        <li>Increte Floor</li>
-                                                    </ul>
-                                                </div>
-
-                                                <!-- <div class="row gx-2 gy-2">
-                                                    <div
-                                                        class="col-12 col-sm-6 col-md-4">
-                                                        <img
-                                                            src="/static/estate/images/anew/5bedroomduplex.jpg"
-                                                            alt="Feature 1"
-                                                            class="img-fluid rounded">
-                                                    </div>
-                                                    <div
-                                                        class="col-12 col-sm-6 col-md-4">
-                                                        <img
-                                                            src="/static/estate/images/anew/5bedroomduplexplan.jpg"
-                                                            alt="Feature 2"
-                                                            class="img-fluid rounded">
-                                                    </div>
-                                                    
-                                                </div> -->
-                                                <div class="slideshow-area">
-                                                    <div class="container">
-                                                        <div class="slideshow-images">
-                                                            <a href="/static/estate/images/anew/5bedroomduplex.jpg" class="popup-gallery">
-                                                                <img src="/static/estate/images/anew/5bedroomduplex.jpg" loading="lazy" alt="Slide Show">
-                                                            </a>
-                                                            <a href="/static/estate/images/anew/5bedroomduplexplan.jpg" class="popup-gallery">
-                                                                <img src="/static/estate/images/anew/5bedroomduplexplan.jpg" loading="lazy" alt="Slide Show">
-                                                            </a>
-                                                        </div>
-                                                        <div class="navi-pagi-area" style="margin-top: 5px !important;">
-                                                            <button class="slideshow-prev"><i class="fal fa-long-arrow-left"></i></button>
-                                                            <button class="slideshow-next"><i class="fal fa-long-arrow-right"></i></button>
-                                                            <span class="slideshowpagi paginginfo"></span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="property-section">
-                        <div class="row mb-15">
-                            <div class="col-12">
-                                <div class="card shadow-sm">
-                                    <div class="row no-gutters">
-                                        <div class="col-md-4 d-flex flex-column">
-                                            <img
-                                                src="/static/estate/images/anew/4bedroomduplex.jpg"
-                                                alt="4-Bedroom Duplex - Front View"
-                                                loading="lazy"
-                                                class="img-fluid rounded-top mb-2">
-                                            <img
-                                                src="/static/estate/images/anew/4bedroomduplexside.jpg"
-                                                alt="4-Bedroom Duplex - Side View"
-                                                loading="lazy"
-                                                class="img-fluid rounded-bottom">
-                                        </div>
-                                        <div class="col-md-8">
-                                            <div class="card-body">
-                                                <h2 class="card-title">4-Bedroom
-                                                    Duplex</h2>
-                                                <p>
-                                                    <strong>Plot Area:</strong>
-                                                    500sqm |
-                                                    <strong>Building Area:</strong>
-                                                    234.11sqm
-                                                </p>
-                                                <p><strong>BQ Area:</strong>
-                                                    25.37sqm</p>
-                                                <p><strong>Gate House:</strong>
-                                                    18sqm</p>
-                                                <p><strong>Restrooms:</strong> All
-                                                    en-suite + One Visitors
-                                                    Restroom</p>
-
-                                                <h5 class="mt-4">Price</h5>
-                                                <p>
-                                                    <strong>Outright:</strong>
-                                                    N132,000,000 |
-                                                    <em>Installment Available</em>
-                                                </p>
-
-                                                <div class="row">
-                                                    <div class="col-sm-8">
-                                                        <h5 class="mt-3">Premium
-                                                            Features:</h5>
-                                                        <ul
-                                                            class="list-unstyled property-features">
-                                                            <li>Wardrobe</li>
-                                                            <li>Casement
-                                                                Windows</li>
-                                                            <li>Kitchen Cabinet</li>
-                                                            <li>Increte Floor</li>
-                                                        </ul>
-                                                    </div>
-
-                                                   
-
-                                                    <div class="slideshow-area">
-                                                        <div class="container">
-                                                            <div class="slideshow-images">
-                                                                <a href="/static/estate/images/anew/4bedroomduplex.jpg" class="popup-gallery">
-                                                                    <img src="/static/estate/images/anew/4bedroomduplex.jpg" loading="lazy" alt="Slide Show">
-                                                                </a>
-                                                                <a href="/static/estate/images/anew/4bedroomduplexplan.jpg" class="popup-gallery">
-                                                                    <img src="/static/estate/images/anew/4bedroomduplexplan.jpg" loading="lazy" alt="Slide Show">
-                                                                </a>
-                                                               
-                                                            </div>
-                                                            <div class="navi-pagi-area" style="margin-top: 5px !important;">
-                                                                <button class="slideshow-prev"><i class="fal fa-long-arrow-left"></i></button>
-                                                                <button class="slideshow-next"><i class="fal fa-long-arrow-right"></i></button>
-                                                                <span class="slideshowpagi paginginfo"></span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-
-                        <section class="property-section">
-                            <div class="row mb-15">
-                                <div class="col-12">
-                                    <div class="card shadow-sm">
-                                        <div class="row no-gutters">
-                                            <div
-                                                class="col-md-4 d-flex flex-column">
-                                                <img
-                                                    src="/static/estate/images/anew/4bedroomgbungalow.jpg"
-                                                    alt="4-Bedroom Bungalow - Front View"
-                                                    loading="lazy"
-                                                    class="img-fluid rounded-top mb-2">
-                                                <img
-                                                    src="/static/estate/images/anew/4bedroombungalowside.jpg"
-                                                    alt="4-Bedroom Bungalow - Side View"
-                                                    loading="lazy"
-                                                    class="img-fluid rounded-bottom">
-                                            </div>
-                                            <div class="col-md-8">
-                                                <div class="card-body">
-                                                    <h2 class="card-title">4-Bedroom
-                                                        Bungalow</h2>
-                                                    <p>
-                                                        <strong>Plot Area:</strong>
-                                                        500sqm |
-                                                        <strong>Building
-                                                            Area:</strong> 177.76sqm
-                                                    </p>
-                                                    <p><strong>BQ Area:</strong>
-                                                        25.37sqm</p>
-                                                    <p><strong>Gate House:</strong>
-                                                        18sqm</p>
-                                                    <p><strong>Restrooms:</strong>
-                                                        All en-suite + One Visitors
-                                                        Restroom</p>
-
-                                                    <h5 class="mt-4">Price</h5>
-                                                    <p>
-                                                        <strong>Outright:</strong>
-                                                        N85,000,000 |
-                                                        <em>Installment
-                                                            Available</em>
-                                                    </p>
-
-                                                    <div class="row">
-                                                        <div class="col-sm-8">
-                                                            <h5 class="mt-3">Premium
-                                                                Features:</h5>
-                                                            <ul
-                                                                class="list-unstyled property-features">
-                                                                <li>Wardrobe</li>
-                                                                <li>Casement
-                                                                    Windows</li>
-                                                                <li>Kitchen
-                                                                    Cabinet</li>
-                                                                <li>Increte
-                                                                    Floor</li>
-                                                            </ul>
-                                                        </div>
-
-
-                                                        <div class="slideshow-area">
-                                                            <div class="container">
-                                                                <div class="slideshow-images">
-                                                                    <a href="/static/estate/images/anew/4bedroombungalowside.jpg" class="popup-gallery">
-                                                                        <img src="/static/estate/images/anew/4bedroombungalowside.jpg" loading="lazy" alt="Slide Show">
-                                                                    </a>
-                                                                    <a href="/static/estate/images/anew/bungalowpln4.jpg" class="popup-gallery">
-                                                                        <img src="/static/estate/images/anew/bungalowpln4.jpg" loading="lazy" alt="Slide Show">
-                                                                    </a>
-                                                                </div>
-                                                                <div class="navi-pagi-area" style="margin-top: 5px !important;">
-                                                                    <button class="slideshow-prev"><i class="fal fa-long-arrow-left"></i></button>
-                                                                    <button class="slideshow-next"><i class="fal fa-long-arrow-right"></i></button>
-                                                                    <span class="slideshowpagi paginginfo"></span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-
-                            <section class="property-section">
-                                <div class="row mb-15">
-                                    <div class="col-12">
-                                        <div class="card shadow-sm">
-                                            <div class="row no-gutters">
-                                                <div
-                                                    class="col-md-4 d-flex flex-column">
-                                                    <img
-                                                        src="/static/estate/images/anew/3bedroombungalow.jpg"
-                                                        alt="3-Bedroom Bungalow - Front View"
-                                                        loading="lazy"
-                                                        class="img-fluid rounded-top mb-2">
-                                                    <img
-                                                        src="/static/estate/images/anew/3bedroombungalow.jpg"
-                                                        alt="3-Bedroom Bungalow - Side View"
-                                                        loading="lazy"
-                                                        class="img-fluid rounded-bottom">
-                                                </div>
-                                                <div class="col-md-8">
-                                                    <div class="card-body">
-                                                        <h2
-                                                            class="card-title">3-Bedroom
-                                                            Bungalow</h2>
-                                                        <p>
-                                                            <strong>Plot
-                                                                Area:</strong>
-                                                            500sqm |
-                                                            <strong>Building
-                                                                Area:</strong>
-                                                            160.88sqm
-                                                        </p>
-                                                        <p><strong>BQ Area:</strong>
-                                                            25.37sqm</p>
-                                                        <p><strong>Gate
-                                                                House:</strong>
-                                                            18sqm</p>
-                                                        <p><strong>Restrooms:</strong>
-                                                            All en-suite + One
-                                                            Visitors Restroom</p>
-
-                                                        <h5 class="mt-4">Price</h5>
-                                                        <p>
-                                                            <strong>Outright:</strong>
-                                                            N72,000,000 |
-                                                            <em>Installment
-                                                                Available</em>
-                                                        </p>
-
-                                                        <div class="row">
-                                                            <div class="col-sm-8">
-                                                                <h5
-                                                                    class="mt-3">Premium
-                                                                    Features:</h5>
-                                                                <ul
-                                                                    class="list-unstyled property-features">
-                                                                    <li>Wardrobe</li>
-                                                                    <li>Casement
-                                                                        Windows</li>
-                                                                    <li>Kitchen
-                                                                        Cabinet</li>
-                                                                    <li>Increte
-                                                                        Floor</li>
-                                                                </ul>
-                                                            </div>
-
-                                                           
-                                                            <div class="slideshow-area">
-                                                                <div class="container">
-                                                                    <div class="slideshow-images">
-                                                                        <a href="/static/estate/images/anew/3bedroombungalow.jpg" class="popup-gallery">
-                                                                            <img src="/static/estate/images/anew/3bedroombungalow.jpg" loading="lazy" alt="Slide Show">
-                                                                        </a>
-                                                                        <a href="/static/estate/images/anew/3bedroombungalowplan.jpg" class="popup-gallery">
-                                                                            <img src="/static/estate/images/anew/3bedroombungalowplan.jpg" loading="lazy" alt="Slide Show">
-                                                                        </a>
-                                                                    </div>
-                                                                    <div class="navi-pagi-area" style="margin-top: 5px !important;">
-                                                                        <button class="slideshow-prev"><i class="fal fa-long-arrow-left"></i></button>
-                                                                        <button class="slideshow-next"><i class="fal fa-long-arrow-right"></i></button>
-                                                                        <span class="slideshowpagi paginginfo"></span>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                        </div>
-
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </section>
-
-                                <section class="property-section">
-                                    <div class="row mb-15">
-                                        <div class="col-12">
-                                            <div class="card shadow-sm">
-                                                <div class="row no-gutters">
-                                                    <div
-                                                        class="col-md-4 d-flex flex-column">
-                                                        <img
-                                                            src="/static/estate/images/anew/2bedroombungalow.jpg"
-                                                            alt="2-Bedroom Semi Detached Bungalow - Front View"
-                                                            loading="lazy"
-                                                            class="img-fluid rounded-top mb-2">
-                                                        <img
-                                                            src="/static/estate/images/anew/2bedroombungalowplan.jpg"
-                                                            alt="2-Bedroom Semi Detached Bungalow - Side View"
-                                                            loading="lazy"
-                                                            class="img-fluid rounded-bottom">
-                                                    </div>
-                                                    <div class="col-md-8">
-                                                        <div class="card-body">
-                                                            <h2
-                                                                class="card-title">2-Bedroom
-                                                                Semi Detached
-                                                                Bungalow</h2>
-                                                            <p>
-                                                                <strong>Plot
-                                                                    Area:</strong>
-                                                                500sqm |
-                                                                <strong>Building
-                                                                    Area:</strong>
-                                                                269.23sqm
-                                                            </p>
-                                                            <p><strong>BQ
-                                                                    Area:</strong>
-                                                                25.37sqm</p>
-                                                            <p><strong>Gate
-                                                                    House:</strong>
-                                                                18sqm</p>
-                                                            <p><strong>Restrooms:</strong>
-                                                                All en-suite + One
-                                                                Visitors
-                                                                Restroom</p>
-
-                                                            <h5
-                                                                class="mt-4">Price</h5>
-                                                            <p>
-                                                                <strong>Outright:</strong>
-                                                                N50,400,000 |
-                                                                <em>Installment
-                                                                    Available</em>
-                                                            </p>
-
-                                                            <div class="row">
-                                                                <div
-                                                                    class="col-sm-8">
-                                                                    <h5
-                                                                        class="mt-3">Premium
-                                                                        Features:</h5>
-                                                                    <ul
-                                                                        class="list-unstyled property-features">
-                                                                        <li>Wardrobe</li>
-                                                                        <li>Casement
-                                                                            Windows</li>
-                                                                        <li>Kitchen
-                                                                            Cabinet</li>
-                                                                        <li>Increte
-                                                                            Floor</li>
-                                                                    </ul>
-                                                                </div>
-
-                                                                <!-- <div
-                                                                    class="row gx-2 gy-2">
-                                                                    <div
-                                                                        class="col-12 col-sm-6 col-md-4">
-                                                                        <img
-                                                                            src="/static/estate/images/anew/2bedroombungalow.jpg"
-                                                                            alt="Feature 1"
-                                                                            class="img-fluid rounded">
-                                                                    </div>
-                                                                    <div
-                                                                        class="col-12 col-sm-6 col-md-4">
-                                                                        <img
-                                                                            src="/static/estate/images/anew/2bedroombungalowplan.jpg"
-                                                                            alt="Feature 2"
-                                                                            class="img-fluid rounded">
-                                                                    </div>
-                                                                    
-                                                                </div> -->
-
-                                                                <div class="slideshow-area">
-                                                                    <div class="container">
-                                                                        <div class="slideshow-images">
-                                                                            <a href="/static/estate/images/anew/2bedroombungalow.jpg" class="popup-gallery">
-                                                                                <img src="/static/estate/images/anew/2bedroombungalow.jpg" loading="lazy" alt="Slide Show">
-                                                                            </a>
-                                                                            <a href="/static/estate/images/anew/2bedroombungalowplan.jpg" class="popup-gallery">
-                                                                                <img src="/static/estate/images/anew/2bedroombungalowplan.jpg" loading="lazy" alt="Slide Show">
-                                                                            </a>
-                                                                        </div>
-                                                                        <div class="navi-pagi-area" style="margin-top: 5px !important;">
-                                                                            <button class="slideshow-prev"><i class="fal fa-long-arrow-left"></i></button>
-                                                                            <button class="slideshow-next"><i class="fal fa-long-arrow-right"></i></button>
-                                                                            <span class="slideshowpagi paginginfo"></span>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </section>
-
-                                    <section class="my-5 py-3 bg-light">
-                                        <div class="row">
-                                            <div class="col-md-8 offset-md-2">
-                                                <h2 class="mb-4">Features:</h2>
-                                                <ul
-                                                    class="list-unstyled property-features">
-                                                    <li>POP ceiling</li>
-                                                    <li>Casement window</li>
-                                                    <li>Screeded wall</li>
-                                                    <li>Kitchen cabinet</li>
-                                                    <li>Wardrobe</li>
-                                                    <li>Executive bed</li>
-                                                    <li>Increte compound</li>
-                                                </ul>
-
-                                                <h2 class="mt-4 mb-4">Building Options:</h2>
-
-                                                <ul>
-                                                    <li>Turnkey</li>
-                                                    <li>Advanced Carcass</li>
-                                                    <li>Carcass</li>
-                                                </ul>
-
-                                                <h2 class="mt-4 mb-4">Outright
-                                                    Purchase:</h2>
-                                                <p>Maximum Consideration of Outright
-                                                    Payment Is: 90days Or
-                                                    3months</p>
-                                                <p>5% Discount Applies</p>
-
-                                                <h2 class="mt-4 mb-4">Payment
-                                                    Options:</h2>
-                                                <ul
-                                                    class="list-unstyled property-features">
-                                                    <li>Outright purchase</li>
-                                                    <li>Installment Purchase
-                                                        <ul>
-                                                            <li>Maximum of 5 years
-                                                                with 10%
-                                                                interest</li>
-                                                            <li>No Discount For
-                                                                Payment Which
-                                                                Exceeds 90 Days</li>
-                                                            <li>Note: Cost Of
-                                                                Carcass And Advanced
-                                                                Carcass Will Be
-                                                                Negotiated</li>
-                                                        </ul>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </section>
-
-                                    <section class="my-5">
-                                        <div class="row">
-                                            <div class="col-md-8 offset-md-2">
-                                                <h2 class="mb-4">5 Years Payment Plan Sample</h2>
-                                                <div class="table-responsive">
-                                                    <table
-                                                        class="table table-bordered table-striped">
-                                                        <thead>
-                                                            <tr>
-                                                                <th>Building
-                                                                    Prototype</th>
-                                                                <th>Total Price</th>
-                                                                <th>Down
-                                                                    Payment</th>
-                                                                <th>Monthly
-                                                                    Payment</th>
-                                                                <th>Yearly
-                                                                    Payment</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            <tr>
-                                                                <td>5 Bedroom
-                                                                    Duplex</td>
-                                                                <td>N157,000,000</td>
-                                                                <td>N75,000,000</td>
-                                                                <td>N1,742,260</td>
-                                                                <td>N20,907,120</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>4 Bedroom
-                                                                    Duplex</td>
-                                                                <td>N132,000,000</td>
-                                                                <td>N60,000,000</td>
-                                                                <td>N1,529,790</td>
-                                                                <td>N18,357,480</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>3 Bedroom
-                                                                    Duplex</td>
-                                                                <td>N95,000,000</td>
-                                                                <td>N55,000,000</td>
-                                                                <td>N849,885</td>
-                                                                <td>N10,198,620</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>4 Bedroom
-                                                                    Bungalow</td>
-                                                                <td>N85,000,000</td>
-                                                                <td>N40,000,000</td>
-                                                                <td>N956,120</td>
-                                                                <td>N11,473,440</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>3 Bedroom
-                                                                    Bungalow</td>
-                                                                <td>N72,000,000</td>
-                                                                <td>N30,000,000</td>
-                                                                <td>N892,380</td>
-                                                                <td>N10,708,560</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>2 Bedroom
-                                                                    Bungalow
-                                                                    SemiDetached</td>
-                                                                <td>N50,400,000</td>
-                                                                <td>N25,000,000</td>
-                                                                <td>N539,675</td>
-                                                                <td>N6,476,100</td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </section>
-
-                                    <section class="my-5">
-                                        <div class="row">
-                                            <div class="col-md-8 offset-md-2">
-                                                <h2 class="mb-4">Advanced Carcass -
-                                                    4 Bedroom Duplex</h2>
-                                                <img
-                                                    src="/static/estate/images/anew/redanadvancedcarcass.jpg"
-                                                    alt="Advanced Carcass Duplex"
-                                                    loading="lazy"
-                                                    class="img-fluid rounded shadow-sm mb-4">
-                                                <p class="lead">N100,000,000
-                                                    INSTALLMENT AVAILABLE</p>
-                                                <p><strong>Description:</strong></p>
-                                                <ul
-                                                    class="list-unstyled property-features">
-                                                    <li>Plot Area : 574.41sqm</li>
-                                                    <li>Building Area :
-                                                        203.17sqm</li>
-                                                    <li>BQ Area: 25.37sqm</li>
-                                                    <li>Gate House : 18sqm</li>
-                                                    <li>Number of Restroom: All
-                                                        en-suite + One Visitors
-                                                        Restroom</li>
-                                                </ul>
-                                                <p class="text-muted">COMPLETED
-                                                    STRUCTURAL WORK, ROOFED AND
-                                                    PLASTERED ONLY</p>
-                                                <p class="text-muted">Note. The
-                                                    external features of the house,
-                                                    like design and painting, must
-                                                    align with the uniqueness of the
-                                                    buildings in the estate.</p>
-                                            </div>
-                                        </div>
-                                    </section>
-
-                                    <section class="my-5">
-                                        <div class="row">
-                                            <div class="col-md-8 offset-md-2">
-                                                <h2 class="mb-4">Carcass - 4 Bedroom
-                                                    Duplex</h2>
-                                                <img
-                                                    src="/static/estate/images/anew/redancarcass.jpg"
-                                                    alt="Carcass Duplex"
-                                                    loading="lazy"
-                                                    class="img-fluid rounded shadow-sm mb-4">
-                                                <p class="lead">N90,000,000
-                                                    INSTALLMENT AVAILABLE</p>
-                                                <p><strong>Description:</strong></p>
-                                                <ul
-                                                    class="list-unstyled property-features">
-                                                    <li>Plot Area : 574.41sqm</li>
-                                                    <li>Building Area :
-                                                        203.17sqm</li>
-                                                    <li>BQ Area: 25.37sqm</li>
-                                                    <li>Gate House : 18sqm</li>
-                                                    <li>Number of Restroom: All
-                                                        en-suite + One Visitors
-                                                        Restroom</li>
-                                                </ul>
-                                                <p class="text-muted">COMPLETED
-                                                    STRUCTURAL WORK AND ROOFED
-                                                    ONLY</p>
-                                                <p class="text-muted">Note. The
-                                                    external features of the house,
-                                                    like design and painting, must
-                                                    align with the uniqueness of the
-                                                    buildings in the estate.</p>
-                                            </div>
-                                        </div>
-                                    </section>
-
+            <div class="lg:col-span-5">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                From structural concrete framing to natural cross-ventilation, every Vatican Gardens residence is engineered for quiet permanence and multi-generational living.
+              </p>
             </div>
-
-{% endblock body %}
+          </div>
+          <div class="border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <img src="{% hero_image 'buildings' %}" alt="Minimalist contemporary two-story concrete and warm stone residence" class="w-full h-[420px] object-cover">
+          </div>
+        </div>
+      </section>
+<section class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter building projects">
+        <button type="button" data-type="all" class="type-btn bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none transition-colors duration-state-change"><span>All Residences (7)</span></button><button type="button" data-type="canaan" class="type-btn border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change"><span>Canaan City Estate</span></button><button type="button" data-type="redan" class="type-btn border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change"><span>Redan City Estate</span></button>
+      </div>
+      <span id="project-count" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">SHOWING 7 RESIDENCES</span>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+<article data-type="canaan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
+  <div>
+    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
+      <img src="{% static 'estate/images/anew/bungalow (1).png' %}" alt="3-Bedroom Bungalow" class="w-full h-full object-cover" loading="lazy">
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Canaan City · Enugu</span>
+        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-light-primary">3-Bedroom Bungalow</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Fully finished bungalow on a 460m² plot, with installment available.</p>
+    </div>
+  </div>
+  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
+    <span class="font-mono text-mono-md text-light-on-surface-variant">132M² BUILDING · N65M</span>
+    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
+  </footer>
+</article>
+<article data-type="canaan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
+  <div>
+    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
+      <img src="{% static 'estate/images/anew/duplex2.png' %}" alt="4-Bedroom Fully Detached Duplex" class="w-full h-full object-cover" loading="lazy">
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Canaan City · Enugu</span>
+        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-light-primary">4-Bedroom Fully Detached Duplex</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">229.7m² duplex with a 14.2m² boys' quarters. Outright price N100M.</p>
+    </div>
+  </div>
+  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
+    <span class="font-mono text-mono-md text-light-on-surface-variant">229.7M² · BQ 14.2M² · N100M</span>
+    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
+  </footer>
+</article>
+<article data-type="redan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
+  <div>
+    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
+      <img src="{% static 'estate/images/anew/5bedroomduplex.jpg' %}" alt="5-Bedroom Duplex" class="w-full h-full object-cover" loading="lazy">
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City · Obinze, Owerri</span>
+        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-light-primary">5-Bedroom Duplex</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">277.23sqm building on a 500sqm plot, with 25.37sqm boys' quarters and an 18sqm gate house.</p>
+    </div>
+  </div>
+  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
+    <span class="font-mono text-mono-md text-light-on-surface-variant">277.23SQM · N157M</span>
+    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
+  </footer>
+</article>
+<article data-type="redan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
+  <div>
+    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
+      <img src="{% static 'estate/images/anew/4bedroomduplex.jpg' %}" alt="4-Bedroom Duplex" class="w-full h-full object-cover" loading="lazy">
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City · Obinze, Owerri</span>
+        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-light-primary">4-Bedroom Duplex</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">234.11sqm duplex with boys' quarters and gate house.</p>
+    </div>
+  </div>
+  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
+    <span class="font-mono text-mono-md text-light-on-surface-variant">234.11SQM · N132M</span>
+    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
+  </footer>
+</article>
+<article data-type="redan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
+  <div>
+    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
+      <img src="{% static 'estate/images/anew/4bedroombungalow.jpg' %}" alt="4-Bedroom Bungalow" class="w-full h-full object-cover" loading="lazy">
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City · Obinze, Owerri</span>
+        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-light-primary">4-Bedroom Bungalow</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">177.76sqm bungalow, built for comfortable family living.</p>
+    </div>
+  </div>
+  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
+    <span class="font-mono text-mono-md text-light-on-surface-variant">177.76SQM · N85M</span>
+    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
+  </footer>
+</article>
+<article data-type="redan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
+  <div>
+    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
+      <img src="{% static 'estate/images/anew/3bedroombungalow.jpg' %}" alt="3-Bedroom Bungalow" class="w-full h-full object-cover" loading="lazy">
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City · Obinze, Owerri</span>
+        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-light-primary">3-Bedroom Bungalow</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">160.88sqm bungalow with a practical, efficient layout.</p>
+    </div>
+  </div>
+  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
+    <span class="font-mono text-mono-md text-light-on-surface-variant">160.88SQM · N72M</span>
+    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
+  </footer>
+</article>
+<article data-type="redan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
+  <div>
+    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
+      <img src="{% static 'estate/images/anew/2bedroombungalow.jpg' %}" alt="2-Bedroom Semi-Detached Bungalow" class="w-full h-full object-cover" loading="lazy">
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City · Obinze, Owerri</span>
+        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-light-primary">2-Bedroom Semi-Detached Bungalow</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">269.23sqm semi-detached bungalow, an entry point into Redan City.</p>
+    </div>
+  </div>
+  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
+    <span class="font-mono text-mono-md text-light-on-surface-variant">269.23SQM · N50.4M</span>
+    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
+  </footer>
+</article>
+    </div>
+  </div>
+</section>
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-md grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">foundation</span>
+            <h3 class="font-title text-title-lg text-light-primary">Reinforced Engineering</h3>
+            <p class="font-body text-body-sm text-light-on-surface text-pretty">
+              Certified structural concrete framing, deep foundations, and moisture-barrier finishing.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">air</span>
+            <h3 class="font-title text-title-lg text-light-primary">Natural Light &amp; Airflow</h3>
+            <p class="font-body text-body-sm text-light-on-surface text-pretty">
+              Generous setbacks and cross-ventilation orientation reduce indoor heat year-round.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">verified</span>
+            <h3 class="font-title text-title-lg text-light-primary">Transparent Milestones</h3>
+            <p class="font-body text-body-sm text-light-on-surface text-pretty">
+              Stage-by-stage photo updates and clear milestone schedules from foundation to handover.
+            </p>
+          </div>
+        </div>
+      </section>
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Premium Features</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Included In Every Build</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md"><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">01</span><span class="font-title text-title-lg text-light-primary">Wardrobe</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">02</span><span class="font-title text-title-lg text-light-primary">Casement Windows</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">03</span><span class="font-title text-title-lg text-light-primary">Kitchen Cabinets</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">04</span><span class="font-title text-title-lg text-light-primary">Stampe Flooring</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">05</span><span class="font-title text-title-lg text-light-primary">POP Ceiling</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">06</span><span class="font-title text-title-lg text-light-primary">Sanitary Wares</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">07</span><span class="font-title text-title-lg text-light-primary">Tank Stand / Tank</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">08</span><span class="font-title text-title-lg text-light-primary">Solar CCTV Camera</span></div></div>
+  </div>
+</section>
+<section class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Building Options</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Choose How You Build</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+<div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Canaan City Estate</span><h3 class="font-title text-title-lg text-light-primary">Royal · Advanced Carcass · Carcass</h3><p class="font-body text-body-md text-light-on-surface-variant text-pretty">Choose a fully finished Royal build, an Advanced Carcass, or a Carcass and complete it at your own pace. Carcass cost is negotiable.</p></div>
+<div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City Estate</span><h3 class="font-title text-title-lg text-light-primary">Turnkey · Advanced Carcass · Carcass</h3><p class="font-body text-body-md text-light-on-surface-variant text-pretty">Take a turnkey home, or an Advanced Carcass or Carcass and finish it yourself. Carcass cost is negotiable.</p></div>
+</div>
+  </div>
+</section>
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Payment Terms</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Outright &amp; Installment</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+<div class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant">OUTRIGHT</span><h3 class="font-title text-title-lg text-light-primary">Pay Within 90 Days</h3><p class="font-body text-body-md text-light-on-surface-variant text-pretty">Maximum of 90 days (3 months) with a 5% discount. No discount applies beyond 90 days.</p></div>
+<div class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant">INSTALLMENT</span><h3 class="font-title text-title-lg text-light-primary">Spread Your Payment</h3><p class="font-body text-body-md text-light-on-surface-variant text-pretty">Canaan City: up to 1 year at 10% interest. Redan City: up to 5 years at 10% interest.</p></div>
+<div class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant">NOTE</span><h3 class="font-title text-title-lg text-light-primary">Upward Cost Review</h3><p class="font-body text-body-md text-light-on-surface-variant text-pretty">If the down payment is not completed within 3 months, the cost is subject to an upward review.</p></div>
+</div>
+  </div>
+</section>
+<section class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Payment Plans</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Price Schedules</h2>
+    </div>
+    <div class="flex flex-col gap-gutter-lg"><div class="overflow-x-auto bg-light-surface border border-light-outline-variant"><table class="w-full"><thead><tr><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Canaan City · 1 Year</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Price</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Down Payment</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Monthly</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Yearly</th></tr></thead><tbody><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">4-Bed Duplex</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N100,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N40,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N5,274,953</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N63,299,439</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">3-Bed Bungalow</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N65,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N30,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N3,077,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N36,925,000</td></tr></tbody></table></div><div class="overflow-x-auto bg-light-surface border border-light-outline-variant"><table class="w-full"><thead><tr><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Redan City · 5 Years</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Price</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Down Payment</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Monthly</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Yearly</th></tr></thead><tbody><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">5-Bed Duplex</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N157,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N75,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N1,742,260</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N20,907,120</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">4-Bed Duplex</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N132,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N60,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N1,529,790</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N18,357,480</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">3-Bed Duplex</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N95,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N55,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N849,885</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N10,198,620</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">4-Bed Bungalow</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N85,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N40,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N956,120</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N11,473,440</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">3-Bed Bungalow</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N72,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N30,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N892,380</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N10,708,560</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">2-Bed Semi-Detached</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N50,400,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N25,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N539,675</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N6,476,100</td></tr></tbody></table></div><div class="overflow-x-auto bg-light-surface border border-light-outline-variant"><table class="w-full"><thead><tr><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Carcass Pricing</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Estate</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Price</th><th class="text-left font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant p-gutter-sm border-b border-light-outline-variant">Initial Deposit</th></tr></thead><tbody><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Advanced Carcass · 4-Bed Duplex</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Canaan City</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N70,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N30,000,000</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Carcass · 4-Bed Duplex</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Canaan City</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N65,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N30,000,000</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Advanced Carcass · 3-Bed Bungalow</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Canaan City</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N43,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N20,000,000</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Carcass · 3-Bed Bungalow</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Canaan City</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N40,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N20,000,000</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Advanced Carcass · 4-Bed Duplex</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Redan City</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N100,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">On request</td></tr><tr><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Carcass · 4-Bed Duplex</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">Redan City</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">N90,000,000</td><td class="p-gutter-sm border-b border-light-outline-variant font-mono text-mono-md text-light-primary whitespace-nowrap">On request</td></tr></tbody></table></div><p class="font-body text-body-sm text-light-on-surface-variant">Redan City carcass: plot 574.41sqm, building 203.17sqm, boys quarters 25.37sqm, gate house 18sqm. Carcass cost is negotiable. Canaan City is located besides City of David Estate, Ituku-Ozalla, Enugu.</p></div>
+  </div>
+</section>
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Estate Facilities</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">What Every Estate Offers</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md"><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">01</span><span class="font-title text-title-lg text-light-primary">Well-planned layout</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">02</span><span class="font-title text-title-lg text-light-primary">Gated community</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">03</span><span class="font-title text-title-lg text-light-primary">Enhanced security</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">04</span><span class="font-title text-title-lg text-light-primary">Dedicated transformer</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">05</span><span class="font-title text-title-lg text-light-primary">Wide internal roads</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">06</span><span class="font-title text-title-lg text-light-primary">Drainage system</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">07</span><span class="font-title text-title-lg text-light-primary">Solar street lights</span></div><div class="bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md text-light-on-surface-variant">08</span><span class="font-title text-title-lg text-light-primary">No commercial activities</span></div></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  function wire(btnSel, attr, itemSel, dataAttr, countEl, noun){
+    var btns=document.querySelectorAll(btnSel), items=document.querySelectorAll(itemSel);
+    if(!btns.length) return;
+    var on='bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none transition-colors duration-state-change'.split(' '), off='border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change'.split(' ');
+    btns.forEach(function(b){b.addEventListener('click',function(){
+      var f=b.getAttribute(attr);
+      btns.forEach(function(x){ x.className=btnSel.slice(1)+' '+(x===b?on.join(' '):off.join(' ')); });
+      var n=0;
+      items.forEach(function(it){var show=(f==='all'||it.getAttribute(dataAttr)===f); it.style.display=show?'':'none'; if(show)n++;});
+      var c=document.getElementById(countEl); if(c) c.textContent='SHOWING '+n+' '+(n===1?noun[0]:noun[1]);
+    });});
+  }
+  window.vxWire=wire;
+})();
+</script>
+<script>vxWire('.type-btn','data-type','.project-card','data-type','project-count',['RESIDENCE','RESIDENCES']);</script>
+{% endblock %}

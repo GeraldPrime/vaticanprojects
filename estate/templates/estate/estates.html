@@ -1,18 +1,132 @@
 {% extends 'estate/base.html' %}
-{% load estate_nav %}
-
+{% load static estate_nav %}
+{% block title %}Our Estates | Vatican City Properties{% endblock %}
 {% block body %}
-<div class="vx">
-  <section class="vx-intro">
-    <div class="vx-wrap">
-      <div class="vx-eyebrow">Portfolio</div>
-      <div class="row1">
-        <h1 class="vx-h1">Our estates<br>&amp; developments</h1>
-        <p class="vx-muted">Secure, well planned estates across Enugu, Asaba, Igbariam and Owerri.</p>
-      </div>
-      <div class="vx-figure" style="background-image:url('{% hero_image 'estates' %}')"></div>
-    </div>
-  </section>
-  <section class="vx-sec line"><div class="vx-wrap"><div class="vx-grid c3">{% include 'estate/_vx_cards.html' %}</div></div></section>
+<section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                Portfolio · 5 States · 30,000m²
+              </span>
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">
+                Our Estates &amp; Developments
+              </h1>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Discover our site-and-service estates and commercial hubs designed with top-tier infrastructure, security, and enduring architectural value.
+              </p>
+            </div>
+          </div>
+          <div class="border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <img src="{% hero_image 'estates' %}" alt="Aerial masterplan view of Vatican Gardens residential estate" class="w-full h-[400px] object-cover">
+          </div>
+        </div>
+      </section>
+<section class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+{% get_estates as estates %}{% with total_cards=estates|length|add:1 %}
+<div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
+<div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter estates by state">
+<button type="button" data-filter="all" class="filter-btn bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none transition-colors duration-state-change"><span>All Estates ({{ total_cards }})</span></button>
+<button type="button" data-filter="enugu" class="filter-btn border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change"><span>Enugu</span></button>
+<button type="button" data-filter="imo" class="filter-btn border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change"><span>Imo</span></button>
+<button type="button" data-filter="anambra" class="filter-btn border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change"><span>Anambra</span></button>
+<button type="button" data-filter="delta" class="filter-btn border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change"><span>Delta</span></button>
+<button type="button" data-filter="ebonyi" class="filter-btn border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change"><span>Ebonyi</span></button>
 </div>
-{% endblock body %}
+<span id="estate-count" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">SHOWING {{ total_cards }} DEVELOPMENTS</span>
+</div>
+
+<div id="estate-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+{% for estate in estates %}{% cycle "6" "7" "8" "9" as fallback silent %}{% with fallback=fallback %}
+<article data-state="{{ estate.state_key }}" class="estate-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
+  <div>
+    <a href="{% url 'estate_detail' estate.slug %}" class="block aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
+      <img src="{% if estate.cover_image %}{{ estate.cover_image.url }}{% else %}{% static 'estate/images/anew/design/home-'|add:fallback|add:'.jpg' %}{% endif %}" alt="{{ estate.name }}" class="w-full h-full object-cover">
+    </a>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{{ estate.location }}</span>
+        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Now Selling</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-light-primary">{{ estate.name }}</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ estate.summary|default:'View estate details, plots and prices.' }}</p>
+    </div>
+  </div>
+  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+    <span class="font-mono text-mono-md text-light-on-surface-variant">{% if estate.price %}{{ estate.price|upper|truncatechars:48 }}{% else %}SITE &amp; SERVICE{% endif %}</span>
+    <a href="{% url 'estate_detail' estate.slug %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">View Estate →</a>
+  </footer>
+</article>
+{% endwith %}{% endfor %}
+<article data-state="ebonyi" class="estate-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
+  <div>
+    <a href="{% url 'ishiagu' %}" class="block aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
+      <img src="{% static 'estate/images/anew/design/home-9.jpg' %}" alt="Ishiagu New Market Shops" class="w-full h-full object-cover">
+    </a>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Ishiagu, Ebonyi</span>
+        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Now Selling</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-light-primary">Ishiagu New Market</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Structured commercial lock-up shops designed for sustainable regional trade.</p>
+    </div>
+  </div>
+  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+    <span class="font-mono text-mono-md text-light-on-surface-variant">COMMERCIAL · LOCK-UP SHOPS</span>
+    <a href="{% url 'ishiagu' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">View Market →</a>
+  </footer>
+</article>
+</div>
+{% endwith %}
+  </div>
+</section>
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-md grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">shield</span>
+            <h3 class="font-title text-title-lg text-light-primary">Gated Security &amp; Perimeter</h3>
+            <p class="font-body text-body-sm text-light-on-surface text-pretty">
+              Controlled access, perimeter fencing, CCTV surveillance, and on-site personnel across every estate.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">add_road</span>
+            <h3 class="font-title text-title-lg text-light-primary">Roads, Drainage &amp; Solar</h3>
+            <p class="font-body text-body-sm text-light-on-surface text-pretty">
+              Paved internal road networks, engineered flood drainage, and eco-friendly solar street illumination.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">water_drop</span>
+            <h3 class="font-title text-title-lg text-light-primary">Water &amp; Power Access</h3>
+            <p class="font-body text-body-sm text-light-on-surface text-pretty">
+              24/7 clean water infrastructure and reliable electricity with backup power planning.
+            </p>
+          </div>
+        </div>
+      </section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  function wire(btnSel, attr, itemSel, dataAttr, countEl, noun){
+    var btns=document.querySelectorAll(btnSel), items=document.querySelectorAll(itemSel);
+    if(!btns.length) return;
+    var on='bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none transition-colors duration-state-change'.split(' '), off='border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change'.split(' ');
+    btns.forEach(function(b){b.addEventListener('click',function(){
+      var f=b.getAttribute(attr);
+      btns.forEach(function(x){ x.className=btnSel.slice(1)+' '+(x===b?on.join(' '):off.join(' ')); });
+      var n=0;
+      items.forEach(function(it){var show=(f==='all'||it.getAttribute(dataAttr)===f); it.style.display=show?'':'none'; if(show)n++;});
+      var c=document.getElementById(countEl); if(c) c.textContent='SHOWING '+n+' '+(n===1?noun[0]:noun[1]);
+    });});
+  }
+  window.vxWire=wire;
+})();
+</script>
+<script>vxWire('.filter-btn','data-filter','.estate-card','data-state','estate-count',['DEVELOPMENT','DEVELOPMENTS']);</script>
+{% endblock %}

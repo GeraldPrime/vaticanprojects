@@ -128,7 +128,9 @@ def downloadables(request):
     # forms = FormUpload.objects.all().order_by("created_at")
     forms = FormUpload.objects.filter(form_file__isnull=False).exclude(form_file='')
 
-    context = {"forms": forms}
+    gallery_images = Gallery.objects.filter(is_active=True).exclude(id__isnull=True).order_by("order", "-created_at")
+    page_obj = Paginator(gallery_images, 12).get_page(request.GET.get("page"))
+    context = {"forms": forms, "gallery_images": page_obj, "page_obj": page_obj, "total_images": gallery_images.count()}
     return render(request, "estate/downloadables.html", context)
 
 
@@ -138,6 +140,8 @@ def contact(request):
         name = request.POST.get("name")
         email = request.POST.get("email")
         message = request.POST.get("message")
+        phone = (request.POST.get("phone") or "").strip()
+        interest = (request.POST.get("interest") or "").strip()
 
         # Validate form data
         if name and email and message:
@@ -149,6 +153,8 @@ def contact(request):
 
                 Name: {name}
                 Email: {email}
+                Phone: {phone or "not given"}
+                Property of interest: {interest or "not given"}
 
                 Message:
                 {message}
@@ -267,6 +273,7 @@ def gallery_view(request):
         "gallery_images": page_obj,
         "page_obj": page_obj,
         "total_images": gallery_images.count(),
+        "forms": FormUpload.objects.filter(form_file__isnull=False).exclude(form_file=''),
     }
 
     return render(request, "estate/gallery.html", context)

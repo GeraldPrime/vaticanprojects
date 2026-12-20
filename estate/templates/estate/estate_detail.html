@@ -1,91 +1,49 @@
 {% extends 'estate/base.html' %}
-
-{% load estate_nav %}
+{% load static estate_nav %}
+{% block title %}{{ estate.name }} | Vatican City Properties{% endblock %}
 {% block style %}
-{% include 'estate/_modern_css.html' %}
 <style>
-  .ed-facts { border-bottom: 1px solid var(--line); background:#fff; }
-  .ed-facts .f { padding: 30px 0; }
-  .ed-facts .k { font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:var(--brass); }
-  .ed-facts .v { font-size:22px; font-weight:600; letter-spacing:-.01em; margin-top:6px; }
-  @media (min-width: 768px) { .ed-facts .f + .f { border-left: 1px solid var(--line); padding-left: 32px; } }
-
-  .ed-h { font-size: clamp(26px,3vw,36px); font-weight:600; letter-spacing:-.02em; margin: 0 0 22px; color:var(--ink); }
-  .ed-block { margin-bottom: 72px; }
-  .ed-content { font-size:18px; line-height:1.85; color:#3d4452; }
-  .ed-content h1,.ed-content h2,.ed-content h3,.ed-content h4 { color:var(--ink); font-weight:600; letter-spacing:-.015em; margin: 1.6rem 0 .6rem; }
-  .ed-content h2 { font-size:30px; } .ed-content h3 { font-size:23px; }
-  .ed-content p { margin-bottom:1.1rem; }
-  .ed-content ul { list-style:disc; padding-left:1.4rem; margin-bottom:1.1rem; } .ed-content ol { list-style:decimal; padding-left:1.4rem; margin-bottom:1.1rem; }
-  .ed-content li { list-style:inherit !important; display:list-item !important; margin-bottom:.4rem; }
-  .ed-content img { max-width:100%; height:auto; border-radius:2px; }
-  .ed-content table { width:100%; border-collapse:collapse; margin:18px 0; } .ed-content td,.ed-content th { border-bottom:1px solid var(--line); padding:12px 8px; text-align:left; } .ed-content th { font-weight:700; }
-  .ed-content iframe, .ed-content video { max-width:100%; }
-  .ed-soon { background: var(--paper); border-left: 3px solid var(--brass); padding: 32px; }
-  .ed-soon h3 { font-size:24px; font-weight:600; margin-bottom:8px; }
-  .ed-video { position:relative; padding-top:56.25%; background:#000; }
-  .ed-video iframe, .ed-video video { position:absolute; inset:0; width:100%; height:100%; border:0; }
-
-  .ed-gal { display:grid; grid-template-columns: repeat(3,1fr); gap:10px; }
-  .ed-gal a { position:relative; display:block; overflow:hidden; aspect-ratio:4/3; background:var(--paper); }
-  .ed-gal a:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio:auto; }
-  .ed-gal img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-  .ed-gal a:hover img { transform: scale(1.04); }
-  .ed-flyers { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:16px; }
-  .ed-flyers a { display:block; border:1px solid var(--line); background:#fff; color:var(--ink); }
-  .ed-flyers img { width:100%; display:block; }
-  .ed-flyers .pdf { padding:44px 18px; text-align:center; font-weight:600; } .ed-flyers .pdf i { font-size:34px; display:block; margin-bottom:10px; color:var(--brass); }
-
-  .ed-side { position:sticky; top:110px; border:1px solid var(--line); background:#fff; padding:34px; }
-  .ed-side .k { font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:var(--brass); }
-  .ed-side .price { font-size:30px; font-weight:600; letter-spacing:-.02em; line-height:1.2; margin: 8px 0 26px; }
-  .ed-side .m-btn { width:100%; justify-content:center; margin-bottom:10px; }
-  .ed-side ul { list-style:none; padding:22px 0 0; margin:14px 0 0; border-top:1px solid var(--line); font-size:15px; color:var(--muted); }
-  .ed-side li { padding:5px 0; }
-
-  .ed-mini { display:block; color:inherit; }
-  .ed-mini .ph { aspect-ratio:4/3; overflow:hidden; background: #eceae4; position:relative; }
-  .ed-mini .ph .im { position:absolute; inset:0; background-size:cover; background-position:center; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-  .ed-mini:hover .ph .im { transform: scale(1.04); }
-  .ed-mini .l { font-size:11px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:var(--brass); margin-top:14px; }
-  .ed-mini .t { font-size:18px; font-weight:600; letter-spacing:-.01em; line-height:1.3; margin-top:4px; }
-
-  .ed-mobbar { display:none; }
-  @media (max-width: 991px) {
-    .ed-side { position:static; margin-top: 10px; }
-    .ed-gal { grid-template-columns: repeat(2,1fr); } .ed-gal a:first-child { grid-column: span 2; grid-row:auto; aspect-ratio:4/3; }
-    .ed-mobbar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:9990; background:#fff; border-top:1px solid var(--line); padding:10px 12px; gap:8px; }
-    .ed-mobbar a { flex:1; text-align:center; padding:14px 6px; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--ink); color:var(--ink); }
-    .ed-mobbar a.p { background:var(--navy); border-color:var(--navy); color:#fff; }
-    .m-sec.paper { padding-bottom: 110px; }
-  }
+.vx-rich{font-family:'Raleway',sans-serif;font-size:17px;line-height:1.8;color:#3d3d3d}
+.vx-rich h1,.vx-rich h2,.vx-rich h3,.vx-rich h4{font-family:'Space Grotesk',sans-serif;color:#121212;font-weight:600;margin:1.6rem 0 .6rem;letter-spacing:-.01em}
+.vx-rich h2{font-size:28px}.vx-rich h3{font-size:22px}
+.vx-rich p{margin-bottom:1.1rem}
+.vx-rich ul{list-style:disc;padding-left:1.4rem;margin-bottom:1.1rem}.vx-rich ol{list-style:decimal;padding-left:1.4rem;margin-bottom:1.1rem}
+.vx-rich li{margin-bottom:.4rem}
+.vx-rich img{max-width:100%;height:auto}
+.vx-rich table{width:100%;border-collapse:collapse;margin:18px 0}.vx-rich td,.vx-rich th{border:1px solid #D9D8D3;padding:10px;text-align:left}.vx-rich th{font-weight:700;background:#FAF9F5}
+.vx-rich iframe,.vx-rich video{max-width:100%}
+.vx-rich a{text-decoration:underline}
 </style>
-{% endblock style %}
-
+{% endblock %}
 {% block body %}
-<div class="m">
-<section class="m-hero" style="background-image:url('{% if estate.cover_image %}{{ estate.cover_image.url }}{% else %}{% hero_image 'estate_default' %}{% endif %}')">
-  <div class="wrap">
-    <div class="m-eyebrow rv" style="color:#fff;opacity:.85"><a href="{% url 'estates' %}" style="color:#fff">Our Estates</a>{% if estate.location %} &nbsp;/&nbsp; {{ estate.location }}{% endif %}</div>
-    <h1 class="m-h1 rv d1" style="font-size:clamp(36px,5.6vw,76px);max-width:980px">{{ estate.name }}</h1>
+<section class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+      <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant"><a href="{% url 'estates' %}" class="underline underline-offset-4">Our Estates</a>{% if estate.location %} · {{ estate.location }}{% endif %}</span>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">{{ estate.name }}</h1>
+      </div>
+      <div class="lg:col-span-4">{% if estate.summary %}<p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ estate.summary }}</p>{% endif %}</div>
+    </div>
+    <div class="border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+      <img src="{% if estate.cover_image %}{{ estate.cover_image.url }}{% else %}{% hero_image 'estate_default' %}{% endif %}" alt="{{ estate.name }}" class="w-full h-[420px] object-cover">
+    </div>
   </div>
 </section>
-
-<section class="ed-facts">
-  <div class="wrap"><div class="row g-0">
-    {% if estate.location %}<div class="col-md-4"><div class="f"><div class="k">Location</div><div class="v">{{ estate.location }}</div></div></div>{% endif %}
-    {% if estate.price %}<div class="col-md-4"><div class="f"><div class="k">Price</div><div class="v">{{ estate.price }}</div></div></div>{% endif %}
-    <div class="col-md-4"><div class="f"><div class="k">Developer</div><div class="v">Vatican City Properties Ltd</div></div></div>
-  </div></div>
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+    {% if estate.location %}<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Location</span><p class="font-title text-title-lg text-light-primary">{{ estate.location }}</p></div>{% endif %}
+    {% if estate.price %}<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Price</span><p class="font-title text-title-lg text-light-primary">{{ estate.price }}</p></div>{% endif %}
+    <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Developer</span><p class="font-title text-title-lg text-light-primary">Vatican City Properties Ltd</p></div>
+  </div>
 </section>
-
-<section class="m-sec" style="padding-top:80px">
-  <div class="wrap"><div class="row g-5">
-    <div class="col-lg-8">
+<section class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
       {% if estate.has_details %}
-      <div class="ed-block rv"><h2 class="ed-h">About this estate</h2>
+      <div class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md text-light-primary">About this estate</h2>
         {% if estate.layout_mode == 'guided' %}
-        <div class="ed-content">
+        <div class="vx-rich">
           {% if estate.headline %}<h2>{{ estate.headline }}</h2>{% endif %}
           {% if estate.intro %}<p>{{ estate.intro|linebreaksbr }}</p>{% endif %}
           {% if estate.features %}<h3>Why buy here</h3><ul>{% for f in estate.features %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
@@ -94,78 +52,64 @@
           <tbody>{% for r in estate.plots %}<tr><td>{{ r.size|default:"-" }}</td><td>{{ r.price|default:"-" }}</td>{% if estate.plots_has_plan %}<td>{{ r.plan|default:"-" }}</td>{% endif %}</tr>{% endfor %}</tbody></table>{% endif %}
           {% if estate.documents %}<h3>Documents</h3><ol>{% for d in estate.documents %}<li>{{ d }}</li>{% endfor %}</ol>{% endif %}
         </div>
-        {% else %}
-        <div class="ed-content">{{ estate.content|safe }}</div>
-        {% endif %}
+        {% else %}<div class="vx-rich">{{ estate.content|safe }}</div>{% endif %}
       </div>
       {% else %}
-      <div class="ed-block ed-soon rv"><h3>Full details coming soon</h3><p class="m-lead" style="font-size:17px">We are preparing the complete information, pictures and flyers for {{ estate.name }}. Contact us for prices, availability and a site inspection.</p><a href="{% url 'contact' %}" class="m-btn solid">Enquire now</a></div>
+      <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-sm"><h2 class="font-headline text-headline-md text-light-primary">Full details coming soon</h2><p class="font-body text-body-md text-light-on-surface-variant">We are preparing the complete information, pictures and flyers for {{ estate.name }}. Contact us for prices, availability and a site inspection.</p><div><a href="{% url 'contact' %}" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Enquire now</span></a></div></div>
       {% endif %}
-
       {% if estate.video_embed_url or estate.video_file %}
-      <div class="ed-block rv"><h2 class="ed-h">Watch the estate</h2>
-        <div class="ed-video">
-          {% if estate.video_embed_url %}<iframe src="{{ estate.video_embed_url }}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" title="{{ estate.name }} video"></iframe>
-          {% else %}<video controls preload="metadata" src="{{ estate.video_file.url }}"></video>{% endif %}
+      <div class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md text-light-primary">Watch the estate</h2>
+        <div class="relative w-full bg-black border border-light-outline-variant" style="padding-top:56.25%">
+          {% if estate.video_embed_url %}<iframe src="{{ estate.video_embed_url }}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" title="{{ estate.name }} video" class="absolute inset-0 w-full h-full border-0"></iframe>
+          {% else %}<video controls preload="metadata" src="{{ estate.video_file.url }}" class="absolute inset-0 w-full h-full"></video>{% endif %}
         </div>
       </div>
       {% endif %}
-
       {% if pictures %}
-      <div class="ed-block rv"><h2 class="ed-h">Gallery</h2>
-        <div class="ed-gal">{% for m in pictures %}<a href="{{ m.file.url }}" data-lightbox><img src="{{ m.file.url }}" alt="{{ m.caption|default:estate.name }}" loading="lazy"></a>{% endfor %}</div>
+      <div class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md text-light-primary">Gallery</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-gutter-sm">{% for m in pictures %}<a href="{{ m.file.url }}" data-lightbox class="block aspect-[4/3] overflow-hidden border border-light-outline-variant {% if forloop.first %}col-span-2 row-span-2 md:aspect-auto{% endif %}"><img src="{{ m.file.url }}" alt="{{ m.caption|default:estate.name }}" loading="lazy" class="w-full h-full object-cover"></a>{% endfor %}</div>
       </div>
       {% endif %}
-
       {% if flyers %}
-      <div class="ed-block rv"><h2 class="ed-h">Flyers</h2>
-        <div class="ed-flyers">
+      <div class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md text-light-primary">Flyers</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-gutter-md">
           {% for m in flyers %}
-            {% if m.is_pdf %}<a href="{{ m.file.url }}" target="_blank" rel="noopener"><div class="pdf"><i class="far fa-file-pdf"></i>{{ m.caption|default:"Download flyer (PDF)" }}</div></a>
-            {% else %}<a href="{{ m.file.url }}" data-lightbox><img src="{{ m.file.url }}" alt="{{ m.caption|default:'Flyer' }}" loading="lazy"></a>{% endif %}
+            {% if m.is_pdf %}<a href="{{ m.file.url }}" target="_blank" rel="noopener" class="border border-light-outline-variant bg-light-surface-container-low p-gutter-lg text-center font-title text-title-lg text-light-primary"><span class="material-symbols-outlined block mb-gutter-xs" aria-hidden="true">picture_as_pdf</span>{{ m.caption|default:"Download flyer (PDF)" }}</a>
+            {% else %}<a href="{{ m.file.url }}" data-lightbox class="block border border-light-outline-variant"><img src="{{ m.file.url }}" alt="{{ m.caption|default:'Flyer' }}" loading="lazy" class="w-full block"></a>{% endif %}
           {% endfor %}
         </div>
       </div>
       {% endif %}
     </div>
-
-    <div class="col-lg-4">
-      <aside class="ed-side rv d1">
-        <div class="k">{% if estate.price %}Price{% else %}Interested?{% endif %}</div>
-        <div class="price">{% if estate.price %}{{ estate.price }}{% else %}Ask for the latest price{% endif %}</div>
-        <a href="{% url 'contact' %}" class="m-btn solid">Enquire about this estate</a>
-        <a href="https://wa.me/2348091647093?text=Hello%2C%20I%20am%20interested%20in%20{{ estate.name|urlencode }}" target="_blank" rel="noopener" class="m-btn outline">WhatsApp us</a>
-        <a href="tel:+2347083600327" class="m-btn outline">Call +234 708 360 0327</a>
-        <ul>{% for pt in estate.points %}<li>{{ pt }}</li>{% empty %}<li>Site inspection available</li><li>Documented, transparent process</li><li>Professional development team</li>{% endfor %}</ul>
-      </aside>
-    </div>
-  </div></div>
+    <aside class="lg:col-span-4 lg:sticky lg:top-28 bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{% if estate.price %}Price{% else %}Interested?{% endif %}</span>
+      <p class="font-headline text-headline-md text-light-primary">{% if estate.price %}{{ estate.price }}{% else %}Ask for the latest price{% endif %}</p>
+      <a href="{% url 'contact' %}" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Enquire about this estate</span></a>
+      <a href="https://wa.me/2348091647093?text=Hello%2C%20I%20am%20interested%20in%20{{ estate.name|urlencode }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center border border-light-primary text-light-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-surface-container-high"><span>WhatsApp us</span></a>
+      <a href="tel:+2347083600327" class="inline-flex items-center justify-center border border-light-primary text-light-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-surface-container-high"><span>Call +234 708 360 0327</span></a>
+      <ul class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">{% for pt in estate.points %}<li class="flex gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>{{ pt }}</li>{% empty %}<li class="flex gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>Site inspection available</li><li class="flex gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>Documented, transparent process</li><li class="flex gap-gutter-xs"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>Professional development team</li>{% endfor %}</ul>
+    </aside>
+  </div>
 </section>
-
 {% if other_estates %}
-<section class="m-sec paper">
-  <div class="wrap">
-    <h2 class="m-h2 rv" style="font-size:clamp(26px,3vw,38px)">Other estates</h2>
-    <div class="row g-4">
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Other estates</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
       {% for o in other_estates|slice:":4" %}
-      <div class="col-lg-3 col-md-6 rv {% cycle '' 'd1' 'd2' '' %}">
-        <a href="{% url 'estate_detail' o.slug %}" class="ed-mini">
-          <div class="ph">{% if o.cover_image %}<div class="im" style="background-image:url('{{ o.cover_image.url }}')"></div>{% endif %}</div>
-          <div class="l">{{ o.location }}</div><div class="t">{{ o.name }}</div>
-        </a>
-      </div>
+      <a href="{% url 'estate_detail' o.slug %}" class="block bg-light-surface border border-light-outline-variant">
+        <div class="aspect-[4/3] overflow-hidden bg-light-surface-container-high">{% if o.cover_image %}<img src="{{ o.cover_image.url }}" alt="{{ o.name }}" class="w-full h-full object-cover">{% endif %}</div>
+        <div class="p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{{ o.location }}</span><h3 class="font-title text-title-lg text-light-primary mt-gutter-xs">{{ o.name }}</h3></div>
+      </a>
       {% endfor %}
     </div>
   </div>
 </section>
 {% endif %}
-
-<div class="ed-mobbar">
-  <a href="tel:+2347083600327">Call</a>
-  <a href="https://wa.me/2348091647093?text=Hello%2C%20I%20am%20interested%20in%20{{ estate.name|urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="p" href="{% url 'contact' %}">Enquire</a>
-</div>
+<div class="lg:hidden fixed left-0 right-0 bottom-0 z-40 bg-light-surface border-t border-light-outline-variant p-gutter-sm flex gap-gutter-xs">
+  <a href="tel:+2347083600327" class="flex-1 text-center border border-light-primary text-light-primary py-gutter-sm font-label text-label-sm uppercase tracking-widest">Call</a>
+  <a href="https://wa.me/2348091647093?text=Hello%2C%20I%20am%20interested%20in%20{{ estate.name|urlencode }}" target="_blank" rel="noopener" class="flex-1 text-center border border-light-primary text-light-primary py-gutter-sm font-label text-label-sm uppercase tracking-widest">WhatsApp</a>
+  <a href="{% url 'contact' %}" class="flex-1 text-center bg-light-primary text-light-on-primary py-gutter-sm font-label text-label-sm uppercase tracking-widest">Enquire</a>
 </div>
 {% include 'estate/_lightbox.html' %}
-{% include 'estate/_reveal.html' %}
-{% endblock body %}
+{% endblock %}

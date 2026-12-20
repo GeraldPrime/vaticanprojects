@@ -1,42 +1,85 @@
 {% extends 'estate/base.html' %}
-
+{% load static estate_nav %}
+{% block title %}Contact Us | Vatican City Properties{% endblock %}
 {% block body %}
-<div class="vx">
-  <section class="vx-sec">
-    <div class="vx-wrap vx-split" style="align-items:start">
-      <div>
-        <div class="vx-eyebrow">Reach out</div>
-        <h1 class="vx-h1">Contact us</h1>
-        <p class="vx-muted" style="margin:18px 0 32px">Book a site inspection, request a plot allocation or ask about Ishiagu market shops. We're here to help you.</p>
-        <div class="vx-item" style="margin-bottom:24px"><div class="vx-eyebrow">Head office</div><h3>23 Liberty Estate Phase 2, by Library Bus Stop, Independence Layout, Enugu</h3></div>
-        <div class="vx-eyebrow">Direct phone</div><p><a class="vx-mono" style="color:inherit" href="tel:+2347083600327">+234 708 360 0327</a></p>
-        <div class="vx-eyebrow">Email</div><p><a style="color:inherit" href="mailto:info@vaticanprojects.com">info@vaticanprojects.com</a></p>
-      </div>
-      <div class="vx-panel">
-        <div class="vx-eyebrow">Direct enquiry</div>
-        <h2 style="margin-bottom:24px">Send a message</h2>
-        {% for message in messages %}<div class="vx-msg {{ message.tags }}" role="alert">{{ message }}</div>{% endfor %}
-        <form id="contactForm" method="post">
-          {% csrf_token %}
-          <div class="vx-field"><label for="name">Name</label><input class="vx-in" type="text" id="name" name="name" autocomplete="name" required></div>
-          <div class="vx-field"><label for="email">Email</label><input class="vx-in" type="email" id="email" name="email" autocomplete="email" required></div>
-          <div class="vx-field"><label for="message">Message</label><textarea class="vx-in" id="message" name="message" rows="6" required></textarea></div>
-          <button type="submit" class="vx-btn" style="width:100%">Send a message</button>
-        </form>
-      </div>
+<section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                Reach Out
+              </span>
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">
+                Contact Us
+              </h1>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Whether you are booking a site inspection, requesting a plot allocation, or inquiring about Ishiagu New Market Shops, our Enugu team is ready to assist.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-lg border-t border-light-outline-variant pt-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Head Office</span>
+                <p class="font-title text-title-lg text-light-primary text-balance">
+                  23 Liberty Estate Phase 2, by Library Bus Stop, Independence Layout, Enugu
+                </p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Direct Phone</span>
+                <p class="font-mono text-mono-md text-light-primary tabular-nums">+234 708 360 0327</p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Email</span>
+                <p class="font-body text-body-md text-light-primary">info@vaticanprojects.com</p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Inspection Hours</span>
+                <p class="font-body text-body-md text-light-on-surface-variant">Monday – Saturday · 09:00 – 17:00 WAT</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                Direct Inquiry
+              </span>
+              <h2 class="font-headline text-headline-md text-light-primary">
+                Send a Message
+              </h2>
+            </div>
+            <form id="contact-form" method="post" action="{% url 'contact' %}" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+  {% csrf_token %}
+  <div class="flex flex-col gap-gutter-xs"><label for="c-name" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Full Name</label><input id="c-name" name="name" type="text" required placeholder="Chidi Eze" class="w-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="flex flex-col gap-gutter-xs"><label for="c-phone" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Phone Number</label><input id="c-phone" name="phone" type="tel" placeholder="+234 800 000 0000" class="w-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="flex flex-col gap-gutter-xs"><label for="c-email" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Email Address</label><input id="c-email" name="email" type="email" required placeholder="chidi@domain.com" class="w-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
+  <div class="flex flex-col gap-gutter-xs"><label for="c-interest" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Property of Interest</label>
+    <select id="c-interest" name="interest" class="w-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0">
+      {% get_estates as estates %}{% for e in estates %}<option>{{ e.name }}{% if e.location %} - {{ e.location }}{% endif %}</option>{% endfor %}
+      <option>Ishiagu New Market Shops</option>
+      <option>Building Projects / Custom Home</option>
+      <option>General Enquiry</option>
+    </select></div>
+  <div class="sm:col-span-2 flex flex-col gap-gutter-xs"><label for="c-message" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Message</label><textarea id="c-message" name="message" rows="4" required placeholder="Tell us when you would like to schedule a site inspection or which plot size you are considering." class="w-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></textarea></div>
+  <div class="sm:col-span-2 pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+    <span class="font-body text-body-sm text-light-on-surface-variant">We respond to all inquiries within one business day.</span>
+    <button type="submit" class="bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Send Message</span></button>
+  </div>
+</form>
+          </div>
+        </div>
+      </section>
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Branch Offices</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Our Offices</h2>
     </div>
-  </section>
-
-  <section class="vx-sec dark">
-    <div class="vx-wrap">
-      <h2 class="vx-h2" style="margin-bottom:32px">Our offices</h2>
-      <div class="vx-grid c4">
-        <div class="vx-item"><h3>Awka Office</h3><p>Hall Mart Plaza, By Udoka Bustop, By Kwata Bridge, Awka, Anambra State.</p><p class="vx-mono">08135570158</p></div>
-        <div class="vx-item"><h3>Lagos Office</h3><p>3 Nwachukwu Drive, Besides Meal and Event, Opposite Atunike Plaza, Okota Road, Lagos.</p><p class="vx-mono">09084823980</p></div>
-        <div class="vx-item"><h3>Asaba Office</h3><p>Suite 26, De-Park Plaza, 135 Ibusa Road, Off Coker Bustop, Asaba, Delta State.</p><p class="vx-mono">07017827131</p></div>
-        <div class="vx-item"><h3>Owerri Office</h3><p>Plot CR/27 House Area V, By Holy Rosary Bustop, New Owerri, Port Harcourt Expressway, Owerri, Imo State.</p><p class="vx-mono">07039146609</p></div>
-      </div>
-    </div>
-  </section>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg"><div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Branch Office</span><h3 class="font-title text-title-lg text-light-primary">Awka</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Hall Mart Plaza, By Udoka Bustop, By Kwata Bridge, Awka, Anambra State.</p><a href="tel:08135570158" class="font-mono text-mono-md text-light-primary underline underline-offset-4">08135570158</a></div>
+<div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Branch Office</span><h3 class="font-title text-title-lg text-light-primary">Lagos</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">3 Nwachukwu Drive, Besides Meal and Event, Opposite Atunike Plaza, Okota Road, Lagos.</p><a href="tel:09084823980" class="font-mono text-mono-md text-light-primary underline underline-offset-4">09084823980</a></div>
+<div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Branch Office</span><h3 class="font-title text-title-lg text-light-primary">Asaba</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Suite 26, De-Park Plaza, 135 Ibusa Road, Off Coker Bustop, Asaba, Delta State.</p><a href="tel:07017827131" class="font-mono text-mono-md text-light-primary underline underline-offset-4">07017827131</a></div>
+<div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Branch Office</span><h3 class="font-title text-title-lg text-light-primary">Owerri</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Plot CR/27 House Area V, By Holy Rosary Bustop, New Owerri, Port Harcourt Expressway, Owerri, Imo State.</p><a href="tel:07039146609" class="font-mono text-mono-md text-light-primary underline underline-offset-4">07039146609</a></div>
 </div>
-{% endblock body %}
+  </div>
+</section>
+{% endblock %}

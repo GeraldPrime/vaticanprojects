@@ -1,133 +1,70 @@
 {% extends 'estate/base.html' %}
-
-{% load estate_nav %}
+{% load static estate_nav %}
+{% block title %}VIGOR Partnership | Vatican City Properties{% endblock %}
 {% block style %}
-{% include 'estate/_modern_css.html' %}
 <style>
-  .vg-logo { background:#fff; padding:22px; width: 230px; }
-  .vg-logo img { width:100%; display:block; }
-  .vg-hero-row { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; }
-  .vg-sub { font-size: clamp(16px,1.6vw,20px); color: rgba(255,255,255,.9); max-width: 520px; line-height:1.5; margin-top:18px; }
-  .vg-tag { color:#fff; opacity:.75; font-style:italic; margin-top:10px; }
-  .vg-btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:34px; }
-
-  .vg-pkg .img { aspect-ratio: 4/3; background-size:cover; background-position:center; }
-  .vg-pkg .no { font-size:14px; font-weight:700; letter-spacing:.18em; color:var(--brass); margin: 22px 0 8px; }
-  .vg-pkg h3 { font-size:25px; font-weight:600; letter-spacing:-.015em; line-height:1.25; margin:0 0 12px; color:var(--ink); }
-  .vg-pkg p { color:var(--muted); font-size:16.5px; line-height:1.7; margin:0; }
-
-  .vg-wide { aspect-ratio: 21/8; background-size:cover; background-position:center; margin-top: 80px; }
-  @media (max-width: 767px) { .vg-wide { aspect-ratio: 4/3; margin-top:48px; } }
-
-  .vg-obj { border-top:1px solid var(--line); }
-  .vg-obj .it { display:flex; gap:26px; padding: 30px 0; border-bottom:1px solid var(--line); }
-  .vg-obj .n { font-size:14px; font-weight:700; letter-spacing:.14em; color:var(--brass); flex:0 0 36px; padding-top:5px; }
-  .vg-obj p { margin:0; font-size:20px; line-height:1.5; font-weight:500; letter-spacing:-.005em; color:var(--ink); }
-
-  .vg-principle { background: var(--navy); color:#fff; padding: 120px 0; }
-  .vg-principle .rule { width:56px; height:2px; background: var(--brass); margin-bottom: 34px; }
-  .vg-principle blockquote { margin:0; padding:0; border:0; background:none !important; font-size: clamp(24px, 3.2vw, 40px); line-height:1.35; font-weight:500; letter-spacing:-.02em; color:#fff; max-width: 980px; }
-  .vg-principle blockquote::before, .vg-principle blockquote::after { content:none !important; display:none !important; }
-
-  .vg-extra .content { max-width: 820px; font-size:18px; line-height:1.85; color:#3d4452; }
-  .vg-extra .content ul { list-style:disc; padding-left:1.4rem; } .vg-extra .content ol { list-style:decimal; padding-left:1.4rem; }
-  .vg-extra .content li { list-style:inherit !important; display:list-item !important; margin-bottom:.4rem; }
-  .vg-extra .content img { max-width:100%; height:auto; }
-
-  .vg-cta h2 { font-size: clamp(30px,4vw,52px); font-weight:600; letter-spacing:-.025em; margin:0 0 14px; color:var(--ink); }
+.vx-rich{font-family:'Raleway',sans-serif;font-size:17px;line-height:1.8;color:#3d3d3d}
+.vx-rich h1,.vx-rich h2,.vx-rich h3,.vx-rich h4{font-family:'Space Grotesk',sans-serif;color:#121212;font-weight:600;margin:1.6rem 0 .6rem;letter-spacing:-.01em}
+.vx-rich h2{font-size:28px}.vx-rich h3{font-size:22px}
+.vx-rich p{margin-bottom:1.1rem}
+.vx-rich ul{list-style:disc;padding-left:1.4rem;margin-bottom:1.1rem}.vx-rich ol{list-style:decimal;padding-left:1.4rem;margin-bottom:1.1rem}
+.vx-rich li{margin-bottom:.4rem}
+.vx-rich img{max-width:100%;height:auto}
+.vx-rich table{width:100%;border-collapse:collapse;margin:18px 0}.vx-rich td,.vx-rich th{border:1px solid #D9D8D3;padding:10px;text-align:left}.vx-rich th{font-weight:700;background:#FAF9F5}
+.vx-rich iframe,.vx-rich video{max-width:100%}
+.vx-rich a{text-decoration:underline}
 </style>
-{% endblock style %}
-
+{% endblock %}
 {% block body %}
-<div class="m">
-
-<section class="m-hero" style="background-image:url({% hero_image 'vigor' %}); min-height:min(92vh,780px)">
-  <div class="wrap"><div class="vg-hero-row">
-    <div>
-      <div class="m-eyebrow rv" style="color:#fff;opacity:.85">A Vatican City Properties Ltd initiative</div>
-      <h1 class="m-h1 rv d1" style="font-size:clamp(64px,11vw,150px);letter-spacing:-.04em">VIGOR</h1>
-      <p class="vg-sub rv d2">Vatican Integrated Growth and Opportunity in Real Estate</p>
-      <div class="vg-tag rv d2">...building wealth through partnership</div>
-      <div class="vg-btns rv d2">
-        <a href="#packages" class="m-btn light">Explore the packages</a>
-        <a href="{% url 'contact' %}" class="m-btn ghost">Partner with us</a>
-      </div>
+<section class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+    <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">A Vatican City Properties Ltd initiative</span>
+      <h1 class="font-display text-display-xl-mobile lg:text-display-xl uppercase text-light-primary leading-none">VIGOR</h1>
+      <p class="font-body text-body-lg text-light-on-surface max-w-prose">Vatican Integrated Growth and Opportunity in Real Estate</p>
+      <p class="font-body text-body-md text-light-on-surface-variant italic">...building wealth through partnership</p>
+      <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm"><a href="#packages" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Explore the packages</span></a><a href="{% url 'contact' %}" class="inline-flex items-center justify-center border border-light-primary text-light-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-surface-container-high"><span>Partner with us</span></a></div>
     </div>
-    <div class="vg-logo rv d2"><img src="/static/estate/images/anew/vigor_logo.png" alt="VIGOR logo"></div>
-  </div></div>
-</section>
-
-<section class="m-sec" id="about">
-  <div class="wrap">
-    <div class="row g-5">
-      <div class="col-lg-5 rv">
-        <div class="m-eyebrow">Executive summary</div>
-        <h2 class="m-h2" style="margin-top:16px">Beyond buying and selling land.</h2>
-      </div>
-      <div class="col-lg-7 rv d1">
-        <p class="m-lead"><strong style="color:var(--ink)">VIGOR (Vatican Integrated Growth and Opportunity in Real Estate)</strong> is a strategic real estate development and investment partnership initiative of <strong style="color:var(--ink)">Vatican City Properties Ltd.</strong> It is designed as a structured platform that provides individuals, corporate investors, property developers, and landowners with access to viable real estate development opportunities through clearly defined commercial frameworks, operational structures, and legally established partnership arrangements.</p>
-        <p class="m-lead">The objective is to move beyond the traditional model of buying and selling land into a more sustainable real estate development business driven by joint investments, property development, strategic partnerships and shared returns.</p>
-      </div>
-    </div>
-    <div class="vg-wide rv" style="background-image:url(/static/estate/images/anew/vigor/about.jpg)"></div>
+    <div class="lg:col-span-4"><img src="{% static 'estate/images/anew/vigor_logo.png' %}" alt="VIGOR logo" class="w-full max-w-xs h-auto lg:ml-auto"></div>
   </div>
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pb-section-lg"><div class="border border-light-outline-variant bg-light-surface-container-low overflow-hidden"><img src="{% hero_image 'vigor' %}" alt="VIGOR partnership" class="w-full h-[420px] object-cover"></div></div>
 </section>
-
-<section class="m-sec paper" id="packages">
-  <div class="wrap">
-    <div class="rv" style="max-width:640px;margin-bottom:64px">
-      <div class="m-eyebrow">How you can take part</div>
-      <h2 class="m-h2" style="margin-top:16px">Three investment windows.</h2>
-    </div>
-    <div class="row g-5">
-      <div class="col-lg-4 col-md-6 rv"><div class="vg-pkg"><div class="img" style="background-image:url(/static/estate/images/anew/vigor/developer.jpg)"></div><div class="no">01</div><h3>Developer-to-Developer Partnership</h3><p>Strategic partnerships with existing property developers, real estate companies and institutional investors.</p></div></div>
-      <div class="col-lg-4 col-md-6 rv d1"><div class="vg-pkg"><div class="img" style="background-image:url(/static/estate/images/anew/vigor/investor.jpg)"></div><div class="no">02</div><h3>Grassroots Investment</h3><p>An accessible investment participation structure for individuals, employees, small business owners and other qualified investors.</p></div></div>
-      <div class="col-lg-4 col-md-12 rv d2"><div class="vg-pkg"><div class="img" style="background-image:url(/static/estate/images/anew/vigor/landowner.jpg)"></div><div class="no">03</div><h3>Landowner Joint Venture Development</h3><p>Partnerships with landowners who contribute land while Vatican provides development expertise, project management, capital mobilization and marketing.</p></div></div>
+<section id="about" class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+    <div class="lg:col-span-5 flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Executive summary</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Beyond buying and selling land.</h2></div>
+    <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+      <p class="font-body text-body-lg text-light-on-surface text-pretty"><strong>VIGOR (Vatican Integrated Growth and Opportunity in Real Estate)</strong> is a strategic real estate development and investment partnership initiative of <strong>Vatican City Properties Ltd.</strong> It is designed as a structured platform that provides individuals, corporate investors, property developers, and landowners with access to viable real estate development opportunities through clearly defined commercial frameworks, operational structures, and legally established partnership arrangements.</p>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">The objective is to move beyond the traditional model of buying and selling land into a more sustainable real estate development business driven by joint investments, property development, strategic partnerships and shared returns.</p>
     </div>
   </div>
 </section>
-
-<section class="m-sec">
-  <div class="wrap"><div class="row g-5">
-    <div class="col-lg-4 rv">
-      <div class="m-eyebrow">What we are building toward</div>
-      <h2 class="m-h2" style="margin-top:16px">Strategic objectives.</h2>
+<section id="packages" class="bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">How you can take part</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Three investment windows.</h2></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      <article class="bg-light-surface-container-low border border-light-outline-variant flex flex-col"><div class="aspect-[4/3] overflow-hidden"><img src="{% static 'estate/images/anew/vigor/developer.jpg' %}" alt="Developer-to-Developer Partnership" class="w-full h-full object-cover" loading="lazy"></div><div class="p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant">01</span><h3 class="font-title text-title-lg text-light-primary">Developer-to-Developer Partnership</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Strategic partnerships with existing property developers, real estate companies and institutional investors.</p></div></article>
+      <article class="bg-light-surface-container-low border border-light-outline-variant flex flex-col"><div class="aspect-[4/3] overflow-hidden"><img src="{% static 'estate/images/anew/vigor/investor.jpg' %}" alt="Grassroots Investment" class="w-full h-full object-cover" loading="lazy"></div><div class="p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant">02</span><h3 class="font-title text-title-lg text-light-primary">Grassroots Investment</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">An accessible investment participation structure for individuals, employees, small business owners and other qualified investors.</p></div></article>
+      <article class="bg-light-surface-container-low border border-light-outline-variant flex flex-col"><div class="aspect-[4/3] overflow-hidden"><img src="{% static 'estate/images/anew/vigor/landowner.jpg' %}" alt="Landowner Joint Venture Development" class="w-full h-full object-cover" loading="lazy"></div><div class="p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant">03</span><h3 class="font-title text-title-lg text-light-primary">Landowner Joint Venture Development</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Partnerships with landowners who contribute land while Vatican provides development expertise, project management, capital mobilization and marketing.</p></div></article>
     </div>
-    <div class="col-lg-8 rv d1">
-      <div class="vg-obj">
-        <div class="it"><span class="n">01</span><p>Mobilize private capital for genuine, identifiable real estate projects.</p></div>
-        <div class="it"><span class="n">02</span><p>Expand Vatican's property development capacity across Nigeria.</p></div>
-        <div class="it"><span class="n">03</span><p>Provide investors with transparent, contractually defined participation and returns.</p></div>
-        <div class="it"><span class="n">04</span><p>Create long-term partnerships with developers and landowners.</p></div>
-        <div class="it"><span class="n">05</span><p>Increase the number of completed residential and commercial developments.</p></div>
-        <div class="it"><span class="n">06</span><p>Build a credible, professionally governed investment and development institution.</p></div>
-      </div>
-    </div>
-  </div></div>
-</section>
-
-<section class="vg-principle">
-  <div class="wrap rv">
-    <div class="rule"></div>
-    <div class="m-eyebrow" style="margin-bottom:22px">Our core principle</div>
-    <blockquote>Every partnership must be attached to an identifiable commercial opportunity, documented contributions, measurable obligations, a transparent financial structure and an agreed exit or profit-sharing arrangement.</blockquote>
   </div>
 </section>
-
-{% if page.content %}
-<section class="m-sec paper vg-extra"><div class="wrap"><div class="content rv">{{ page.content|safe }}</div></div></section>
-{% endif %}
-
-<section class="m-sec vg-cta">
-  <div class="wrap"><div class="row align-items-end g-4">
-    <div class="col-lg-7 rv"><h2>Ready to partner with Vatican City Properties?</h2><p class="m-lead" style="margin:0">Talk to our team about the VIGOR window that fits you.</p></div>
-    <div class="col-lg-5 rv d1 text-lg-end">
-      <a href="{% url 'contact' %}" class="m-btn solid">Contact us</a>
-      <a href="https://wa.me/2348091647093" target="_blank" rel="noopener" class="m-btn outline" style="margin-left:10px">WhatsApp</a>
-    </div>
-  </div></div>
+<section class="bg-light-surface-container-low border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+    <div class="lg:col-span-4 flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">What we are building toward</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Strategic objectives.</h2></div>
+    <div class="lg:col-span-8 border-t border-light-outline-variant"><div class="flex gap-gutter-md border-b border-light-outline-variant py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface-variant w-8 shrink-0">01</span><p class="font-body text-body-lg text-light-primary">Mobilize private capital for genuine, identifiable real estate projects.</p></div><div class="flex gap-gutter-md border-b border-light-outline-variant py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface-variant w-8 shrink-0">02</span><p class="font-body text-body-lg text-light-primary">Expand Vatican's property development capacity across Nigeria.</p></div><div class="flex gap-gutter-md border-b border-light-outline-variant py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface-variant w-8 shrink-0">03</span><p class="font-body text-body-lg text-light-primary">Provide investors with transparent, contractually defined participation and returns.</p></div><div class="flex gap-gutter-md border-b border-light-outline-variant py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface-variant w-8 shrink-0">04</span><p class="font-body text-body-lg text-light-primary">Create long-term partnerships with developers and landowners.</p></div><div class="flex gap-gutter-md border-b border-light-outline-variant py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface-variant w-8 shrink-0">05</span><p class="font-body text-body-lg text-light-primary">Increase the number of completed residential and commercial developments.</p></div><div class="flex gap-gutter-md border-b border-light-outline-variant py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface-variant w-8 shrink-0">06</span><p class="font-body text-body-lg text-light-primary">Build a credible, professionally governed investment and development institution.</p></div></div>
+  </div>
 </section>
-
-</div>
-{% include 'estate/_reveal.html' %}
-{% endblock body %}
+<section class="bg-light-primary text-light-on-primary border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-md">
+    <span class="font-label text-label-sm uppercase tracking-widest opacity-70">Our core principle</span>
+    <p class="font-headline text-headline-md lg:text-headline-lg max-w-4xl text-balance">Every partnership must be attached to an identifiable commercial opportunity, documented contributions, measurable obligations, a transparent financial structure and an agreed exit or profit-sharing arrangement.</p>
+  </div>
+</section>
+{% if page.content %}<section class="bg-light-surface border-b border-light-outline-variant"><div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg"><div class="vx-rich max-w-4xl">{{ page.content|safe }}</div></div></section>{% endif %}
+<section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-wrap items-end justify-between gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs max-w-2xl"><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Ready to partner with Vatican City Properties?</h2><p class="font-body text-body-md text-light-on-surface-variant">Talk to our team about the VIGOR window that fits you.</p></div>
+    <div class="flex gap-gutter-sm"><a href="{% url 'contact' %}" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Contact us</span></a><a href="https://wa.me/2348091647093" target="_blank" rel="noopener" class="inline-flex items-center justify-center border border-light-primary text-light-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-surface-container-high"><span>WhatsApp</span></a></div>
+  </div>
+</section>
+{% endblock %}

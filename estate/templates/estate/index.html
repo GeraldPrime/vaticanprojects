@@ -1,63 +1,291 @@
 {% extends 'estate/base.html' %}
-{% load estate_nav %}
-
+{% load static estate_nav %}
+{% block title %}Vatican City Properties | Your Investment House{% endblock %}
 {% block body %}
+<section id="home" class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pt-gutter-xl pb-section-md flex flex-col gap-gutter-lg">
+          <div class="flex items-start justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-xs">
+              <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface">
+                Architecture<br>That Endures<br>With You.
+              </p>
+              <span class="block w-10 border-b border-light-primary"></span>
+            </div>
+            <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant text-right">
+              Vatican Gardens Projects
+            </p>
+          </div>
+          
+          <div class="relative py-gutter-md flex flex-col items-center justify-center">
+            <h1 class="font-display text-display-xl-mobile lg:text-display-xl uppercase tracking-tight text-light-primary text-center select-none leading-none">
+              VATICAN
+            </h1>
+            <div class="w-full max-w-3xl mt-gutter-md border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+              <img src="{% hero_image 'home' %}" alt="Minimalist modern concrete and stone residence by Vatican Gardens Projects" class="w-full h-96 object-cover">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg pt-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <a href="{% url 'estates' %}" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span>Explore Estates</span>
+              </a>
+              <a href="{% url 'contact' %}" class="inline-flex items-center gap-gutter-xs text-light-primary underline underline-offset-4 py-gutter-sm font-label text-label-lg uppercase tracking-widest rounded-none transition-opacity duration-state-change hover:opacity-70">
+                <span>Schedule Inspection</span>
+              </a>
+            </div>
+            <div class="text-right tabular-nums">
+              <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface">
+                8 Estates · 50+ Buildings
+              </p>
+              <p class="font-mono text-mono-md text-light-on-surface-variant">
+                30,000m² · 5 States
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+<section id="estates" class="bg-obsidian text-on-obsidian">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-md grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <a href="{% url 'estates' %}" class="group bg-dark-surface-container-low p-gutter-md flex items-center gap-gutter-md rounded-none border border-dark-outline-variant transition-colors duration-state-change hover:bg-dark-surface-container-high h-full">
+            <img src="/static/estate/images/anew/design/home-2.jpg" alt="Serviced residential estate roads and solar lighting" class="w-24 h-24 shrink-0 object-cover">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-on-obsidian uppercase">Our Estates</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Site-and-service communities across Enugu, Owerri, and Anambra.
+              </p>
+              <span class="font-label text-label-sm text-on-obsidian uppercase underline underline-offset-4 mt-gutter-xs">
+                Explore Estates →
+              </span>
+            </div>
+          </a>
+          <a href="{% url 'buildingprojects' %}" class="group bg-dark-surface-container-low p-gutter-md flex items-center gap-gutter-md rounded-none border border-dark-outline-variant transition-colors duration-state-change hover:bg-dark-surface-container-high h-full">
+            <img src="/static/estate/images/anew/design/home-3.jpg" alt="Contemporary residential building project" class="w-24 h-24 shrink-0 object-cover">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-on-obsidian uppercase">Building Projects</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Architectural residences crafted for comfort, light, and longevity.
+              </p>
+              <span class="font-label text-label-sm text-on-obsidian uppercase underline underline-offset-4 mt-gutter-xs">
+                View Buildings →
+              </span>
+            </div>
+          </a>
+          <a href="{% url 'ishiagu' %}" class="group bg-dark-surface-container-low p-gutter-md flex items-center gap-gutter-md rounded-none border border-dark-outline-variant transition-colors duration-state-change hover:bg-dark-surface-container-high h-full">
+            <img src="/static/estate/images/anew/design/home-4.jpg" alt="Ishiagu New Market commercial shops" class="w-24 h-24 shrink-0 object-cover">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-on-obsidian uppercase">Market Shops</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Ishiagu New Market commercial spaces built for high-growth trade.
+              </p>
+              <span class="font-label text-label-sm text-on-obsidian uppercase underline underline-offset-4 mt-gutter-xs">
+                Inspect Shops →
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+<section id="about" class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+              More Than Just Transactions
+            </span>
+            <h2 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">
+              Your Trusted<br>Investment House
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">
+              We do not just sell properties—we help make dream home ownership a reality. Specializing in site-and-service estates and building developments, Vatican Gardens Projects treats every interaction as an opportunity to build trust, transparency, and enduring value.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+              Whether you are a first-time homebuyer, a family seeking serenity, or an investor building a multi-state portfolio, our team guides you from inspection to closing without friction.
+            </p>
+            <div class="pt-gutter-sm">
+              <a href="{% url 'about' %}" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span>See More About Us</span>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+              <img src="{% hero_image 'home_banner' %}" alt="Minimalist cantilevered concrete and glass architecture" class="w-full h-[460px] object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+<section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg uppercase tracking-widest text-light-primary">Expert Guidance</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                Dedicated professionals helping you navigate land and title verification.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-light-primary shrink-0" aria-hidden="true">insights</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg uppercase tracking-widest text-light-primary">Market Insights</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                Early access to high-appreciation corridors and new estate phases.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-light-primary shrink-0" aria-hidden="true">handshake</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg uppercase tracking-widest text-light-primary">Seamless Closing</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                From site inspection to deed documentation, handled transparently.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-light-primary shrink-0" aria-hidden="true">tune</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg uppercase tracking-widest text-light-primary">Tailored Service</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                Properties matched precisely to your lifestyle, family, and capital goals.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+<section id="projects" class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                Now Selling
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">
+                Homes That Tell Your Story
+              </h2>
+            </div>
+            <a href="{% url 'estates' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4 hover:opacity-70 transition-opacity duration-state-change">
+              See All Projects
+            </a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
 {% get_estates as estates %}
-<div class="vx">
-  <section class="vx-sec" style="padding-top:48px;text-align:center">
-    <div class="vx-wrap">
-      <div class="vx-eyebrow">Vatican City Properties Ltd</div>
-      <h1 class="vx-h1" style="font-size:clamp(46px,10vw,120px)">Vatican City</h1>
-      <p class="vx-lead" style="margin:12px 0 28px">Your investment house</p>
-      <div class="vx-figure" style="margin:0 auto;max-width:980px;height:clamp(260px,46vw,540px);background-image:url('{% hero_image 'home' %}')"></div>
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px">
-        <a href="{% url 'estates' %}" class="vx-btn">Explore estates</a>
-        <a href="{% url 'contact' %}" class="vx-btn line">Schedule inspection</a>
-      </div>
+{% for estate in estates|slice:":3" %}
+{% with fallback=forloop.counter|add:"5"|stringformat:"s" %}
+<article class="bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col h-full">
+  <a href="{% url 'estate_detail' estate.slug %}" class="block aspect-[3/4] w-full overflow-hidden bg-light-surface-container-high">
+    <img src="{% if estate.cover_image %}{{ estate.cover_image.url }}{% else %}{% static 'estate/images/anew/design/home-'|add:fallback|add:'.jpg' %}{% endif %}" alt="{{ estate.name }}" class="w-full h-full object-cover">
+  </a>
+  <div class="p-gutter-md flex flex-col justify-between flex-1 gap-gutter-sm">
+    <div>
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{{ estate.location }}</span>
+      <h3 class="font-title text-title-lg text-light-primary mt-gutter-xs">{{ estate.name }}</h3>
+      <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs text-pretty">{{ estate.summary|default:'View estate details, plots and prices.'|truncatechars:110 }}</p>
     </div>
-  </section>
-
-  <section class="vx-sec dark tight">
-    <div class="vx-wrap vx-grid c3">
-      <div class="vx-item"><h3>Our Estates</h3><p class="vx-muted">Site and service communities across Enugu, Asaba, Igbariam and Owerri.</p><a class="vx-link" href="{% url 'estates' %}">Explore estates &rarr;</a></div>
-      <div class="vx-item"><h3>Building Projects</h3><p class="vx-muted">Completed, ongoing and proposed residences built for comfort and value.</p><a class="vx-link" href="{% url 'buildingprojects' %}">View buildings &rarr;</a></div>
-      <div class="vx-item"><h3>Market Shops</h3><p class="vx-muted">Shops at Ishiagu Modern Market with flexible payment plans.</p><a class="vx-link" href="{% url 'ishiagu' %}">Inspect shops &rarr;</a></div>
+    <a href="{% url 'estate_detail' estate.slug %}" class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+      <span class="font-mono text-mono-md text-light-primary">{% if estate.price %}{{ estate.price|truncatechars:26 }}{% else %}VIEW ESTATE{% endif %}</span>
+      <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+</article>
+{% endwith %}
+{% endfor %}
+<article class="bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col h-full">
+  <a href="{% url 'ishiagu' %}" class="block aspect-[3/4] w-full overflow-hidden bg-light-surface-container-high">
+    <img src="{% static 'estate/images/anew/design/home-9.jpg' %}" alt="Ishiagu New Market Shops" class="w-full h-full object-cover">
+  </a>
+  <div class="p-gutter-md flex flex-col justify-between flex-1 gap-gutter-sm">
+    <div>
+      <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Ishiagu, Ebonyi</span>
+      <h3 class="font-title text-title-lg text-light-primary mt-gutter-xs">Ishiagu New Market</h3>
+      <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs text-pretty">Structured commercial lock-up shops designed for sustainable regional trade.</p>
     </div>
-  </section>
-
-  <section class="vx-sec stone">
-    <div class="vx-wrap vx-split">
-      <div>
-        <div class="vx-eyebrow">More than just transactions</div>
-        <h2 class="vx-h2">Your trusted<br>investment house</h2>
-        <p class="vx-lead" style="margin-top:20px">We don't just sell properties; we help you make your dream home ownership a reality. We specialize in site and service estates and building developments, with properties tailored to your needs.</p>
-        <p class="vx-muted">Whether you are a first time home buyer, a seasoned investor or a family looking for a fresh start, we treat every interaction as an opportunity to build trust, transparency and long term relationships.</p>
-        <a href="{% url 'about' %}" class="vx-btn">See more about us</a>
-      </div>
-      <img class="vx-img" src="/static/estate/images/anew/design/cliff.jpg" alt="Estate homes">
-    </div>
-  </section>
-
-  <section class="vx-sec tight line"><div class="vx-wrap">{% include 'estate/_vx_reasons.html' %}</div></section>
-
-  <section class="vx-sec line">
-    <div class="vx-wrap">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px">
-        <div><div class="vx-eyebrow">Now selling</div><h2 class="vx-h2">Homes that tell your story</h2><p class="vx-muted" style="max-width:640px;margin:14px 0 0">Discover our premium estates, properties and successful real estate projects that redefine modern living. Each development is designed with top tier infrastructure, comfort and elegance.</p></div>
-        <a class="vx-link" href="{% url 'estates' %}">See all estates</a>
-      </div>
-      <div class="vx-grid c3">{% include 'estate/_vx_cards.html' %}</div>
-    </div>
-  </section>
-
-  <section class="vx-figure" style="margin:0;border:0;height:clamp(240px,40vw,480px);background-image:url('{% hero_image 'home_banner' %}')" aria-label="Now selling"></section>
-
-  <section class="vx-sec paper2 line">
-    <div class="vx-wrap">
-      <div class="vx-eyebrow">Infrastructure</div>
-      <h2 class="vx-h2" style="margin-bottom:40px">Affordability meets permanence</h2>
-      {% include 'estate/_vx_benefits.html' %}
-    </div>
-  </section>
+    <a href="{% url 'ishiagu' %}" class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+      <span class="font-mono text-mono-md text-light-primary">COMMERCIAL</span>
+      <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+</article>
 </div>
-{% endblock body %}
+  </div>
+</section>
+<section class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-4 flex flex-col justify-between gap-gutter-xl border-b lg:border-b-0 lg:border-r border-light-outline-variant pb-gutter-xl lg:pb-0 lg:pr-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                Infrastructure &amp; Scale
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">
+                Affordability Meets Permanence
+              </h2>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-lg tabular-nums">
+              <div class="border-t border-light-outline-variant pt-gutter-md">
+                <p class="font-display text-display-lg-mobile lg:text-display-lg text-light-primary">8</p>
+                <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant mt-gutter-xs">Estates</p>
+              </div>
+              <div class="border-t border-light-outline-variant pt-gutter-md">
+                <p class="font-display text-display-lg-mobile lg:text-display-lg text-light-primary">50+</p>
+                <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant mt-gutter-xs">Buildings</p>
+              </div>
+              <div class="border-t border-light-outline-variant pt-gutter-md">
+                <p class="font-display text-headline-lg text-light-primary">30,000m²</p>
+                <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant mt-gutter-xs">Available Land</p>
+              </div>
+              <div class="border-t border-light-outline-variant pt-gutter-md">
+                <p class="font-display text-headline-lg text-light-primary">5</p>
+                <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant mt-gutter-xs">States</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">sell</span>
+              <h3 class="font-title text-title-lg text-light-primary">Best Prices</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Maximum long-term value on every plot and structure.</p>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">air</span>
+              <h3 class="font-title text-title-lg text-light-primary">Ventilation &amp; Space</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Airy, naturally lit layouts designed for healthy living.</p>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">water_drop</span>
+              <h3 class="font-title text-title-lg text-light-primary">24/7 Water Supply</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Clean, uninterrupted water infrastructure across estates.</p>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">waves</span>
+              <h3 class="font-title text-title-lg text-light-primary">Drainage System</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Engineered flood-prevention and hygienic storm channels.</p>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">fence</span>
+              <h3 class="font-title text-title-lg text-light-primary">Perimeter Fencing</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Defined boundaries with controlled gated entry.</p>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">bolt</span>
+              <h3 class="font-title text-title-lg text-light-primary">Power Supply</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Stable electricity grid access with backup solutions.</p>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">shield</span>
+              <h3 class="font-title text-title-lg text-light-primary">Gated Security</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">CCTV surveillance and trained on-site security personnel.</p>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">add_road</span>
+              <h3 class="font-title text-title-lg text-light-primary">Good Road Network</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Paved internal avenues linked to major regional highways.</p>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">light_mode</span>
+              <h3 class="font-title text-title-lg text-light-primary">Solar Street Lamps</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Sustainable solar illumination along every estate avenue.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+{% endblock %}

@@ -1,407 +1,155 @@
 <!DOCTYPE html>
-<html lang="zxx">
-    {% load static %}
-    {% load estate_nav %}{% get_nav_estates as nav_estates %}
+{% load static %}{% load estate_nav %}{% get_nav_estates as nav_estates %}
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vatican City Properties Ltd. Your investment house. Site-and-service estates and residential buildings across Enugu, Asaba, Anambra and Owerri.">
+  <title>{% block title %}Vatican City Properties Ltd || Your investment house{% endblock %}</title>
+  <link rel="shortcut icon" href="/static/estate/images/logos/favicon.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/estate/css/vx-tw.css?v=1">
+  <link rel="stylesheet" href="/static/estate/vendor/fontawesome-5.14.0.min.css">
+  {% block style %}{% endblock %}
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+{% with u=request.resolver_match.url_name %}
+<div class="min-h-screen flex flex-col">
 
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8" />
-    <meta name="description" content="" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
+  <!-- Top Utility Bar -->
+  <div class="bg-obsidian text-on-obsidian border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">Trusted · Transparent · Tailored for You</span>
+      <div class="flex items-center gap-gutter-lg tabular-nums">
+        <span class="hidden sm:inline font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">Enugu · Owerri · Anambra</span>
+        <a href="tel:+2347083600327" class="font-mono text-mono-md text-on-obsidian">+234 708 360 0327</a>
+      </div>
+    </div>
+  </div>
 
-    <!-- Title -->
-    <title>Vatican City Properties Ltd || Your investment house</title>
-    <!-- Favicon Icon -->
-    <link
-      rel="shortcut icon"
-      href="/static/estate/images/logos/favicon.png"
-      type="image/x-icon"
-    />
-    <!-- Google Fonts -->
-     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Primary Navigation Header -->
+  <header class="bg-light-surface border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <nav aria-label="Primary pages" class="hidden xl:flex items-center gap-gutter-lg whitespace-nowrap">
+        <a href="{% url 'home' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'home' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Home</a>
+        <a href="{% url 'about' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'about' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">About Us</a>
+        <div class="relative group">
+          <a href="{% url 'estates' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'estates' or u == 'estate_detail' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Our Estates</a>
+          {% if nav_estates %}
+          <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-gutter-md z-40">
+            <ul class="bg-light-surface border border-light-outline-variant min-w-[300px] py-gutter-sm">
+              {% for e in nav_estates %}<li><a href="{% url 'estate_detail' e.slug %}" class="block px-gutter-md py-gutter-sm font-body text-body-md normal-case tracking-normal text-light-on-surface hover:bg-light-surface-container-low">{{ e.name }}</a></li>{% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+        <a href="{% url 'vigor_partnership' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'vigor_partnership' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Vigor Partnership</a>
+      </nav>
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="/static/estate/vendor/fontawesome-5.14.0.min.css" />
-    <!-- Bootstrap -->
-    <link
-      rel="stylesheet"
-      href="/static/estate/vendor/bootstrap/css/bootstrap.min.css"
-    />
-    <!-- Magnific Popup -->
-    <link
-      rel="stylesheet"
-      href="/static/estate/vendor/magnific-popup/css/magnific-popup.min.css"
-    />
-    <!-- Nice Select -->
-    <link
-      rel="stylesheet"
-      href="/static/estate/vendor/nice-select/css/nice-select.min.css"
-    />
-    <!-- Animate -->
-    <link rel="stylesheet" href="/static/estate/vendor/animate.min.css" />
-    <!-- Slick -->
-    <link rel="stylesheet" href="/static/estate/vendor/slick/css/slick.min.css" />
-    <!-- Main Style -->
-    <!-- <link rel="stylesheet" href="/static/estate/css/style.css" /> -->
-     <link rel="preload" href="/static/estate/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-      <noscript><link rel="stylesheet" href="/static/estate/css/style.css"></noscript>
+      <div class="flex justify-center shrink-0">
+        <a href="{% url 'home' %}" aria-label="Vatican City Properties Ltd, home"><img src="/static/estate/images/anew/vcp_logo.png" alt="Vatican City Properties Ltd" class="h-14 w-auto"></a>
+      </div>
 
-    <!-- Magnific Popup CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css"
-    />
+      <nav aria-label="Secondary pages" class="hidden xl:flex items-center justify-end gap-gutter-lg whitespace-nowrap">
+        <a href="{% url 'downloadables' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'downloadables' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Downloads</a>
+        <a href="{% url 'gallery' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'gallery' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Gallery</a>
+        <a href="{% url 'realtors_check' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'realtors_check' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Check Realtor</a>
+        <a href="{% url 'realtor_register' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'realtor_register' or u == 'realtor_register_with_referral' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Register Realtors</a>
+        <a href="{% url 'contact' %}" class="font-label text-label-sm uppercase tracking-widest text-light-primary hover:opacity-70 transition-opacity duration-state-change {% if u == 'contact' %}underline underline-offset-4{% endif %}">Contact Us</a>
+      </nav>
 
-    <!-- Custom Floating Social Media Styles -->
-    <style>
-      .floating-social {
-        position: fixed;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 9999;
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 0 15px 15px 0;
-        padding: 15px 8px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-        backdrop-filter: blur(10px);
-        transition: all 0.3s ease;
-      }
+      <button type="button" id="vx-burger" class="xl:hidden inline-flex items-center justify-center w-12 h-12 border border-light-primary" aria-label="Open menu" aria-expanded="false" aria-controls="vx-drawer">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+    <nav id="vx-drawer" aria-label="Mobile" class="hidden xl:hidden border-t border-light-outline-variant bg-light-surface max-h-[calc(100vh-130px)] overflow-y-auto">
+      <a href="{% url 'home' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Home</a>
+      <a href="{% url 'about' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">About Us</a>
+      <a href="{% url 'estates' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Our Estates</a>
+      {% for e in nav_estates %}<a href="{% url 'estate_detail' e.slug %}" class="block pl-gutter-xl pr-gutter-lg py-gutter-sm border-b border-light-outline-variant font-body text-body-md text-light-on-surface-variant">{{ e.name }}</a>{% endfor %}
+      <a href="{% url 'vigor_partnership' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Vigor Partnership</a>
+      <a href="{% url 'downloadables' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Downloads</a>
+      <a href="{% url 'gallery' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Gallery</a>
+      <a href="{% url 'realtors_check' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Check Realtor</a>
+      <a href="{% url 'realtor_register' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Register Realtors</a>
+      <a href="{% url 'contact' %}" class="block px-gutter-lg py-gutter-md font-label text-label-lg uppercase tracking-widest">Contact Us</a>
+    </nav>
+  </header>
 
-      .floating-social:hover {
-        transform: translateY(-50%) translateX(5px);
-        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
-      }
+  <main class="flex-1">
+    {% if messages %}
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pt-gutter-lg">
+      {% for message in messages %}
+      <div role="alert" class="border px-gutter-md py-gutter-md mb-gutter-sm font-body text-body-md {% if message.tags == 'error' %}border-light-error text-light-error{% elif message.tags == 'success' %}border-success text-success{% elif message.tags == 'warning' %}border-warning text-warning{% else %}border-light-primary text-light-primary{% endif %}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% block body %}{% endblock %}
+  </main>
 
-      .floating-social .social-icons {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .floating-social .social-icons a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 45px;
-        height: 45px;
-        border-radius: 50%;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .floating-social .social-icons a::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        transition: transform 0.3s ease;
-        transform: scale(0);
-        z-index: -1;
-      }
-
-      .floating-social .social-icons a:hover::before {
-        transform: scale(1);
-      }
-
-      .floating-social .social-icons a i {
-        font-size: 20px;
-        z-index: 1;
-        transition: all 0.3s ease;
-      }
-
-      /* Facebook */
-      .floating-social .social-icons a[href*="facebook"] {
-        background: #e3f2fd;
-        color: #1877f2;
-      }
-
-      .floating-social .social-icons a[href*="facebook"]::before {
-        background: #1877f2;
-      }
-
-      .floating-social .social-icons a[href*="facebook"]:hover {
-        color: white;
-        transform: translateY(-2px);
-      }
-
-      /* YouTube */
-      .floating-social .social-icons a[href*="youtube"] {
-        background: #ffebee;
-        color: #ff0000;
-      }
-
-      .floating-social .social-icons a[href*="youtube"]::before {
-        background: #ff0000;
-      }
-
-      .floating-social .social-icons a[href*="youtube"]:hover {
-        color: white;
-        transform: translateY(-2px);
-      }
-
-      /* TikTok */
-      .floating-social .social-icons a[href*="tiktok"] {
-        background: #fce4ec;
-        color: #ff0050;
-      }
-
-      .floating-social .social-icons a[href*="tiktok"]::before {
-        background: linear-gradient(45deg, #ff0050, #00f2ea);
-      }
-
-      .floating-social .social-icons a[href*="tiktok"]:hover {
-        color: white;
-        transform: translateY(-2px);
-      }
-
-      /* WhatsApp */
-      .floating-social .social-icons a[href*="wa.me"] {
-        background: #e8f5e8;
-        color: #25d366;
-      }
-
-      .floating-social .social-icons a[href*="wa.me"]::before {
-        background: #25d366;
-      }
-
-      .floating-social .social-icons a[href*="wa.me"]:hover {
-        color: white;
-        transform: translateY(-2px);
-      }
-
-      /* Tablet responsiveness */
-      @media (max-width: 768px) and (min-width: 481px) {
-        .floating-social {
-          left: -5px;
-          padding: 12px 6px;
-        }
-
-        .floating-social .social-icons a {
-          width: 40px;
-          height: 40px;
-        }
-
-        .floating-social .social-icons a i {
-          font-size: 18px;
-        }
-      }
-
-      /* Mobile phones - make it more compact but still visible */
-      @media (max-width: 480px) {
-        .floating-social {
-          left: -8px;
-          padding: 8px 4px;
-          border-radius: 0 12px 12px 0;
-          top: 40%;
-          transform: translateY(-50%);
-        }
-
-        .floating-social .social-icons {
-          gap: 8px;
-        }
-
-        .floating-social .social-icons a {
-          width: 35px;
-          height: 35px;
-        }
-
-        .floating-social .social-icons a i {
-          font-size: 16px;
-        }
-
-        .floating-social:hover {
-          transform: translateY(-50%) translateX(3px);
-        }
-      }
-
-      /* Extra small screens - make it even more compact */
-      @media (max-width: 360px) {
-        .floating-social {
-          left: -10px;
-          padding: 6px 3px;
-          top: 35%;
-        }
-
-        .floating-social .social-icons {
-          gap: 6px;
-        }
-
-        .floating-social .social-icons a {
-          width: 32px;
-          height: 32px;
-        }
-
-        .floating-social .social-icons a i {
-          font-size: 14px;
-        }
-      }
-
-      /* Mobile navigation registration button styles */
-      @media (max-width: 991px) {
-        /* Show mobile registration button */
-        .mobile-register-btn {
-          display: block !important;
-          margin-top: 15px;
-          padding: 0 15px;
-        }
-        
-        .mobile-register-btn .theme-btn {
-          width: 100%;
-          text-align: center;
-          padding: 12px 20px;
-          font-size: 14px;
-        }
-        
-        /* Hide desktop registration button on mobile */
-        .menu-btns {
-          display: none !important;
-        }
-      }
-      
-      /* Desktop styles */
-      @media (min-width: 992px) {
-        /* Hide mobile registration button on desktop */
-        .mobile-register-btn {
-          display: none !important;
-        }
-        
-        /* Show desktop registration button */
-        .menu-btns {
-          display: block !important;
-        }
-      }
-    </style>
-
-    <!-- jQuery (required for Magnific Popup) -->
-    <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
-
-    <!-- Magnific Popup JS -->
-    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script> -->
-    
-    
-    <style>
-      /* 9-item menu: keep each label on one line on desktop */
-      @media only screen and (min-width: 992px) {
-        .main-menu .navbar-collapse > ul > li > a { white-space: nowrap; font-size: 12px; }
-        .main-menu .navbar-collapse > ul > li { padding-left: 6px !important; padding-right: 6px !important; }
-        .main-header .logo img { height: 70px !important; }
-      }
-      @media only screen and (min-width: 1200px) {
-        .main-menu .navbar-collapse > ul > li > a { font-size: 13px; }
-        .main-menu .navbar-collapse > ul > li { padding-left: 9px !important; padding-right: 9px !important; }
-        .main-header .logo img { height: 85px !important; }
-      }
-      @media only screen and (min-width: 1400px) {
-        .main-menu .navbar-collapse > ul > li > a { font-size: 14px; }
-        .main-menu .navbar-collapse > ul > li { padding-left: 11px !important; padding-right: 11px !important; }
-      }
-    </style>
-    {% block style %}
-        
-    {% endblock style %}
-        
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Raleway:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/estate/css/vx.css?v=5">
-    </head>
-  <body>
-    <div class="page-wrapper">
-      <!-- Preloader -->
-      <div class="preloader"><div class="custom-loader"></div></div>
-
-      <!-- Floating Social Media Icons -->
-      <div class="floating-social">
-        <div class="social-icons">
-          <a
-            href="https://www.facebook.com/share/1BX61CGSGs/?mibextid=wwXIfr"
-            target="_blank"
-            title="Follow us on Facebook"
-          >
-            <i class="fab fa-facebook-f"></i>
-          </a>
-          <a
-            href="https://youtube.com/@vaticantv244?si=5MaLBS78_IR_n_aY"
-            target="_blank"
-            title="Subscribe to our YouTube channel"
-          >
-            <i class="fab fa-youtube"></i>
-          </a>
-          <a
-            href="https://www.tiktok.com/@vaticangardenprojects?_t=ZM-8vAqIRJLJ0H&_r=1"
-            target="_blank"
-            title="Follow us on TikTok"
-          >
-            <i class="fab fa-tiktok"></i>
-          </a>
-          <a 
-            href="https://wa.me/2348091647093" 
-            target="_blank"
-            title="Chat with us on WhatsApp"
-          >
-            <i class="fab fa-whatsapp"></i>
-          </a>
+  <!-- Contact & Realtors Callout + Architectural Footer -->
+  <footer class="bg-obsidian text-on-obsidian">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl border-b border-dark-outline-variant pb-section-md items-end">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">Potential Client or Realtor?</span>
+          <h2 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-on-obsidian text-balance">Your Dream Home Awaits</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">23 Liberty Estate Phase 2, by Library Bus Stop, Independence Layout, Enugu · info@vaticanprojects.com · +234 708 360 0327</p>
+        </div>
+        <div class="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-gutter-md">
+          <a href="{% url 'contact' %}" class="inline-flex items-center justify-center bg-on-obsidian text-obsidian px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-opacity duration-state-change hover:opacity-85">Send a Message</a>
+          <a href="{% url 'realtors_check' %}" class="inline-flex items-center justify-center border border-on-obsidian text-on-obsidian px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-on-obsidian hover:text-obsidian">Realtor Portal</a>
         </div>
       </div>
 
-      {% include 'estate/_vx_header.html' %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl text-body-sm">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-display text-title-lg uppercase tracking-widest text-on-obsidian">Vatican City Properties</span>
+          <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Your investment house. Trusted real estate development company specializing in site-and-service estates and residential buildings.</p>
+          <div class="flex gap-gutter-sm pt-gutter-xs">
+            <a href="https://www.facebook.com/share/1BX61CGSGs/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" class="w-11 h-11 inline-flex items-center justify-center border border-dark-outline-variant hover:bg-on-obsidian hover:text-obsidian transition-colors"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com/@vaticantv244?si=5MaLBS78_IR_n_aY" target="_blank" rel="noopener" aria-label="YouTube" class="w-11 h-11 inline-flex items-center justify-center border border-dark-outline-variant hover:bg-on-obsidian hover:text-obsidian transition-colors"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.tiktok.com/@vaticangardenprojects?_t=ZM-8vAqIRJLJ0H&_r=1" target="_blank" rel="noopener" aria-label="TikTok" class="w-11 h-11 inline-flex items-center justify-center border border-dark-outline-variant hover:bg-on-obsidian hover:text-obsidian transition-colors"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/2348091647093" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-11 h-11 inline-flex items-center justify-center border border-dark-outline-variant hover:bg-on-obsidian hover:text-obsidian transition-colors"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
 
-      
-      {% block body %}
-        
-      {% endblock body %}
-        
-      {% include 'estate/_vx_footer.html' %}
-      <!-- footer area end -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant mb-gutter-xs">Developments</span>
+          <a href="{% url 'estates' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Our Estates</a>
+          <a href="{% url 'buildingprojects' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Building Projects</a>
+          <a href="{% url 'ishiagu' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Ishiagu New Market Shops</a>
+          <a href="{% url 'vigor_partnership' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Vigor Partnership</a>
+        </div>
 
-      <!-- Scroll Top Button -->
-      <button class="scroll-top scroll-to-target" data-target="html">
-        <span class="fas fa-angle-double-up"></span>
-      </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant mb-gutter-xs">Resources</span>
+          <a href="{% url 'realtor_register' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Realtors Registration</a>
+          <a href="{% url 'realtors_check' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Check Realtors</a>
+          <a href="{% url 'downloadables' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Downloadables</a>
+          <a href="{% url 'gallery' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Gallery</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant mb-gutter-xs">Head Office</span>
+          <p class="font-body text-body-sm text-dark-on-surface-variant text-balance">23 Liberty Estate Phase 2, Independence Layout, Enugu</p>
+          <a href="tel:+2347083600327" class="font-mono text-mono-md text-on-obsidian tabular-nums">+234 708 360 0327</a>
+          <a href="tel:+2348091647093" class="font-mono text-mono-md text-on-obsidian tabular-nums">+234 809 164 7093</a>
+          <a href="mailto:info@vaticanprojects.com" class="font-body text-body-sm text-dark-on-surface-variant hover:underline">info@vaticanprojects.com</a>
+        </div>
+      </div>
+      <p class="font-body text-body-sm text-dark-on-surface-variant border-t border-dark-outline-variant pt-gutter-lg">© {% now "Y" %} Vatican City Properties Ltd. All rights reserved. Made by <a href="https://geralddevs.vercel.app/" target="_blank" rel="noopener noreferrer" class="underline text-on-obsidian">Gerald Devs</a></p>
     </div>
-    <!--End pagewrapper-->
-
-    <!-- Jquery -->
-    <script src="/static/estate/vendor/jquery-3.6.0.min.js" defer></script>
-     <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script> -->
-    <!-- Popper -->
-    <script src="/static/estate/vendor/bootstrap/js/popper.min.js" defer></script>
-    <!-- Bootstrap -->
-    <script src="/static/estate/vendor/bootstrap/js/bootstrap.min.js" defer></script>
-    <!-- Appear Js -->
-    <script src="/static/estate/vendor/appear.min.js" defer></script>
-    <!-- Slick -->
-    <script src="/static/estate/vendor/slick/js/slick.min.js" defer></script>
-     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js" defer></script> -->
-    <!-- Magnific Popup -->
-    <script
-      src="/static/estate/vendor/magnific-popup/js/jquery.magnific-popup.min.js"
-      defer
-    ></script>
-    <!-- Nice Select -->
-    <script src="/static/estate/vendor/nice-select/js/jquery.nice-select.min.js" defer></script>
-    <!-- Image Loader -->
-    <script src="/static/estate/vendor/imagesloaded.pkgd.min.js" defer></script>
-    <!-- Circle Progress -->
-    <script src="/static/estate/vendor/circle-progress.min.js" defer></script>
-    <!-- Isotope -->
-    <script src="/static/estate/vendor/isotope.pkgd.min.js" defer></script>
-    <!--  WOW Animation -->
-    <script src="/static/estate/vendor/wow.min.js" defer></script>
-    <!-- Custom script -->
-    <script src="/static/estate/js/script.js" defer></script>
-  </body>
+  </footer>
+</div>
+{% endwith %}
+<script>
+(function(){var b=document.getElementById('vx-burger'),d=document.getElementById('vx-drawer');if(!b||!d)return;
+b.addEventListener('click',function(){var open=d.classList.toggle('hidden')===false;b.setAttribute('aria-expanded',open);b.querySelector('span').textContent=open?'close':'menu';});})();
+</script>
+{% block scripts %}{% endblock %}
+</body>
 </html>
