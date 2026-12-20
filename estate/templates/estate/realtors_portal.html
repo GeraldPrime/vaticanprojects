@@ -6,22 +6,22 @@
         <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
           <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
-              Realtors Portal · Check &amp; Register
+              {% if request.resolver_match.url_name == 'realtors_check' %}Realtors Portal · Check Realtor{% else %}Realtors Portal · Register{% endif %}
             </span>
             <h1 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">
-              Partner With Vatican Gardens
+              {% if request.resolver_match.url_name == 'realtors_check' %}Check A Realtor{% else %}Become A Realtor{% endif %}
             </h1>
           </div>
           <div class="lg:col-span-5">
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Verify an accredited Vatican Gardens realtor by ID or phone number, or submit your registration to join our regional sales network.
+              {% if request.resolver_match.url_name == 'realtors_check' %}Verify an accredited Vatican Gardens realtor by referral code, name or phone number before you make any commitment.{% else %}Submit your registration to join the Vatican Gardens regional sales network and receive your referral code and link.{% endif %}
             </p>
           </div>
         </div>
       </section>
 <section class="bg-light-surface-container-low border-b border-light-outline-variant">
   <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-    <div id="check" class="lg:col-span-5 bg-light-surface border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+    {% if request.resolver_match.url_name == 'realtors_check' %}<div id="check" class="lg:col-span-6 lg:col-start-4 bg-light-surface border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
       <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
         <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Buyer Protection</span>
         <h2 class="font-headline text-headline-md text-light-primary">Check Realtors</h2>
@@ -31,8 +31,10 @@
   <div class="flex flex-col gap-gutter-xs"><label for="search_query" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Referral Code, Name or Phone</label><input id="search_query" name="search_query" type="text" value="{{ search_query|default:'' }}" placeholder="e.g. 44709285, name or phone" class="w-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></div>
   <button type="submit" class="bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Verify Realtor</span></button>
 </form>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Want to join the network? <a href="{% url 'realtor_register' %}" class="text-light-primary underline underline-offset-4">Register as a realtor</a></p>
     </div>
-    <div id="register" class="lg:col-span-7 bg-light-surface border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+    {% endif %}
+    {% if request.resolver_match.url_name != 'realtors_check' %}<div id="register" class="lg:col-span-8 lg:col-start-3 bg-light-surface border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
       <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
         <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Accreditation Form</span>
         <h2 class="font-headline text-headline-md text-light-primary">Realtors Registration</h2>
@@ -56,7 +58,8 @@
     <button type="submit" class="bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Complete Registration</span></button>
   </div>
 </form>
-    </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Already registered, or verifying someone? <a href="{% url 'realtors_check' %}" class="text-light-primary underline underline-offset-4">Check a realtor</a></p>
+    </div>{% endif %}
   </div>
 </section>
 {% if search_performed and realtor %}
@@ -126,8 +129,7 @@ function shareTelegram(){window.open("https://t.me/share/url?url="+encodeURIComp
 function shareEmail(){window.location.href="mailto:?subject="+encodeURIComponent("Join Vatican City Properties - Real Estate Opportunity")+"&body="+encodeURIComponent("Hi,\n\nUse my referral code: "+_code()+"\n\nRegister directly here: "+_link()+"\n\nBest regards")}
 (function(){
   var p=location.pathname, t=null;
-  if(p.indexOf('/realtor/register')===0||p.indexOf('realtor-register')>-1) t=document.getElementById('register');
-  else if(document.getElementById('result')) t=document.getElementById('result');
+  if(document.getElementById('result')) t=document.getElementById('result');
   if(t) setTimeout(function(){t.scrollIntoView({behavior:(location.search.indexOf('noanim')>-1?'auto':'smooth'),block:'start'})},150);
 })();
 </script>
