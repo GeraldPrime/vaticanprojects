@@ -60,29 +60,29 @@
   </div>
 </section>
 {% if search_performed and realtor %}
-<section id="result" class="bg-light-surface border-b border-light-outline-variant">
+<section id="result" class="bg-light-surface border-b border-light-outline-variant {% if realtor.is_executive %}border-t-4 border-t-[#D4B26A]{% endif %}">
   <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
     <div class="flex flex-wrap items-center justify-between gap-gutter-md">
       <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Search Result</span>
       <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">{{ realtor.full_name }}</h2></div>
-      <span class="px-gutter-sm py-gutter-xs bg-success text-on-success font-label text-label-sm uppercase">{% if realtor.is_executive %}Verified Executive Realtor{% else %}Verified Realtor{% endif %}</span>
+      {% if realtor.is_executive %}<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-[#121212] text-[#D4B26A] border border-[#D4B26A] font-label text-label-sm uppercase tracking-widest"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>Verified Executive Realtor</span>{% else %}<span class="px-gutter-sm py-gutter-xs bg-success text-on-success font-label text-label-sm uppercase">Verified Realtor</span>{% endif %}
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
-      <div class="lg:col-span-4 bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-        {% if realtor.image %}<img src="{{ realtor.image.url }}" alt="{{ realtor.full_name }}" class="w-32 h-32 object-cover border border-light-outline-variant">{% endif %}
+      <div class="lg:col-span-4 {% if realtor.is_executive %}bg-[#121212] text-white border-[#D4B26A] vx-exec{% else %}bg-light-surface-container-low border-light-outline-variant{% endif %} border p-gutter-lg flex flex-col gap-gutter-md">
+        {% if realtor.image %}<img src="{{ realtor.image.url }}" alt="{{ realtor.full_name }}" class="w-32 h-32 object-cover border {% if realtor.is_executive %}border-[#D4B26A] border-2{% else %}border-light-outline-variant{% endif %}">{% endif %}{% if realtor.is_executive %}<span class="font-label text-label-sm uppercase tracking-[0.25em] text-[#D4B26A]">Executive Realtor</span>{% endif %}
         <div class="border-t border-light-outline-variant pt-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Email</span><p class="font-body text-body-md text-light-primary mt-gutter-xs break-words">{{ realtor.email }}</p></div><div class="border-t border-light-outline-variant pt-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Phone</span><p class="font-body text-body-md text-light-primary mt-gutter-xs break-words">{{ realtor.phone }}</p></div><div class="border-t border-light-outline-variant pt-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Address</span><p class="font-body text-body-md text-light-primary mt-gutter-xs break-words">{{ realtor.address }}, {{ realtor.country }}</p></div><div class="border-t border-light-outline-variant pt-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Joined</span><p class="font-body text-body-md text-light-primary mt-gutter-xs break-words">{{ realtor.created_at|date:"M d, Y" }}</p></div>
         {% if realtor.sponsor %}<div class="border-t border-light-outline-variant pt-gutter-sm"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Referred By</span><p class="font-body text-body-md text-light-primary mt-gutter-xs break-words">{{ realtor.sponsor.full_name }} ({{ realtor.sponsor.referral_code }})</p></div>{% endif %}
       </div>
       <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-          <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Total Commission</span><p class="font-headline text-headline-md text-light-primary mt-gutter-xs">₦{{ realtor.total_commission }}</p></div>
-          <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Paid</span><p class="font-headline text-headline-md text-light-primary mt-gutter-xs">₦{{ realtor.paid_commission }}</p></div>
-          <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Unpaid</span><p class="font-headline text-headline-md text-light-primary mt-gutter-xs">₦{{ realtor.unpaid_commission }}</p></div>
+          <div class="{% if realtor.is_executive %}bg-[#121212] border-[#D4B26A] vx-exec{% else %}bg-light-surface-container-low border-light-outline-variant{% endif %} border p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Total Commission</span><p class="font-headline text-headline-md text-light-primary mt-gutter-xs">₦{{ realtor.total_commission }}</p></div>
+          <div class="{% if realtor.is_executive %}bg-[#121212] border-[#D4B26A] vx-exec{% else %}bg-light-surface-container-low border-light-outline-variant{% endif %} border p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Paid</span><p class="font-headline text-headline-md text-light-primary mt-gutter-xs">₦{{ realtor.paid_commission }}</p></div>
+          <div class="{% if realtor.is_executive %}bg-[#121212] border-[#D4B26A] vx-exec{% else %}bg-light-surface-container-low border-light-outline-variant{% endif %} border p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Unpaid</span><p class="font-headline text-headline-md text-light-primary mt-gutter-xs">₦{{ realtor.unpaid_commission }}</p></div>
         </div>
-        <div class="bg-stone-mid text-on-stone-mid border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-          <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Referral Code</span>
+        <div class="{% if realtor.is_executive %}bg-[#121212] border-[#D4B26A] vx-exec{% else %}bg-stone-mid text-on-stone-mid border-light-outline-variant{% endif %} border p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{% if realtor.is_executive %}Executive {% endif %}Referral Code</span>
           <div id="referralCode" class="font-mono text-headline-md text-light-primary tabular-nums">{{ realtor.referral_code }}</div>
-          <p class="font-body text-body-sm text-light-on-surface-variant">Share this code with potential realtors to earn commission on their sales.</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">{% if realtor.is_executive %}Share this premium executive code with potential realtors to earn enhanced commission on their sales.{% else %}Share this code with potential realtors to earn commission on their sales.{% endif %}</p>
           <div class="flex flex-col sm:flex-row gap-gutter-sm">
             <input type="text" id="referralLink" readonly value="{{ BASE_URL }}{% url 'realtor_register_with_referral' realtor.referral_code %}" class="flex-1 w-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0">
             <button type="button" onclick="vxCopy('referralLink')" class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none transition-colors duration-state-change">Copy Link</button>
@@ -113,6 +113,7 @@
 </section>
 {% endif %}
 {% endblock %}
+{% block style %}<style>.vx-exec,.vx-exec p,.vx-exec h3{color:#fff}.vx-exec span.font-label{color:#D4B26A}.vx-exec .font-headline,.vx-exec .font-mono{color:#D4B26A}.vx-exec .font-body{color:#e5e2da}.vx-exec button,.vx-exec input{color:#121212}</style>{% endblock %}
 {% block scripts %}
 <script>
 function vxCopy(id){var el=document.getElementById(id);el.select();el.setSelectionRange(0,99999);try{navigator.clipboard.writeText(el.value)}catch(e){document.execCommand('copy')}}
@@ -127,7 +128,7 @@ function shareEmail(){window.location.href="mailto:?subject="+encodeURIComponent
   var p=location.pathname, t=null;
   if(p.indexOf('/realtor/register')===0||p.indexOf('realtor-register')>-1) t=document.getElementById('register');
   else if(document.getElementById('result')) t=document.getElementById('result');
-  if(t) setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},150);
+  if(t) setTimeout(function(){t.scrollIntoView({behavior:(location.search.indexOf('noanim')>-1?'auto':'smooth'),block:'start'})},150);
 })();
 </script>
 {% endblock %}
