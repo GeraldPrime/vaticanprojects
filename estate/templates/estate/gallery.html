@@ -1,27 +1,27 @@
 {% extends 'estate/base.html' %}
 {% load static estate_nav %}
-{% block title %}Gallery &amp; Downloads | Vatican City Properties{% endblock %}
+{% block title %}{% if request.resolver_match.url_name == 'downloadables' %}Downloads{% else %}Gallery{% endif %} | Vatican City Properties{% endblock %}
 {% block body %}
 <section class="bg-light-surface border-b border-light-outline-variant">
         <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-md">
           <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
-            Visual Archive &amp; Brochures
+            {% if request.resolver_match.url_name == 'downloadables' %}Forms &amp; Brochures{% else %}Visual Archive &amp; Programmes{% endif %}
           </span>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
             <div class="lg:col-span-7">
               <h1 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">
-                Gallery &amp; Downloadables
+                {% if request.resolver_match.url_name == 'downloadables' %}Downloads{% else %}Gallery{% endif %}
               </h1>
             </div>
             <div class="lg:col-span-5">
               <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Inspect site progress across our estates, architectural residences, and commercial hubs, or access official estate prospectuses and subscription forms.
+                {% if request.resolver_match.url_name == 'downloadables' %}Download official estate prospectuses, subscription forms and other documents from Vatican City Properties.{% else %}Inspect site progress across our estates, architectural residences, and commercial hubs, and see our programmes and events.{% endif %}
               </p>
             </div>
           </div>
         </div>
       </section>
-<section id="gallery" class="bg-light-surface border-b border-light-outline-variant">
+{% if request.resolver_match.url_name != 'downloadables' %}<section id="gallery" class="bg-light-surface border-b border-light-outline-variant">
   <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
     <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
       <div class="flex flex-wrap items-center gap-gutter-sm"><span class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none transition-colors duration-state-change">All Media ({{ total_images }})</span></div>
@@ -56,7 +56,7 @@
     <p class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">Vatican Garden Projects is one of the leading real estate companies in South-East Nigeria, dedicated to enhancing human well-being through various initiatives. Below are some of the impactful programs.</p><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg"><div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant">01</span><h3 class="font-title text-title-lg text-light-primary">Free Medical Outreach</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Vatican organizes free medical tests, drug distributions, eye check-ups, and provides free eyeglasses for community residents.</p></div><div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant">02</span><h3 class="font-title text-title-lg text-light-primary">School Outreach</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Vatican offers scholarships to deserving pupils and students, promoting education and personal development.</p></div><div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant">03</span><h3 class="font-title text-title-lg text-light-primary">Youth Economic Empowerment</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Programs developed to empower youth through real estate marketing and development training.</p></div><div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant">04</span><h3 class="font-title text-title-lg text-light-primary">Affordable Housing</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Development of affordable housing options, making quality homes accessible to a broader population.</p></div></div><p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">By combining real estate development with community-focused initiatives, Vatican Garden Projects is poised with the vision to positively impact the lives of individuals and communities across the South-East States of Nigeria.</p>
   </div>
 </section>
-<section id="downloadables" class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
+{% endif %}{% if request.resolver_match.url_name == 'downloadables' %}<section id="downloadables" class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
   <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
     <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Official Documents</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Downloadables &amp; Forms</h2></div>
     {% if forms %}
@@ -70,7 +70,7 @@
     </div>
     {% else %}<p class="font-body text-body-md text-light-on-surface-variant">No forms are available for download right now.</p>{% endif %}
   </div>
-</section>
+</section>{% endif %}
 {% endblock %}
 {% block scripts %}
 <script>
