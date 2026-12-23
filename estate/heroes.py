@@ -5,7 +5,7 @@ _D = _IMG + "design/"
 
 HERO_SLOTS = [
     ("home", "Home page", "The large picture under the VATICAN title on the home page", _D + "home-1.jpg"),
-    ("home_banner", "Home page: investment house picture", "The picture beside 'Your Trusted Investment House'", _D + "home-5.jpg"),
+    ("home_banner", "Home page: investment house picture", "The picture beside 'Your Trusted Investment House'", _D + "investment-house.jpg"),
     ("about", "About page", "The wide picture under the heading on About", _D + "about-1.jpg"),
     ("estates", "Our Estates page", "The wide picture above the list of estates", _D + "estates-1.jpg"),
     ("estate_default", "Estate pages (fallback)", "Used on an estate page that has no cover image of its own", _D + "estates-1.jpg"),
