@@ -1,0 +1,13 @@
+<div class="d-flex justify-content-end gap-1">
+  {% if not detail %}
+  <a class="btn btn-outline-secondary" href="{% url 'vigor_application' i.id %}" title="View application" aria-label="View application for {{ i.full_name }}"><i class="ri-eye-line" aria-hidden="true"></i></a>
+  {% endif %}
+  {% if not i.reviewed %}
+  <form method="post" action="{% url 'vigor_inquiry_review' i.id %}">{% csrf_token %}
+    <button class="btn btn-outline-success" title="Mark reviewed" aria-label="Mark application for {{ i.full_name }} reviewed"><i class="ri-check-line" aria-hidden="true"></i></button>
+  </form>
+  {% endif %}
+  <form method="post" action="{% url 'vigor_inquiry_delete' i.id %}" onsubmit="return confirm('Delete this application permanently?');">{% csrf_token %}
+    <button class="btn btn-outline-danger" title="Delete application" aria-label="Delete application for {{ i.full_name }}"><i class="ri-delete-bin-line" aria-hidden="true"></i></button>
+  </form>
+</div>

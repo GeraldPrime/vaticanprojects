@@ -539,6 +539,21 @@
                     </a>
                 </li>
 
+                {% if request.user.is_staff or request.user.is_superuser %}
+                <li class="side-nav-item{% if request.resolver_match.url_name == 'page_edit' and page.slug == 'vigor-partnership' %} menuitem-active{% endif %}">
+                    <a href="{% url 'page_edit' 'vigor-partnership' %}" class="side-nav-link">
+                        <i class="ri-edit-box-line" aria-hidden="true"></i>
+                        <span>VIGOR Page</span>
+                    </a>
+                </li>
+                <li class="side-nav-item{% if request.resolver_match.url_name == 'vigor_inquiries' or request.resolver_match.url_name == 'vigor_application' %} menuitem-active{% endif %}">
+                    <a href="{% url 'vigor_inquiries' %}" class="side-nav-link"{% if request.resolver_match.url_name == 'vigor_inquiries' %} aria-current="page"{% endif %}>
+                        <i class="ri-file-list-3-line" aria-hidden="true"></i>
+                        <span>VIGOR Applications</span>
+                    </a>
+                </li>
+                {% endif %}
+
                 <li class="side-nav-item">
                     <a href="{% url 'frontend_extras' %}" class="side-nav-link">
                         <i class="ri-magic-fill"></i>

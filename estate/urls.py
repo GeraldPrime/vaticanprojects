@@ -31,6 +31,7 @@ urlpatterns = [
     path('user/pages/<slug:slug>/', cms_views.page_edit, name='page_edit'),
     path('user/vigor-inquiries/', cms_views.vigor_inquiries, name='vigor_inquiries'),
     path('user/vigor-inquiries/count/', cms_views.vigor_notification_count, name='vigor_notification_count'),
+    path('user/vigor-inquiries/<int:inquiry_id>/', cms_views.vigor_application, name='vigor_application'),
     path('user/vigor-inquiries/<int:inquiry_id>/review/', cms_views.vigor_inquiry_review, name='vigor_inquiry_review'),
     path('user/vigor-inquiries/<int:inquiry_id>/delete/', cms_views.vigor_inquiry_delete, name='vigor_inquiry_delete'),
     path('user/editor-upload/', cms_views.editor_upload, name='editor_upload'),

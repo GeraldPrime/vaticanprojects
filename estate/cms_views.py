@@ -336,6 +336,13 @@ def vigor_inquiries(request):
 
 @login_required
 @admin_required
+def vigor_application(request, inquiry_id):
+    inquiry = get_object_or_404(VigorInquiry, pk=inquiry_id)
+    return render(request, "user/vigor_application.html", {"i": inquiry})
+
+
+@login_required
+@admin_required
 def vigor_notification_count(request):
     response = JsonResponse({"count": VigorInquiry.objects.filter(reviewed=False).count()})
     response["Cache-Control"] = "no-store"

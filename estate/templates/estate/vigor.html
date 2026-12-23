@@ -62,7 +62,7 @@
       <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary text-balance">{{ page.video_title|default:"See VIGOR in action" }}</h2>
       {% if page.video_description %}<p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ page.video_description }}</p>{% endif %}
     </div>
-    <div class="lg:col-span-8 border border-light-outline-variant bg-black"><video controls preload="metadata" playsinline class="w-full max-h-[560px]"><source src="{{ page.video_file.url }}" type="video/mp4"></video></div>
+    <div class="lg:col-span-8 border border-light-outline-variant bg-black"><video controls preload="metadata" playsinline class="w-full max-h-[560px]"><source src="{{ page.video_file.url }}"></video></div>
   </div>
 </section>
 {% endif %}

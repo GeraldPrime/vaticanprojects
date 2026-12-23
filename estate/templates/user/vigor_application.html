@@ -1,0 +1,30 @@
+{% extends 'user/base.html' %}
+{% block title %}{{ i.full_name }} | VIGOR application{% endblock %}
+{% block body %}
+<div class="content-page"><main class="content"><div class="container-fluid py-4">
+  <div class="mx-auto" style="max-width:56rem">
+    <a class="d-inline-flex align-items-center gap-1 mb-3" href="{% url 'vigor_inquiries' %}"><i class="ri-arrow-left-line" aria-hidden="true"></i>All applications</a>
+    <article class="card text-break">
+      <header class="card-body border-bottom">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <span class="text-muted">VIGOR application #{{ i.pk }}</span>
+          {% include 'user/_vigor_actions.html' with detail=True %}
+        </div>
+        <h1 class="h3 mt-3 mb-1">{{ i.full_name }}</h1>
+        <p class="mb-2">{{ i.get_partnership_type_display }}</p>
+        <small>Submitted {{ i.created_at|date:"j M Y, H:i" }} · {% if i.reviewed %}Reviewed{% else %}New{% endif %}</small>
+      </header>
+      <section class="card-body border-bottom">
+        <h2 class="h5 mb-3">Applicant details</h2>
+        <dl class="row mb-0">
+          <div class="col-sm-6 mb-3"><dt>Email</dt><dd><a href="mailto:{{ i.email }}">{{ i.email }}</a></dd></div>
+          <div class="col-sm-6 mb-3"><dt>Phone</dt><dd><a href="tel:{{ i.phone }}">{{ i.phone }}</a></dd></div>
+          <div class="col-sm-6"><dt>Organization</dt><dd>{{ i.organization|default:"Not provided" }}</dd></div>
+          <div class="col-sm-6"><dt>Location</dt><dd>{{ i.location|default:"Not provided" }}</dd></div>
+        </dl>
+      </section>
+      <section class="card-body"><h2 class="h5">Applicant message</h2><p class="mb-0">{{ i.message|default:"No message provided."|linebreaksbr }}</p></section>
+    </article>
+  </div>
+</div></main></div>
+{% endblock %}
