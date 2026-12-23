@@ -5,17 +5,21 @@ Kept in its own module so the large views.py stays untouched.
 import os
 import re
 import uuid
+from urllib.parse import urlencode
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.files.storage import default_storage
+from django.core.mail import send_mail
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .helper import admin_required
 from .heroes import HERO_SLOTS, VALID_KEYS, DEFAULTS
-from .models import Estate, EstateMedia, SitePage, PageHero
+from .models import Estate, EstateMedia, SitePage, PageHero, VigorInquiry
 
 
 # ---------------------------------------------------------------- helpers
@@ -57,7 +61,68 @@ def estate_detail(request, slug):
 def site_page(request, slug):
     page = get_object_or_404(SitePage, slug=slug, is_active=True)
     template = "estate/vigor.html" if page.slug == "vigor-partnership" else "estate/site_page.html"
-    return render(request, template, {"page": page})
+    context = {"page": page}
+    if page.slug == "vigor-partnership":
+        partnership = request.session.pop("vigor_whatsapp_partnership", None)
+        if partnership:
+            query = urlencode({"text": f"Hello, I just submitted a VIGOR inquiry about {partnership}."})
+            context["vigor_whatsapp_url"] = f"https://wa.me/2348091647093?{query}"
+        context["partnership_choices"] = VigorInquiry.PARTNERSHIP_CHOICES
+    return render(request, template, context)
+
+
+@require_POST
+def vigor_inquiry_submit(request):
+    """Handles public VIGOR partnership interest form submissions."""
+    full_name = request.POST.get("full_name", "").strip()[:150]
+    email = request.POST.get("email", "").strip()
+    phone = request.POST.get("phone", "").strip()[:40]
+    partnership_type = request.POST.get("partnership_type", "").strip()
+    organization = request.POST.get("organization", "").strip()[:150]
+    location = request.POST.get("location", "").strip()[:150]
+    message = request.POST.get("message", "").strip()[:2000]
+
+    valid_types = dict(VigorInquiry.PARTNERSHIP_CHOICES)
+    apply_url = f"{reverse('vigor_partnership')}#apply"
+
+    if not full_name or not email or not phone or partnership_type not in valid_types:
+        messages.error(request, "Please fill in your name, email, phone number and select a partnership option.")
+        return redirect(apply_url)
+
+    inquiry = VigorInquiry.objects.create(
+        full_name=full_name,
+        email=email,
+        phone=phone,
+        partnership_type=partnership_type,
+        organization=organization,
+        location=location,
+        message=message,
+    )
+
+    body = (
+        f"New VIGOR Partnership Interest Submission\n\n"
+        f"Name: {inquiry.full_name}\n"
+        f"Email: {inquiry.email}\n"
+        f"Phone: {inquiry.phone}\n"
+        f"Partnership Window: {inquiry.get_partnership_type_display()}\n"
+        f"Organization: {inquiry.organization or 'Not provided'}\n"
+        f"Location: {inquiry.location or 'Not provided'}\n\n"
+        f"Message:\n{inquiry.message or 'No additional message.'}\n"
+    )
+    send_mail(
+        subject=f"New VIGOR Partnership Inquiry: {inquiry.get_partnership_type_display()} ({inquiry.full_name})",
+        message=body,
+        from_email=settings.EMAIL_HOST_USER,
+        recipient_list=["info@vaticanprojects.com"],
+        fail_silently=True,
+    )
+
+    request.session["vigor_whatsapp_partnership"] = inquiry.get_partnership_type_display()
+    messages.success(
+        request,
+        f"Thank you, {inquiry.full_name}. Your interest in {inquiry.get_partnership_type_display()} has been received. Our team will reach out to you shortly.",
+    )
+    return redirect(apply_url)
 
 
 # Pre-filled write-up for a NEW estate: the admin types over it and deletes what does not apply.
@@ -243,10 +308,56 @@ def page_edit(request, slug):
             page.video_file = vf
         elif request.POST.get("remove_video_file"):
             page.video_file = None
+        page.proposal_title = request.POST.get("proposal_title", "").strip()[:150]
+        pf = request.FILES.get("proposal_file")
+        if pf:
+            if os.path.splitext(pf.name)[1].lower() not in {".pdf", ".doc", ".docx"}:
+                messages.error(request, "Proposal must be a PDF, DOC or DOCX file. Nothing was saved.")
+                return redirect("page_edit", slug=page.slug)
+            if pf.size > 50 * 1024 * 1024:
+                messages.error(request, "Proposal file must be under 50MB. Nothing was saved.")
+                return redirect("page_edit", slug=page.slug)
+            page.proposal_file = pf
+        elif request.POST.get("remove_proposal_file"):
+            page.proposal_file = None
         page.save()
         messages.success(request, f"'{page.title}' saved.")
         return redirect("page_edit", slug=page.slug)
-    return render(request, "user/page_form.html", {"page": page})
+    inquiries_count = VigorInquiry.objects.count() if page.slug == "vigor-partnership" else 0
+    return render(request, "user/page_form.html", {"page": page, "inquiries_count": inquiries_count})
+
+
+@login_required
+@admin_required
+def vigor_inquiries(request):
+    inquiries = VigorInquiry.objects.all()
+    return render(request, "user/vigor_inquiries.html", {"inquiries": inquiries})
+
+
+@login_required
+@admin_required
+def vigor_notification_count(request):
+    response = JsonResponse({"count": VigorInquiry.objects.filter(reviewed=False).count()})
+    response["Cache-Control"] = "no-store"
+    return response
+
+
+@login_required
+@admin_required
+@require_POST
+def vigor_inquiry_review(request, inquiry_id):
+    VigorInquiry.objects.filter(pk=inquiry_id).update(reviewed=True)
+    return redirect("vigor_inquiries")
+
+
+@login_required
+@admin_required
+@require_POST
+def vigor_inquiry_delete(request, inquiry_id):
+    inquiry = get_object_or_404(VigorInquiry, id=inquiry_id)
+    inquiry.delete()
+    messages.success(request, "Inquiry removed.")
+    return redirect("vigor_inquiries")
 
 
 # ---------------------------------------------------------------- editor image upload

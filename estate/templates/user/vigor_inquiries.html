@@ -1,0 +1,67 @@
+{% extends 'user/base.html' %}
+{% block title %}VIGOR Partnership Inquiries{% endblock title %}
+{% block body %}
+{% include 'user/_alerts.html' %}
+<div class="content-page"><div class="content"><div class="container-fluid">
+  <div class="row"><div class="col-sm-12"><div class="page-title-box">
+    <div class="page-title-right"><ol class="breadcrumb m-0">
+      <li class="breadcrumb-item"><a href="{% url 'user' %}">Home</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'frontend_extras' %}">Frontend Extras</a></li>
+      <li class="breadcrumb-item active">VIGOR Inquiries</li>
+    </ol></div>
+    <h4 class="page-title">VIGOR Partnership Inquiries</h4>
+  </div></div></div>
+  <div class="mb-3">
+    <a href="{% url 'page_edit' 'vigor-partnership' %}" class="btn btn-outline-primary btn-sm"><i class="ri-edit-line me-1"></i>Edit VIGOR Page &amp; Proposal</a>
+  </div>
+  <div class="card"><div class="card-body">
+    {% if inquiries %}
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Partnership Window</th>
+            <th>Organization / Location</th>
+            <th>Message</th>
+            <th class="text-end">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in inquiries %}
+          <tr>
+            <td class="text-nowrap">{{ i.created_at|date:"M d, Y H:i" }}</td>
+            <td class="fw-semibold">{{ i.full_name }}</td>
+            <td>
+              <div><a href="mailto:{{ i.email }}">{{ i.email }}</a></div>
+              <div class="text-muted small"><a href="tel:{{ i.phone }}">{{ i.phone }}</a></div>
+            </td>
+            <td><span class="badge bg-primary">{{ i.get_partnership_type_display }}</span></td>
+            <td>
+              <div>{{ i.organization|default:"-" }}</div>
+              {% if i.location %}<div class="text-muted small">{{ i.location }}</div>{% endif %}
+            </td>
+            <td style="max-width:280px">{{ i.message|default:"-"|linebreaksbr }}</td>
+            <td class="text-end">
+              {% if i.reviewed %}<span class="text-muted small">Reviewed</span>{% else %}
+              <form method="post" action="{% url 'vigor_inquiry_review' i.id %}" class="mb-1">{% csrf_token %}
+                <button class="btn btn-sm btn-outline-primary">Mark reviewed</button>
+              </form>
+              {% endif %}
+              <form method="post" action="{% url 'vigor_inquiry_delete' i.id %}" onsubmit="return confirm('Delete this inquiry?');">{% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">No VIGOR partnership inquiries have been submitted yet.</p>
+    {% endif %}
+  </div></div>
+</div></div></div>
+{% endblock body %}

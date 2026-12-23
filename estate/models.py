@@ -1040,11 +1040,41 @@ class SitePage(models.Model):
     video_file = models.FileField(upload_to='pages/videos/', blank=True, null=True)
     video_title = models.CharField(max_length=150, blank=True)
     video_description = models.CharField(max_length=300, blank=True, help_text="Short description shown beside the video")
+    proposal_file = models.FileField(upload_to='pages/proposals/', blank=True, null=True)
+    proposal_title = models.CharField(max_length=150, blank=True, help_text="Label for the downloadable proposal/profile")
     is_active = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.title
+
+
+class VigorInquiry(models.Model):
+    """Partnership interest submission from the VIGOR page."""
+
+    PARTNERSHIP_CHOICES = [
+        ('developer', 'Developer-to-Developer Partnership'),
+        ('grassroot', 'Grassroots Investment Partnership'),
+        ('landowner', 'Landowner Joint Venture Development'),
+    ]
+
+    reviewed = models.BooleanField(default=False)
+    full_name = models.CharField(max_length=150)
+    email = models.EmailField()
+    phone = models.CharField(max_length=40)
+    partnership_type = models.CharField(max_length=30, choices=PARTNERSHIP_CHOICES)
+    organization = models.CharField(max_length=150, blank=True)
+    location = models.CharField(max_length=150, blank=True)
+    message = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'VIGOR Inquiry'
+        verbose_name_plural = 'VIGOR Inquiries'
+
+    def __str__(self):
+        return f"{self.full_name} - {self.get_partnership_type_display()}"
 
 
 class PageHero(models.Model):

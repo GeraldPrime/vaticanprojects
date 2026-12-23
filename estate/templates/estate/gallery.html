@@ -59,8 +59,14 @@
 {% endif %}{% if request.resolver_match.url_name == 'downloadables' %}<section id="downloadables" class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
   <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
     <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Official Documents</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Downloadables &amp; Forms</h2></div>
-    {% if forms %}
+    {% if forms or proposal.proposal_file %}
     <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+    {% if proposal.proposal_file %}
+      <div class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <h3 class="font-title text-title-lg text-light-primary">{{ proposal.proposal_title|default:"VIGOR Partnership Proposal" }}</h3>
+        <a href="{{ proposal.proposal_file.url }}" download class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest">Download proposal</a>
+      </div>
+    {% endif %}
     {% for form in forms %}
       <div class="bg-light-surface border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-lg text-light-primary">{{ form.name }}</h3>{% if form.description %}<p class="font-body text-body-sm text-light-on-surface-variant">{{ form.description }}</p>{% endif %}</div>

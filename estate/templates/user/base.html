@@ -162,6 +162,33 @@
                 </div>
 
                 <ul class="topbar-menu d-flex align-items-center gap-3">
+                    {% if request.user.is_staff or request.user.is_superuser %}
+                    <li>
+                        <a class="nav-link" href="{% url 'vigor_inquiries' %}" title="VIGOR partnership inquiries">
+                            <i class="ri-notification-3-line font-22" aria-hidden="true"></i>
+                            <span class="visually-hidden">VIGOR partnership inquiries</span>
+                            <span id="vigor-new-count" class="badge bg-danger" aria-live="polite"></span>
+                        </a>
+                        <script>
+                            (() => {
+                                const badge = document.getElementById('vigor-new-count');
+                                async function refresh() {
+                                    if (!document.hidden) {
+                                        try {
+                                            const response = await fetch("{% url 'vigor_notification_count' %}", {cache: 'no-store'});
+                                            if (response.ok && !response.redirected) {
+                                                const {count} = await response.json();
+                                                badge.textContent = count ? count + ' new' : '';
+                                            }
+                                        } catch { /* Retry on the next refresh. */ }
+                                    }
+                                    setTimeout(refresh, 30000);
+                                }
+                                refresh();
+                            })();
+                        </script>
+                    </li>
+                    {% endif %}
                     <!-- <li class="dropdown d-lg-none">
                         <a class="nav-link dropdown-toggle arrow-none" data-bs-toggle="dropdown" href="#" role="button"
                             aria-haspopup="false" aria-expanded="false">

@@ -27,7 +27,7 @@ HERO_SLOTS = [
     ("ishiagu_photo_1", "Ishiagu page: photo 1", "First shop photo near the bottom of the Ishiagu page", "/static/estate/images/shops/shop2.jpg"),
     ("ishiagu_photo_2", "Ishiagu page: photo 2", "Second shop photo near the bottom of the Ishiagu page", "/static/estate/images/shops/shop3.jpg"),
     ("vigor_developer", "Vigor: Developer-to-Developer", "Picture on the first investment window", _IMG + "vigor/developer.jpg"),
-    ("vigor_investor", "Vigor: Grassroots Investment", "Picture on the second investment window", _IMG + "vigor/investor.jpg"),
+    ("vigor_investor", "Vigor: Grassroots Investment Partnership", "Picture on the second investment window", _IMG + "vigor/investor.jpg"),
     ("vigor_landowner", "Vigor: Landowner Joint Venture", "Picture on the third investment window", _IMG + "vigor/landowner.jpg"),
 ]
 

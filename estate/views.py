@@ -24,6 +24,7 @@ from .models import (
     PropertySale,
     Payment,
     FormUpload,
+    SitePage,
     General,
     EstateImage,
     Gallery,
@@ -124,13 +125,9 @@ def ishiagu(request):
 
 
 def downloadables(request):
-    """View to display all uploaded forms"""
-    # forms = FormUpload.objects.all().order_by("created_at")
     forms = FormUpload.objects.filter(form_file__isnull=False).exclude(form_file='')
-
-    gallery_images = Gallery.objects.filter(is_active=True).exclude(id__isnull=True).order_by("order", "-created_at")
-    page_obj = Paginator(gallery_images, 12).get_page(request.GET.get("page"))
-    context = {"forms": forms, "gallery_images": page_obj, "page_obj": page_obj, "total_images": gallery_images.count()}
+    proposal = SitePage.objects.filter(slug="vigor-partnership", is_active=True).first()
+    context = {"forms": forms, "proposal": proposal}
     return render(request, "estate/downloadables.html", context)
 
 
