@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-{% load static %}{% load estate_nav %}{% get_nav_estates as nav_estates %}
+{% load static %}{% load estate_nav %}{% get_nav_estates as nav_estates %}{% get_site_settings as site_info %}
 <html lang="en" class="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vatican City Properties Ltd. Your investment house. Site-and-service estates and residential buildings across Enugu, Asaba, Anambra and Owerri.">
+  <meta name="description" content="Vatican City Properties Ltd. Your investment house. Site-and-service estates and residential buildings across Enugu, Owerri, Anambra, Asaba and Lagos.">
   <title>{% block title %}Vatican City Properties Ltd || Your investment house{% endblock %}</title>
   <link rel="shortcut icon" href="/static/estate/images/logos/favicon.png" type="image/x-icon">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -24,8 +24,8 @@
     <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
       <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">Trusted · Transparent · Tailored for You</span>
       <div class="flex items-center gap-gutter-lg tabular-nums">
-        <span class="hidden sm:inline font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">Enugu · Owerri · Anambra</span>
-        <a href="tel:+2347083600327" class="font-mono text-mono-md text-on-obsidian">+234 708 360 0327</a>
+        <span class="hidden sm:inline font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">{{ site_info.locations_text }}</span>
+        <a href="tel:{{ site_info.primary_phone|cut:' ' }}" class="font-mono text-mono-md text-on-obsidian">{{ site_info.primary_phone }}</a>
       </div>
     </div>
   </div>
@@ -46,11 +46,12 @@
           </div>
           {% endif %}
         </div>
+        <a href="{% url 'buildingprojects' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'buildingprojects' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Building Projects</a>
         <a href="{% url 'vigor_partnership' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'vigor_partnership' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Vigor Partnership</a>
       </nav>
 
       <div class="flex justify-center shrink-0">
-        <a href="{% url 'home' %}" aria-label="Vatican City Properties Ltd, home"><img src="/static/estate/images/anew/vcp_logo.png" alt="Vatican City Properties Ltd" class="h-14 w-auto"></a>
+        <a href="{% url 'home' %}" aria-label="Vatican City Properties Ltd, home"><img src="/static/estate/images/anew/vcp_logo.png" alt="Vatican City Properties Ltd" style="height:72px;width:auto"></a>
       </div>
 
       <nav aria-label="Secondary pages" class="hidden xl:flex items-center justify-end gap-gutter-lg whitespace-nowrap">
@@ -70,6 +71,7 @@
       <a href="{% url 'about' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">About Us</a>
       <a href="{% url 'estates' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Our Estates</a>
       {% for e in nav_estates %}<a href="{% url 'estate_detail' e.slug %}" class="block pl-gutter-xl pr-gutter-lg py-gutter-sm border-b border-light-outline-variant font-body text-body-md text-light-on-surface-variant">{{ e.name }}</a>{% endfor %}
+      <a href="{% url 'buildingprojects' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Building Projects</a>
       <a href="{% url 'vigor_partnership' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Vigor Partnership</a>
       <a href="{% url 'downloadables' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Downloads</a>
       <a href="{% url 'gallery' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Gallery</a>
@@ -97,7 +99,7 @@
         <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
           <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">Potential Client or Realtor?</span>
           <h2 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-on-obsidian text-balance">Your Dream Home Awaits</h2>
-          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">23 Liberty Estate Phase 2, by Library Bus Stop, Independence Layout, Enugu · info@vaticanprojects.com · +234 708 360 0327</p>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">{{ site_info.head_office_address }} · {{ site_info.email }} · {{ site_info.primary_phone }}</p>
         </div>
         <div class="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-gutter-md">
           <a href="{% url 'contact' %}" class="inline-flex items-center justify-center bg-on-obsidian text-obsidian px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-opacity duration-state-change hover:opacity-85">Send a Message</a>
@@ -113,7 +115,7 @@
             <a href="https://www.facebook.com/share/1BX61CGSGs/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" class="w-11 h-11 inline-flex items-center justify-center border border-dark-outline-variant hover:bg-on-obsidian hover:text-obsidian transition-colors"><i class="fab fa-facebook-f"></i></a>
             <a href="https://youtube.com/@vaticantv244?si=5MaLBS78_IR_n_aY" target="_blank" rel="noopener" aria-label="YouTube" class="w-11 h-11 inline-flex items-center justify-center border border-dark-outline-variant hover:bg-on-obsidian hover:text-obsidian transition-colors"><i class="fab fa-youtube"></i></a>
             <a href="https://www.tiktok.com/@vaticangardenprojects?_t=ZM-8vAqIRJLJ0H&_r=1" target="_blank" rel="noopener" aria-label="TikTok" class="w-11 h-11 inline-flex items-center justify-center border border-dark-outline-variant hover:bg-on-obsidian hover:text-obsidian transition-colors"><i class="fab fa-tiktok"></i></a>
-            <a href="https://wa.me/2348091647093" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-11 h-11 inline-flex items-center justify-center border border-dark-outline-variant hover:bg-on-obsidian hover:text-obsidian transition-colors"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://wa.me/{{ site_info.whatsapp_number }}" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-11 h-11 inline-flex items-center justify-center border border-dark-outline-variant hover:bg-on-obsidian hover:text-obsidian transition-colors"><i class="fab fa-whatsapp"></i></a>
           </div>
         </div>
 
@@ -135,10 +137,10 @@
 
         <div class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant mb-gutter-xs">Head Office</span>
-          <p class="font-body text-body-sm text-dark-on-surface-variant text-balance">23 Liberty Estate Phase 2, Independence Layout, Enugu</p>
-          <a href="tel:+2347083600327" class="font-mono text-mono-md text-on-obsidian tabular-nums">+234 708 360 0327</a>
-          <a href="tel:+2348091647093" class="font-mono text-mono-md text-on-obsidian tabular-nums">+234 809 164 7093</a>
-          <a href="mailto:info@vaticanprojects.com" class="font-body text-body-sm text-dark-on-surface-variant hover:underline">info@vaticanprojects.com</a>
+          <p class="font-body text-body-sm text-dark-on-surface-variant text-balance">{{ site_info.head_office_address }}</p>
+          <a href="tel:{{ site_info.primary_phone|cut:' ' }}" class="font-mono text-mono-md text-on-obsidian tabular-nums">{{ site_info.primary_phone }}</a>
+          {% if site_info.secondary_phone %}<a href="tel:{{ site_info.secondary_phone|cut:' ' }}" class="font-mono text-mono-md text-on-obsidian tabular-nums">{{ site_info.secondary_phone }}</a>{% endif %}
+          <a href="mailto:{{ site_info.email }}" class="font-body text-body-sm text-dark-on-surface-variant hover:underline">{{ site_info.email }}</a>
         </div>
       </div>
       <p class="font-body text-body-sm text-dark-on-surface-variant border-t border-dark-outline-variant pt-gutter-lg">© {% now "Y" %} Vatican City Properties Ltd. All rights reserved. Made by <a href="https://geralddevs.vercel.app/" target="_blank" rel="noopener noreferrer" class="underline text-on-obsidian">Gerald Devs</a></p>

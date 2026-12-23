@@ -140,20 +140,21 @@
       <div class="row"><div class="col-12"><div class="card"><div class="card-body">
         <h5 class="mb-3">Pictures and flyers</h5>
         <div class="row">
-          <div class="col-md-6 mb-3"><label class="form-label">Add pictures (you can select many)</label>
+          <div class="col-md-6 mb-3"><label class="form-label">Add pictures (you can select 4 or more — e.g. clearing, fencing, building)</label>
             <input type="file" name="pictures" accept="image/*" multiple class="form-control"></div>
           <div class="col-md-6 mb-3"><label class="form-label">Add flyers (images or PDF)</label>
             <input type="file" name="flyers" accept="image/*,.pdf" multiple class="form-control"></div>
         </div>
-        <p class="text-muted small">Files upload when you press Save.</p>
+        <p class="text-muted small">Files upload when you press Save. After uploading, you can label each photo below (for example: Clearing, Fencing, Building, Finished).</p>
         {% if estate and estate.media.all %}
         <div class="row">
           {% for m in estate.media.all %}
-          <div class="col-6 col-md-3 col-xl-2 mb-3 text-center">
+          <div class="col-6 col-md-4 col-xl-3 mb-3 text-center">
             {% if m.is_pdf %}<div class="border rounded p-4 mb-1"><i class="ri-file-pdf-line fs-1"></i></div>
-            {% else %}<img src="{{ m.file.url }}" class="img-fluid rounded mb-1" style="height:90px;object-fit:cover;width:100%" alt="">{% endif %}
-            <div class="small"><span class="badge bg-{% if m.kind == 'flyer' %}info{% else %}secondary{% endif %}">{{ m.get_kind_display }}</span></div>
-            <button type="submit" formaction="{% url 'estate_media_delete' m.id %}" formmethod="post" formnovalidate class="btn btn-sm btn-outline-danger mt-1" onclick="return confirm('Remove this file?');">Remove</button>
+            {% else %}<img src="{{ m.file.url }}" class="img-fluid rounded mb-1" style="height:110px;object-fit:cover;width:100%" alt="">{% endif %}
+            <div class="small mb-1"><span class="badge bg-{% if m.kind == 'flyer' %}info{% else %}secondary{% endif %}">{{ m.get_kind_display }}</span></div>
+            <input type="text" name="media_caption_{{ m.id }}" maxlength="200" class="form-control form-control-sm mb-1" placeholder="Stage / caption (e.g. Clearing)" value="{{ m.caption }}">
+            <button type="submit" formaction="{% url 'estate_media_delete' m.id %}" formmethod="post" formnovalidate class="btn btn-sm btn-outline-danger" onclick="return confirm('Remove this file?');">Remove</button>
           </div>
           {% endfor %}
         </div>

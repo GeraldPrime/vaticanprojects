@@ -1077,6 +1077,132 @@ class VigorInquiry(models.Model):
         return f"{self.full_name} - {self.get_partnership_type_display()}"
 
 
+class Testimonial(models.Model):
+    """Client testimonial displayed on the About page ('What Our Clients Say')."""
+
+    quote = models.TextField()
+    author = models.CharField(max_length=120, default='Verified Client')
+    role = models.CharField(max_length=120, blank=True, help_text="Optional label, e.g. Homeowner, Enugu")
+    is_active = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['order', '-created_at']
+
+    def __str__(self):
+        return f"{self.author}: {self.quote[:40]}"
+
+
+class SiteSettings(models.Model):
+    """Singleton storing editable site-wide contact details and header locations."""
+
+    locations_text = models.CharField(
+        max_length=200,
+        default='Enugu · Owerri · Anambra · Asaba · Lagos',
+        help_text="Locations shown in the top utility bar",
+    )
+    head_office_address = models.CharField(
+        max_length=300,
+        default='23 Liberty Estate Phase 2, by Library Bus Stop, Independence Layout, Enugu',
+    )
+    primary_phone = models.CharField(max_length=40, default='+234 708 360 0327')
+    secondary_phone = models.CharField(max_length=40, blank=True, default='+234 809 164 7093')
+    whatsapp_number = models.CharField(
+        max_length=30,
+        default='2348091647093',
+        help_text="Digits only with country code, e.g. 2348091647093",
+    )
+    email = models.EmailField(default='info@vaticanprojects.com')
+    inspection_hours = models.CharField(max_length=150, default='Monday – Saturday · 09:00 – 17:00 WAT')
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'Site Settings'
+        verbose_name_plural = 'Site Settings'
+
+    def __str__(self):
+        return 'Site Contact Settings'
+
+    @classmethod
+    def get_solo(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+
+class OfficeLocation(models.Model):
+    """Head office and branch offices displayed on About and Contact pages."""
+
+    name = models.CharField(max_length=120, help_text="e.g. Enugu · Head Office, Lagos, Asaba")
+    label = models.CharField(max_length=60, default='Branch Office', help_text="e.g. Office, Head Office, Branch Office")
+    address = models.CharField(max_length=350)
+    phone = models.CharField(max_length=40)
+    is_head_office = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return self.name
+
+
+class VigorPackage(models.Model):
+    """Editable investment window cards on the VIGOR partnership page."""
+
+    DEFAULTS = [
+        (
+            'developer',
+            'vigor_developer',
+            'Developer-to-Developer Partnership',
+            'Strategic partnerships with existing property developers, real estate companies and institutional investors.',
+            1,
+        ),
+        (
+            'grassroot',
+            'vigor_investor',
+            'Grassroots Investment Partnership',
+            'An accessible investment participation structure for individuals, employees, small business owners and other qualified investors.',
+            2,
+        ),
+        (
+            'landowner',
+            'vigor_landowner',
+            'Landowner Joint Venture Development',
+            'Partnerships with landowners who contribute land while Vatican provides development expertise, project management, capital mobilization and marketing.',
+            3,
+        ),
+    ]
+
+    slug = models.SlugField(max_length=40, unique=True)
+    hero_key = models.CharField(max_length=50)
+    title = models.CharField(max_length=150)
+    description = models.TextField()
+    order = models.PositiveIntegerField(default=0)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return self.title
+
+    @classmethod
+    def get_all(cls):
+        existing = {p.slug: p for p in cls.objects.all()}
+        for slug, hero_key, title, desc, order in cls.DEFAULTS:
+            if slug not in existing:
+                existing[slug] = cls.objects.create(
+                    slug=slug,
+                    hero_key=hero_key,
+                    title=title,
+                    description=desc,
+                    order=order,
+                )
+        return sorted(existing.values(), key=lambda p: (p.order, p.id))
+
+
 class PageHero(models.Model):
     """Admin-uploaded hero (banner) image for a page. Falls back to the built-in default when empty."""
 

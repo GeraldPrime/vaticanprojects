@@ -19,7 +19,7 @@ from django.views.decorators.http import require_POST
 
 from .helper import admin_required
 from .heroes import HERO_SLOTS, VALID_KEYS, DEFAULTS
-from .models import Estate, EstateMedia, SitePage, PageHero, VigorInquiry
+from .models import Estate, EstateMedia, SitePage, PageHero, VigorInquiry, VigorPackage, Testimonial, SiteSettings, OfficeLocation
 
 
 # ---------------------------------------------------------------- helpers
@@ -68,6 +68,7 @@ def site_page(request, slug):
             query = urlencode({"text": f"Hello, I just submitted a VIGOR inquiry about {partnership}."})
             context["vigor_whatsapp_url"] = f"https://wa.me/2348091647093?{query}"
         context["partnership_choices"] = VigorInquiry.PARTNERSHIP_CHOICES
+        context["vigor_packages"] = VigorPackage.get_all()
     return render(request, template, context)
 
 
@@ -216,6 +217,15 @@ def _save_estate_from_post(request, estate):
         estate.video_file = None
     estate.save()
 
+    # update captions for existing media
+    for m in estate.media.all():
+        cap_key = f"media_caption_{m.id}"
+        if cap_key in p:
+            new_cap = p.get(cap_key, "").strip()[:200]
+            if new_cap != m.caption:
+                m.caption = new_cap
+                m.save(update_fields=["caption"])
+
     # new pictures / flyers
     for kind, field in (("image", "pictures"), ("flyer", "flyers")):
         for f in request.FILES.getlist(field):
@@ -321,10 +331,56 @@ def page_edit(request, slug):
         elif request.POST.get("remove_proposal_file"):
             page.proposal_file = None
         page.save()
+        if page.slug == "vigor-partnership":
+            for pkg in VigorPackage.get_all():
+                new_title = request.POST.get(f"pkg_title_{pkg.slug}", "").strip()[:150]
+                new_desc = request.POST.get(f"pkg_desc_{pkg.slug}", "").strip()
+                if new_title:
+                    pkg.title = new_title
+                if new_desc:
+                    pkg.description = new_desc
+                pkg.save()
+                if pkg.hero_key in VALID_KEYS:
+                    hero, _ = PageHero.objects.get_or_create(key=pkg.hero_key)
+                    if request.POST.get(f"reset_pkg_img_{pkg.slug}"):
+                        if hero.image:
+                            hero.image.delete(save=False)
+                        hero.image = None
+                        hero.save()
+                    else:
+                        img_file = request.FILES.get(f"pkg_img_{pkg.slug}")
+                        if img_file:
+                            ext = os.path.splitext(img_file.name)[1].lower()
+                            if ext not in _ALLOWED_IMG:
+                                messages.error(request, f"{pkg.title}: only jpg, png or webp images are allowed.")
+                            else:
+                                try:
+                                    data = _optimise_hero(img_file)
+                                except Exception:
+                                    messages.error(request, f"{pkg.title}: that file could not be read as an image.")
+                                else:
+                                    if hero.image:
+                                        hero.image.delete(save=False)
+                                    hero.image.save(f"{pkg.hero_key}-{uuid.uuid4().hex[:8]}.jpg", data, save=True)
         messages.success(request, f"'{page.title}' saved.")
         return redirect("page_edit", slug=page.slug)
     inquiries_count = VigorInquiry.objects.count() if page.slug == "vigor-partnership" else 0
-    return render(request, "user/page_form.html", {"page": page, "inquiries_count": inquiries_count})
+    vigor_packages = []
+    if page.slug == "vigor-partnership":
+        heroes = {h.key: h for h in PageHero.objects.filter(key__in=["vigor_developer", "vigor_investor", "vigor_landowner"])}
+        for pkg in VigorPackage.get_all():
+            h = heroes.get(pkg.hero_key)
+            has_custom = bool(h and h.image)
+            vigor_packages.append({
+                "obj": pkg,
+                "custom": has_custom,
+                "image_url": h.image.url if has_custom else DEFAULTS.get(pkg.hero_key, ""),
+            })
+    return render(request, "user/page_form.html", {
+        "page": page,
+        "inquiries_count": inquiries_count,
+        "vigor_packages": vigor_packages,
+    })
 
 
 @login_required
@@ -365,6 +421,113 @@ def vigor_inquiry_delete(request, inquiry_id):
     inquiry.delete()
     messages.success(request, "Inquiry removed.")
     return redirect("vigor_inquiries")
+
+
+# ---------------------------------------------------------------- dashboard: testimonials
+
+@login_required
+@admin_required
+def testimonials_manage(request):
+    return render(request, "user/testimonials_manage.html", {
+        "testimonials": Testimonial.objects.all(),
+    })
+
+
+@login_required
+@admin_required
+@require_POST
+def testimonial_save(request, testimonial_id=None):
+    if testimonial_id:
+        t = get_object_or_404(Testimonial, id=testimonial_id)
+    else:
+        t = Testimonial()
+    quote = request.POST.get("quote", "").strip()
+    if not quote:
+        messages.error(request, "Please enter the client's testimonial quote.")
+        return redirect("testimonials_manage")
+    t.quote = quote
+    t.author = request.POST.get("author", "").strip()[:120] or "Verified Client"
+    t.role = request.POST.get("role", "").strip()[:120]
+    t.is_active = "is_active" in request.POST
+    try:
+        t.order = int(request.POST.get("order") or 0)
+    except ValueError:
+        t.order = 0
+    t.save()
+    messages.success(request, "Testimonial saved.")
+    return redirect("testimonials_manage")
+
+
+@login_required
+@admin_required
+@require_POST
+def testimonial_delete(request, testimonial_id):
+    t = get_object_or_404(Testimonial, id=testimonial_id)
+    t.delete()
+    messages.success(request, "Testimonial deleted.")
+    return redirect("testimonials_manage")
+
+
+# ---------------------------------------------------------------- dashboard: addresses & phones
+
+@login_required
+@admin_required
+def site_contact_manage(request):
+    site_info = SiteSettings.get_solo()
+    if request.method == "POST":
+        site_info.locations_text = request.POST.get("locations_text", "").strip()[:200] or site_info.locations_text
+        site_info.head_office_address = request.POST.get("head_office_address", "").strip()[:300] or site_info.head_office_address
+        site_info.primary_phone = request.POST.get("primary_phone", "").strip()[:40] or site_info.primary_phone
+        site_info.secondary_phone = request.POST.get("secondary_phone", "").strip()[:40]
+        site_info.whatsapp_number = re.sub(r"\D+", "", request.POST.get("whatsapp_number", ""))[:30] or site_info.whatsapp_number
+        site_info.email = request.POST.get("email", "").strip() or site_info.email
+        site_info.inspection_hours = request.POST.get("inspection_hours", "").strip()[:150] or site_info.inspection_hours
+        site_info.save()
+        messages.success(request, "Site contact details updated.")
+        return redirect("site_contact_manage")
+    return render(request, "user/site_contact_manage.html", {
+        "site_info": site_info,
+        "offices": OfficeLocation.objects.all(),
+    })
+
+
+@login_required
+@admin_required
+@require_POST
+def office_save(request, office_id=None):
+    if office_id:
+        office = get_object_or_404(OfficeLocation, id=office_id)
+    else:
+        office = OfficeLocation()
+    name = request.POST.get("name", "").strip()[:120]
+    address = request.POST.get("address", "").strip()[:350]
+    phone = request.POST.get("phone", "").strip()[:40]
+    if not name or not address:
+        messages.error(request, "Office name and address are required.")
+        return redirect("site_contact_manage")
+    office.name = name
+    office.label = request.POST.get("label", "").strip()[:60] or "Branch Office"
+    office.address = address
+    office.phone = phone
+    office.is_head_office = "is_head_office" in request.POST
+    office.is_active = "is_active" in request.POST
+    try:
+        office.order = int(request.POST.get("order") or 0)
+    except ValueError:
+        office.order = 0
+    office.save()
+    messages.success(request, f"Office '{office.name}' saved.")
+    return redirect("site_contact_manage")
+
+
+@login_required
+@admin_required
+@require_POST
+def office_delete(request, office_id):
+    office = get_object_or_404(OfficeLocation, id=office_id)
+    office.delete()
+    messages.success(request, "Office deleted.")
+    return redirect("site_contact_manage")
 
 
 # ---------------------------------------------------------------- editor image upload

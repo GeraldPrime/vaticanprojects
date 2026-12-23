@@ -158,10 +158,10 @@
                 Headquarters
               </span>
               <h2 class="font-headline text-headline-md text-light-primary">
-                23 Liberty Estate Phase 2, Independence Layout, Enugu
+                {% get_site_settings as site_info %}{{ site_info.head_office_address }}
               </h2>
               <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Visit our Enugu office by Library Bus Stop or explore our active estates across Enugu, Imo, Anambra, and Ebonyi.
+                Visit our Enugu headquarters or explore our active estates across {{ site_info.locations_text }}.
               </p>
             </div>
             <a href="{% url 'estates' %}" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
@@ -177,10 +177,12 @@
       <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">What Our Clients Say</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-    <figure class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span><blockquote class="font-body text-body-md text-light-on-surface text-pretty">Finding a home was stress-free with them! The process was smooth, and I got a great deal. Highly recommend their services!</blockquote><figcaption class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Verified Client</figcaption></figure>
-    <figure class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span><blockquote class="font-body text-body-md text-light-on-surface text-pretty">Their estates are well-planned, with good roads and constant power. I'm really happy with my investment!</blockquote><figcaption class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Verified Client</figcaption></figure>
-    <figure class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span><blockquote class="font-body text-body-md text-light-on-surface text-pretty">From my first inquiry to moving in, their team was professional and supportive. The security and drainage systems are top-notch!</blockquote><figcaption class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Verified Client</figcaption></figure>
-    <figure class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span><blockquote class="font-body text-body-md text-light-on-surface text-pretty">I love the estate's clean environment, reliable water supply, and spacious layout. It's the best real estate decision I've made!</blockquote><figcaption class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Verified Client</figcaption></figure>
+    {% get_testimonials as testimonials %}
+    {% for t in testimonials %}
+    <figure class="bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">format_quote</span><blockquote class="font-body text-body-md text-light-on-surface text-pretty">{{ t.quote }}</blockquote><figcaption class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{{ t.author }}{% if t.role %} · {{ t.role }}{% endif %}</figcaption></figure>
+    {% empty %}
+    <p class="font-body text-body-md text-light-on-surface-variant">Client testimonials coming soon.</p>
+    {% endfor %}
     </div>
   </div>
 </section>
@@ -191,11 +193,10 @@
       <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Our Offices</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
-    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Office</span><h3 class="font-title text-title-lg text-light-primary">Enugu · Head Office</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">23 Liberty Estate Phase 2, By Library Bustop, Independence Layout, Enugu.</p><a href="tel:07083600327" class="font-mono text-mono-md text-light-primary underline underline-offset-4">07083600327</a></div>
-    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Office</span><h3 class="font-title text-title-lg text-light-primary">Lagos</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Suite 311, 2nd Floor, Destiny Plaza, Beside Market Square, by Man City Bustop, Ago Palace-way Okota, Lagos.</p><a href="tel:09084823980" class="font-mono text-mono-md text-light-primary underline underline-offset-4">09084823980</a></div>
-    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Office</span><h3 class="font-title text-title-lg text-light-primary">Asaba</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Suite 26, De-Park Plaza, 135 Ibusa Road, Off Coker Bustop, Asaba, Delta State.</p><a href="tel:07017827131" class="font-mono text-mono-md text-light-primary underline underline-offset-4">07017827131</a></div>
-    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Office</span><h3 class="font-title text-title-lg text-light-primary">Awka</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Hall Mart Plaza, By Udoka Bustop, By Kwata Bridge, Awka, Anambra State.</p><a href="tel:08135570158" class="font-mono text-mono-md text-light-primary underline underline-offset-4">08135570158</a></div>
-    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Office</span><h3 class="font-title text-title-lg text-light-primary">Owerri</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Plot CR/27 House Area V, By Holy Rosary Bustop, New Owerri, Port Harcourt Expressway, Owerri, Imo State.</p><a href="tel:07039146609" class="font-mono text-mono-md text-light-primary underline underline-offset-4">07039146609</a></div>
+    {% get_offices as offices %}
+    {% for o in offices %}
+    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{{ o.label }}</span><h3 class="font-title text-title-lg text-light-primary">{{ o.name }}</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">{{ o.address }}</p>{% if o.phone %}<a href="tel:{{ o.phone|cut:' ' }}" class="font-mono text-mono-md text-light-primary underline underline-offset-4">{{ o.phone }}</a>{% endif %}</div>
+    {% endfor %}
     </div>
   </div>
 </section>

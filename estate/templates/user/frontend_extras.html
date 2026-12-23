@@ -151,7 +151,7 @@
                                 <div class="d-flex">
                                     <div class="flex-grow-1">
                                         <h4 class="mt-0 mb-2 fs-16">Testimonials</h4>
-                                        <p class="text-muted mb-0">Manage customer testimonials displayed on the website</p>
+                                        <p class="text-muted mb-0">Manage "What Our Clients Say" testimonials on the website</p>
                                     </div>
                                     <div class="avatar-sm">
                                         <span class="avatar-title bg-soft-success rounded">
@@ -160,7 +160,28 @@
                                     </div>
                                 </div>
                                 <div class="d-grid mt-3">
-                                    <a href="#" class="btn btn-outline-success">Coming Soon</a>
+                                    <a href="{% url 'testimonials_manage' %}" class="btn btn-primary">Manage Testimonials</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-xl-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1">
+                                        <h4 class="mt-0 mb-2 fs-16">Addresses &amp; Phones</h4>
+                                        <p class="text-muted mb-0">Update head office, branch offices, phone numbers, email and WhatsApp</p>
+                                    </div>
+                                    <div class="avatar-sm">
+                                        <span class="avatar-title bg-soft-primary rounded">
+                                            <i class="ri-map-pin-line font-20 text-primary"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="d-grid mt-3">
+                                    <a href="{% url 'site_contact_manage' %}" class="btn btn-primary">Manage Addresses &amp; Phones</a>
                                 </div>
                             </div>
                         </div>

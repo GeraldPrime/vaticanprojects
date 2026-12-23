@@ -13,6 +13,7 @@
   </div></div></div>
   {% if page.slug == 'vigor-partnership' %}
   <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="VIGOR page tools">
+    <a class="btn btn-outline-primary btn-sm" href="#page-packages"><i class="ri-layout-grid-line me-1" aria-hidden="true"></i>Edit investment windows</a>
     <a class="btn btn-outline-primary btn-sm" href="#page-video"><i class="ri-video-line me-1" aria-hidden="true"></i>Edit video</a>
     <a class="btn btn-outline-primary btn-sm" href="#page-proposal">Edit proposal</a>
     <a class="btn btn-outline-secondary btn-sm" href="{% url 'hero_images' %}">Manage page images</a>
@@ -33,6 +34,41 @@
       <input type="text" name="video_title" maxlength="150" class="form-control mb-2" placeholder="Video title" value="{{ page.video_title }}">
       <input type="text" name="video_description" maxlength="300" class="form-control" placeholder="Short description (max 300 characters)" value="{{ page.video_description }}"></div>
     {% if page.slug == 'vigor-partnership' %}
+    <div id="page-packages" class="mb-3 border rounded p-3">
+      <label class="form-label fw-bold mb-1">Investment Windows (Developer, Grassroots &amp; Landowner)</label>
+      <small class="text-muted d-block mb-3">Update the title, description, and image for each of the three partnership windows shown on the VIGOR page.</small>
+      <div class="row g-3">
+        {% for item in vigor_packages %}
+        <div class="col-lg-4">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="fw-semibold">0{{ forloop.counter }} · {{ item.obj.slug|title }}</span>
+              {% if item.custom %}<span class="badge bg-success">Custom image</span>{% else %}<span class="badge bg-secondary">Default</span>{% endif %}
+            </div>
+            <img src="{{ item.image_url }}" alt="{{ item.obj.title }}" class="img-fluid rounded mb-2" style="width:100%;height:150px;object-fit:cover">
+            <div class="mb-2">
+              <label class="form-label small mb-1">Replace image</label>
+              <input type="file" name="pkg_img_{{ item.obj.slug }}" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm">
+            </div>
+            {% if item.custom %}
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" name="reset_pkg_img_{{ item.obj.slug }}" id="rst_{{ item.obj.slug }}">
+              <label class="form-check-label small" for="rst_{{ item.obj.slug }}">Reset image to default</label>
+            </div>
+            {% endif %}
+            <div class="mb-2">
+              <label class="form-label small mb-1">Title</label>
+              <input type="text" name="pkg_title_{{ item.obj.slug }}" maxlength="150" class="form-control form-control-sm" value="{{ item.obj.title }}">
+            </div>
+            <div>
+              <label class="form-label small mb-1">Description</label>
+              <textarea name="pkg_desc_{{ item.obj.slug }}" rows="4" class="form-control form-control-sm">{{ item.obj.description }}</textarea>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
     <div id="page-proposal" class="mb-3 border rounded p-3"><label class="form-label fw-bold">Proposal / profile document (optional)</label>
       {% if page.proposal_file %}<div class="mb-2"><a href="{{ page.proposal_file.url }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary"><i class="ri-file-download-line me-1"></i>View current file</a></div>
       <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="remove_proposal_file" id="rmp"><label class="form-check-label" for="rmp">Remove current proposal document</label></div>{% endif %}

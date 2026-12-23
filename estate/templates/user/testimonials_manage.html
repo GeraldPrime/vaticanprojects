@@ -1,0 +1,89 @@
+{% extends 'user/base.html' %}
+{% block title %}Manage Testimonials{% endblock title %}
+{% block body %}
+{% include 'user/_alerts.html' %}
+<div class="content-page"><div class="content"><div class="container-fluid">
+  <div class="row"><div class="col-sm-12"><div class="page-title-box">
+    <div class="page-title-right"><ol class="breadcrumb m-0">
+      <li class="breadcrumb-item"><a href="{% url 'user' %}">Home</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'frontend_extras' %}">Frontend Extras</a></li>
+      <li class="breadcrumb-item active">Testimonials</li>
+    </ol></div>
+    <h4 class="page-title">What Our Clients Say (Testimonials)</h4>
+  </div></div></div>
+
+  <div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0">Add a New Testimonial</h5></div>
+    <div class="card-body">
+      <form method="post" action="{% url 'testimonial_create' %}">{% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-5">
+            <label class="form-label">Client Name</label>
+            <input type="text" name="author" class="form-control" placeholder="e.g. Chidi Okafor" value="Verified Client">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Role / Location (optional)</label>
+            <input type="text" name="role" class="form-control" placeholder="e.g. Homeowner, Enugu">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Order</label>
+            <input type="number" min="0" name="order" class="form-control" value="0">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Quote *</label>
+            <textarea name="quote" rows="3" class="form-control" required placeholder="What did the client say?"></textarea>
+          </div>
+          <div class="col-12 d-flex align-items-center justify-content-between">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" name="is_active" id="new_active" checked>
+              <label class="form-check-label" for="new_active">Visible on website</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Testimonial</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    {% for t in testimonials %}
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-body">
+        <form method="post" action="{% url 'testimonial_edit' t.id %}">{% csrf_token %}
+          <div class="row g-2">
+            <div class="col-sm-6">
+              <label class="form-label small mb-1">Client Name</label>
+              <input type="text" name="author" class="form-control form-control-sm" value="{{ t.author }}">
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label small mb-1">Role / Location</label>
+              <input type="text" name="role" class="form-control form-control-sm" value="{{ t.role }}">
+            </div>
+            <div class="col-sm-2">
+              <label class="form-label small mb-1">Order</label>
+              <input type="number" min="0" name="order" class="form-control form-control-sm" value="{{ t.order }}">
+            </div>
+            <div class="col-12">
+              <label class="form-label small mb-1">Quote</label>
+              <textarea name="quote" rows="3" class="form-control form-control-sm" required>{{ t.quote }}</textarea>
+            </div>
+            <div class="col-12 d-flex align-items-center justify-content-between mt-2">
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" name="is_active" id="act_{{ t.id }}" {% if t.is_active %}checked{% endif %}>
+                <label class="form-check-label small" for="act_{{ t.id }}">Visible</label>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                <button type="submit" formaction="{% url 'testimonial_delete' t.id %}" formnovalidate class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this testimonial?');">Delete</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div></div>
+    </div>
+    {% empty %}
+    <div class="col-12"><div class="card"><div class="card-body text-muted">No testimonials added yet.</div></div></div>
+    {% endfor %}
+  </div>
+</div></div></div>
+{% endblock body %}

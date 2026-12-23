@@ -18,23 +18,24 @@
               </p>
             </div>
             <div class="flex flex-col gap-gutter-lg border-t border-light-outline-variant pt-gutter-lg">
+              {% get_site_settings as site_info %}
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Head Office</span>
                 <p class="font-title text-title-lg text-light-primary text-balance">
-                  23 Liberty Estate Phase 2, by Library Bus Stop, Independence Layout, Enugu
+                  {{ site_info.head_office_address }}
                 </p>
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Direct Phone</span>
-                <p class="font-mono text-mono-md text-light-primary tabular-nums">+234 708 360 0327</p>
+                <p class="font-mono text-mono-md text-light-primary tabular-nums">{{ site_info.primary_phone }}{% if site_info.secondary_phone %} · {{ site_info.secondary_phone }}{% endif %}</p>
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Email</span>
-                <p class="font-body text-body-md text-light-primary">info@vaticanprojects.com</p>
+                <p class="font-body text-body-md text-light-primary">{{ site_info.email }}</p>
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Inspection Hours</span>
-                <p class="font-body text-body-md text-light-on-surface-variant">Monday – Saturday · 09:00 – 17:00 WAT</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">{{ site_info.inspection_hours }}</p>
               </div>
             </div>
           </div>
@@ -75,11 +76,12 @@
       <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Branch Offices</span>
       <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Our Offices</h2>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg"><div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Branch Office</span><h3 class="font-title text-title-lg text-light-primary">Awka</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Hall Mart Plaza, By Udoka Bustop, By Kwata Bridge, Awka, Anambra State.</p><a href="tel:08135570158" class="font-mono text-mono-md text-light-primary underline underline-offset-4">08135570158</a></div>
-<div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Branch Office</span><h3 class="font-title text-title-lg text-light-primary">Lagos</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Suite 311, 2nd Floor, Destiny Plaza, Beside Market Square, by Man City Bustop, Ago Palace-way Okota, Lagos.</p><a href="tel:09084823980" class="font-mono text-mono-md text-light-primary underline underline-offset-4">09084823980</a></div>
-<div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Branch Office</span><h3 class="font-title text-title-lg text-light-primary">Asaba</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Suite 26, De-Park Plaza, 135 Ibusa Road, Off Coker Bustop, Asaba, Delta State.</p><a href="tel:07017827131" class="font-mono text-mono-md text-light-primary underline underline-offset-4">07017827131</a></div>
-<div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Branch Office</span><h3 class="font-title text-title-lg text-light-primary">Owerri</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Plot CR/27 House Area V, By Holy Rosary Bustop, New Owerri, Port Harcourt Expressway, Owerri, Imo State.</p><a href="tel:07039146609" class="font-mono text-mono-md text-light-primary underline underline-offset-4">07039146609</a></div>
-</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+    {% get_offices include_head=False as branch_offices %}
+    {% for o in branch_offices %}
+    <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{{ o.label }}</span><h3 class="font-title text-title-lg text-light-primary">{{ o.name }}</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">{{ o.address }}</p>{% if o.phone %}<a href="tel:{{ o.phone|cut:' ' }}" class="font-mono text-mono-md text-light-primary underline underline-offset-4">{{ o.phone }}</a>{% endif %}</div>
+    {% endfor %}
+    </div>
   </div>
 </section>
 {% endblock %}
