@@ -1,0 +1,19 @@
+from django.db import migrations
+
+CONTENT = '<h2>Included in every build</h2><ul><li>Wardrobe</li><li>Casement Windows</li><li>Kitchen Cabinets</li><li>Stampe Flooring</li><li>POP Ceiling</li><li>Sanitary Wares</li><li>Tank Stand / Tank</li><li>Solar CCTV Camera</li></ul>\n<h2>Building options</h2><h3>Canaan City Estate: Royal, Advanced Carcass, Carcass</h3><p>Choose a fully finished Royal build, an Advanced Carcass, or a Carcass and complete it at your own pace. Carcass cost is negotiable.</p><h3>Redan City Estate: Turnkey, Advanced Carcass, Carcass</h3><p>Take a turnkey home, or an Advanced Carcass or Carcass and finish it yourself. Carcass cost is negotiable.</p>\n<h2>Outright and installment</h2><h3>Outright: Pay Within 90 Days</h3><p>Maximum of 90 days (3 months) with a 5% discount. No discount applies beyond 90 days.</p><h3>Installment: Spread Your Payment</h3><p>Canaan City: up to 1 year at 10% interest. Redan City: up to 5 years at 10% interest.</p><h3>Note: Upward Cost Review</h3><p>If the down payment is not completed within 3 months, the cost is subject to an upward review.</p>\n<h2>Price schedules</h2><table><thead><tr><th>Canaan City · 1 Year</th><th>Price</th><th>Down Payment</th><th>Monthly</th><th>Yearly</th></tr></thead><tbody><tr><td>4-Bed Duplex</td><td>N100,000,000</td><td>N40,000,000</td><td>N5,274,953</td><td>N63,299,439</td></tr><tr><td>3-Bed Bungalow</td><td>N65,000,000</td><td>N30,000,000</td><td>N3,077,000</td><td>N36,925,000</td></tr></tbody></table>\n<table><thead><tr><th>Redan City · 5 Years</th><th>Price</th><th>Down Payment</th><th>Monthly</th><th>Yearly</th></tr></thead><tbody><tr><td>5-Bed Duplex</td><td>N157,000,000</td><td>N75,000,000</td><td>N1,742,260</td><td>N20,907,120</td></tr><tr><td>4-Bed Duplex</td><td>N132,000,000</td><td>N60,000,000</td><td>N1,529,790</td><td>N18,357,480</td></tr><tr><td>3-Bed Duplex</td><td>N95,000,000</td><td>N55,000,000</td><td>N849,885</td><td>N10,198,620</td></tr><tr><td>4-Bed Bungalow</td><td>N85,000,000</td><td>N40,000,000</td><td>N956,120</td><td>N11,473,440</td></tr><tr><td>3-Bed Bungalow</td><td>N72,000,000</td><td>N30,000,000</td><td>N892,380</td><td>N10,708,560</td></tr><tr><td>2-Bed Semi-Detached</td><td>N50,400,000</td><td>N25,000,000</td><td>N539,675</td><td>N6,476,100</td></tr></tbody></table>\n<table><thead><tr><th>Carcass Pricing</th><th>Estate</th><th>Price</th><th>Initial Deposit</th></tr></thead><tbody><tr><td>Advanced Carcass · 4-Bed Duplex</td><td>Canaan City</td><td>N70,000,000</td><td>N30,000,000</td></tr><tr><td>Carcass · 4-Bed Duplex</td><td>Canaan City</td><td>N65,000,000</td><td>N30,000,000</td></tr><tr><td>Advanced Carcass · 3-Bed Bungalow</td><td>Canaan City</td><td>N43,000,000</td><td>N20,000,000</td></tr><tr><td>Carcass · 3-Bed Bungalow</td><td>Canaan City</td><td>N40,000,000</td><td>N20,000,000</td></tr><tr><td>Advanced Carcass · 4-Bed Duplex</td><td>Redan City</td><td>N100,000,000</td><td>On request</td></tr><tr><td>Carcass · 4-Bed Duplex</td><td>Redan City</td><td>N90,000,000</td><td>On request</td></tr></tbody></table>\n<h2>What every estate offers</h2><ul><li>Well-planned layout</li><li>Gated community</li><li>Enhanced security</li><li>Dedicated transformer</li><li>Wide internal roads</li><li>Drainage system</li><li>Solar street lights</li><li>No commercial activities</li></ul>'
+
+
+def seed(apps, schema_editor):
+    SitePage = apps.get_model("estate", "SitePage")
+    if not SitePage.objects.filter(slug="buildings-info").exists():
+        SitePage.objects.create(
+            slug="buildings-info",
+            title="Buildings For Sale: pricing and terms",
+            content=CONTENT,
+            is_active=True,
+        )
+
+
+class Migration(migrations.Migration):
+    dependencies = [("estate", "0040_seed_buildings_for_sale")]
+    operations = [migrations.RunPython(seed, migrations.RunPython.noop)]

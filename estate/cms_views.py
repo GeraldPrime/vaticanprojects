@@ -65,7 +65,8 @@ def estate_detail(request, slug):
 
 
 def buildings_for_sale(request):
-    return render(request, "estate/buildingprojects.html")
+    info_page = SitePage.objects.filter(slug="buildings-info", is_active=True).first()
+    return render(request, "estate/buildingprojects.html", {"info_page": info_page})
 
 
 def building_detail(request, slug):
@@ -73,15 +74,26 @@ def building_detail(request, slug):
     return _detail_response(request, estate)
 
 
+def _vigor_whatsapp_url(text):
+    """wa.me link to the company WhatsApp number (set in Site contact settings) with a ready message."""
+    number = "2348091647093"
+    try:
+        digits = re.sub(r"\D", "", SiteSettings.get_solo().whatsapp_number or "")
+        if digits:
+            number = digits
+    except Exception:
+        pass
+    return f"https://wa.me/{number}?{urlencode({'text': text})}"
+
+
 def site_page(request, slug):
     page = get_object_or_404(SitePage, slug=slug, is_active=True)
     template = "estate/vigor.html" if page.slug == "vigor-partnership" else "estate/site_page.html"
     context = {"page": page}
     if page.slug == "vigor-partnership":
-        partnership = request.session.pop("vigor_whatsapp_partnership", None)
-        if partnership:
-            query = urlencode({"text": f"Hello, I just submitted a VIGOR inquiry about {partnership}."})
-            context["vigor_whatsapp_url"] = f"https://wa.me/2348091647093?{query}"
+        whatsapp_text = request.session.pop("vigor_whatsapp_text", None)
+        if whatsapp_text:
+            context["vigor_whatsapp_url"] = _vigor_whatsapp_url(whatsapp_text)
         context["partnership_choices"] = VigorInquiry.PARTNERSHIP_CHOICES
         context["vigor_packages"] = VigorPackage.get_all()
     return render(request, template, context)
@@ -133,7 +145,21 @@ def vigor_inquiry_submit(request):
         fail_silently=True,
     )
 
-    request.session["vigor_whatsapp_partnership"] = inquiry.get_partnership_type_display()
+    whatsapp_text = (
+        "Hello Vatican City Properties, I have just submitted a VIGOR partnership inquiry.\n\n"
+        f"Name: {inquiry.full_name}\n"
+        f"Email: {inquiry.email}\n"
+        f"Phone: {inquiry.phone}\n"
+        f"Partnership option: {inquiry.get_partnership_type_display()}\n"
+        f"Organization: {inquiry.organization or 'Not provided'}\n"
+        f"Location: {inquiry.location or 'Not provided'}\n"
+        f"Message: {inquiry.message or 'No additional message.'}"
+    )
+    if request.POST.get("via") == "whatsapp":
+        # Saved and emailed as usual, then straight into WhatsApp with the same details filled in.
+        messages.success(request, f"Thank you, {inquiry.full_name}. Your interest has been received.")
+        return redirect(_vigor_whatsapp_url(whatsapp_text))
+    request.session["vigor_whatsapp_text"] = whatsapp_text
     messages.success(
         request,
         f"Thank you, {inquiry.full_name}. Your interest in {inquiry.get_partnership_type_display()} has been received. Our team will reach out to you shortly.",
@@ -181,6 +207,7 @@ def estates_manage(request):
 def buildings_manage(request):
     return render(request, "user/buildings_manage.html", {
         "buildings": Estate.objects.filter(kind="building"),
+        "info_page": SitePage.objects.filter(slug="buildings-info").first(),
     })
 
 

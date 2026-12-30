@@ -24,7 +24,8 @@
   <div class="card"><div class="card-body">
     <div class="mb-3"><label class="form-label">Page title</label>
       <input type="text" name="title" class="form-control" value="{{ page.title }}"></div>
-    <div class="mb-3"><label class="form-label">Content</label>
+    <div class="mb-3"><label class="form-label">{% if page.slug == 'vigor-partnership' %}More information (shown on the VIGOR page, just above the apply form){% elif page.slug == 'buildings-info' %}Pricing, payment terms and price tables (shown on the Buildings For Sale page){% else %}Content{% endif %}</label>
+      {% if page.slug == 'vigor-partnership' or page.slug == 'buildings-info' %}<p class="text-muted small mb-2">Type like a normal document. Add headings, text, pictures, lists and tables whenever you need, then press Save. It appears on the website straight away.</p>{% endif %}
       <textarea name="content" class="rich-editor">{{ page.content }}</textarea></div>
     <div id="page-video" class="mb-3 border rounded p-3"><label class="form-label fw-bold">Page video (optional)</label>
       {% if page.video_file %}<video src="{{ page.video_file.url }}" controls preload="metadata" style="max-width:360px;display:block" class="mb-2"></video>
