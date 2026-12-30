@@ -58,7 +58,7 @@
     <select id="c-interest" name="interest" class="w-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0">
       {% get_estates as estates %}{% for e in estates %}<option>{{ e.name }}{% if e.location %} - {{ e.location }}{% endif %}</option>{% endfor %}
       <option>Ishiagu New Market Shops</option>
-      <option>Building Projects / Custom Home</option>
+      <option>Buildings For Sale / Custom Home</option>
       <option>General Enquiry</option>
     </select></div>
   <div class="sm:col-span-2 flex flex-col gap-gutter-xs"><label for="c-message" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Message</label><textarea id="c-message" name="message" rows="4" required placeholder="Tell us when you would like to schedule a site inspection or which plot size you are considering." class="w-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-primary rounded-none focus:border-light-primary focus:ring-0"></textarea></div>

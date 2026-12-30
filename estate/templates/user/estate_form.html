@@ -1,5 +1,5 @@
 {% extends 'user/base.html' %}
-{% block title %}{% if estate %}Edit {{ estate.name }}{% else %}New Estate{% endif %}{% endblock title %}
+{% block title %}{% if estate %}Edit {{ estate.name }}{% elif kind == 'building' %}New Building for Sale{% else %}New Estate{% endif %}{% endblock title %}
 {% block body %}
 {% include 'user/_alerts.html' %}
 <div class="content-page">
@@ -8,30 +8,46 @@
       <div class="row"><div class="col-sm-12"><div class="page-title-box">
         <div class="page-title-right"><ol class="breadcrumb m-0">
           <li class="breadcrumb-item"><a href="{% url 'user' %}">Home</a></li>
-          <li class="breadcrumb-item"><a href="{% url 'estates_manage' %}">Estates</a></li>
+          <li class="breadcrumb-item"><a href="{% if kind == 'building' %}{% url 'buildings_manage' %}{% else %}{% url 'estates_manage' %}{% endif %}">{% if kind == 'building' %}Buildings for Sale{% else %}Estates{% endif %}</a></li>
           <li class="breadcrumb-item active">{% if estate %}Edit{% else %}New{% endif %}</li>
         </ol></div>
-        <h4 class="page-title">{% if estate %}Edit: {{ estate.name }}{% else %}Add Estate{% endif %}</h4>
+        <h4 class="page-title">{% if estate %}Edit: {{ estate.name }}{% elif kind == 'building' %}Add Building for Sale{% else %}Add Estate{% endif %}</h4>
       </div></div></div>
 
       <form method="post" enctype="multipart/form-data">{% csrf_token %}
       <div class="row">
         <div class="col-lg-8">
           <div class="card"><div class="card-body">
-            <div class="mb-3"><label class="form-label">Estate name *</label>
+            <div class="mb-3"><label class="form-label">{% if kind == 'building' %}Building name *{% else %}Estate name *{% endif %}</label>
               <input type="text" name="name" class="form-control" required value="{{ estate.name|default:'' }}"></div>
             <div class="row">
               <div class="col-md-6 mb-3"><label class="form-label">Location</label>
                 <input type="text" name="location" class="form-control" value="{{ estate.location|default:'' }}"></div>
               <div class="col-md-6 mb-3"><label class="form-label">Price</label>
-                <input type="text" name="price" class="form-control" placeholder="e.g. From N2,500,000 per plot" value="{{ estate.price|default:'' }}"></div>
+                <input type="text" name="price" class="form-control" placeholder="{% if kind == 'building' %}e.g. N100,000,000{% else %}e.g. From N2,500,000 per plot{% endif %}" value="{{ estate.price|default:'' }}"></div>
             </div>
-            <div class="mb-3"><label class="form-label">Short summary (shown on the estate card)</label>
+            <div class="mb-3"><label class="form-label">Short summary (shown on the {% if kind == 'building' %}building{% else %}estate{% endif %} card)</label>
               <input type="text" name="summary" maxlength="300" class="form-control" value="{{ estate.summary|default:'' }}"></div>
+            {% if kind == 'building' %}
+            <div class="row">
+              <div class="col-md-3 mb-3"><label class="form-label">Bedrooms</label>
+                <input type="text" name="bedrooms" maxlength="30" class="form-control" placeholder="e.g. 4" value="{{ estate.bedrooms|default:'' }}"></div>
+              <div class="col-md-3 mb-3"><label class="form-label">Bathrooms</label>
+                <input type="text" name="bathrooms" maxlength="30" class="form-control" placeholder="e.g. 5" value="{{ estate.bathrooms|default:'' }}"></div>
+              <div class="col-md-3 mb-3"><label class="form-label">Building size</label>
+                <input type="text" name="building_size" maxlength="80" class="form-control" placeholder="e.g. 229.7 sqm" value="{{ estate.building_size|default:'' }}"></div>
+              <div class="col-md-3 mb-3"><label class="form-label">Sale status</label>
+                <select name="status" class="form-select">
+                  <option value="available" {% if not estate or estate.status == 'available' %}selected{% endif %}>Available</option>
+                  <option value="reserved" {% if estate.status == 'reserved' %}selected{% endif %}>Reserved</option>
+                  <option value="sold" {% if estate.status == 'sold' %}selected{% endif %}>Sold</option>
+                </select></div>
+            </div>
+            {% endif %}
             <hr class="my-4">
             {% with mode=estate.layout_mode|default:"guided" %}
-            <h5 class="mb-1">Estate details</h5>
-            <p class="text-muted small mb-3">Choose how you want to write this estate's page. You can switch at any time; nothing you typed is lost.</p>
+            <h5 class="mb-1">{% if kind == 'building' %}Building details{% else %}Estate details{% endif %}</h5>
+            <p class="text-muted small mb-3">Choose how you want to write this {% if kind == 'building' %}building{% else %}estate{% endif %}'s page. You can switch at any time; nothing you typed is lost.</p>
             <div class="row g-3 mb-4" role="radiogroup" aria-label="How to write the details">
               <div class="col-md-6">
                 <label class="mode-card {% if mode == 'guided' %}active{% endif %}" for="mode_guided">
@@ -64,11 +80,11 @@
               </div>
 
               <div class="mb-4">
-                <label class="form-label d-block">Available plots</label>
+                <label class="form-label d-block">{% if kind == 'building' %}Available options and prices{% else %}Available plots{% endif %}</label>
                 <div class="rep" data-min="2" data-tpl="tpl-plot">
                   {% for r in estate.plots %}
                   <div class="rep-row plot">
-                    <div><label class="small text-muted">Plot size</label><input type="text" name="plot_size" maxlength="80" class="form-control" value="{{ r.size }}" placeholder="e.g. 300 sqm"></div>
+                    <div><label class="small text-muted">{% if kind == 'building' %}Option{% else %}Plot size{% endif %}</label><input type="text" name="plot_size" maxlength="80" class="form-control" value="{{ r.size }}" placeholder="e.g. 300 sqm"></div>
                     <div><label class="small text-muted">Price</label><input type="text" name="plot_price" maxlength="80" class="form-control" value="{{ r.price }}" placeholder="e.g. N2,500,000"></div>
                     <div><label class="small text-muted">Payment plan</label><input type="text" name="plot_plan" maxlength="80" class="form-control" value="{{ r.plan }}" placeholder="e.g. 6 months"></div>
                     <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>
@@ -166,7 +182,7 @@
       <template id="tpl-document"><div class="rep-row"><input type="text" name="documents" maxlength="200" class="form-control" aria-label="Document" placeholder="e.g. Deed of assignment"><button type="button" class="rep-del" aria-label="Remove this row">&times;</button></div></template>
       <template id="tpl-point"><div class="rep-row"><input type="text" name="points" maxlength="120" class="form-control" aria-label="Point" placeholder="e.g. Site inspection available"><button type="button" class="rep-del" aria-label="Remove this row">&times;</button></div></template>
       <template id="tpl-plot"><div class="rep-row plot">
-        <div><label class="small text-muted">Plot size</label><input type="text" name="plot_size" maxlength="80" class="form-control" placeholder="e.g. 300 sqm"></div>
+        <div><label class="small text-muted">{% if kind == 'building' %}Option{% else %}Plot size{% endif %}</label><input type="text" name="plot_size" maxlength="80" class="form-control" placeholder="e.g. 300 sqm"></div>
         <div><label class="small text-muted">Price</label><input type="text" name="plot_price" maxlength="80" class="form-control" placeholder="e.g. N2,500,000"></div>
         <div><label class="small text-muted">Payment plan</label><input type="text" name="plot_plan" maxlength="80" class="form-control" placeholder="e.g. 6 months"></div>
         <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>

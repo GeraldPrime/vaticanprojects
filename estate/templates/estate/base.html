@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{% load static %}{% load estate_nav %}{% get_nav_estates as nav_estates %}{% get_site_settings as site_info %}
+{% load static %}{% load estate_nav %}{% get_nav_estates as nav_estates %}{% get_nav_buildings as nav_buildings %}{% get_site_settings as site_info %}
 <html lang="en" class="light">
 <head>
   <meta charset="utf-8">
@@ -33,7 +33,7 @@
   <!-- Primary Navigation Header -->
   <header class="bg-light-surface border-b border-light-outline-variant sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
-      <nav aria-label="Primary pages" class="hidden xl:flex items-center gap-gutter-lg whitespace-nowrap">
+      <nav aria-label="Primary pages" class="hidden xl:flex items-center gap-gutter-sm min-[1400px]:gap-gutter-md whitespace-nowrap">
         <a href="{% url 'home' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'home' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Home</a>
         <a href="{% url 'about' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'about' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">About Us</a>
         <div class="relative group">
@@ -46,7 +46,16 @@
           </div>
           {% endif %}
         </div>
-        <a href="{% url 'buildingprojects' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'buildingprojects' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Building Projects</a>
+        <div class="relative group">
+          <a href="{% url 'buildings_for_sale' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'buildings_for_sale' or u == 'building_detail' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Buildings For Sale</a>
+          {% if nav_buildings %}
+          <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-gutter-md z-40">
+            <ul class="bg-light-surface border border-light-outline-variant min-w-[300px] py-gutter-sm">
+              {% for b in nav_buildings %}<li><a href="{% url 'building_detail' b.slug %}" class="block px-gutter-md py-gutter-sm font-body text-body-md normal-case tracking-normal text-light-on-surface hover:bg-light-surface-container-low">{{ b.name }}</a></li>{% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
         <a href="{% url 'vigor_partnership' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'vigor_partnership' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Vigor Partnership</a>
       </nav>
 
@@ -54,7 +63,7 @@
         <a href="{% url 'home' %}" aria-label="Vatican City Properties Ltd, home"><img src="/static/estate/images/anew/vcp_logo.png" alt="Vatican City Properties Ltd" style="height:72px;width:auto"></a>
       </div>
 
-      <nav aria-label="Secondary pages" class="hidden xl:flex items-center justify-end gap-gutter-lg whitespace-nowrap">
+      <nav aria-label="Secondary pages" class="hidden xl:flex items-center justify-end gap-gutter-sm min-[1400px]:gap-gutter-md whitespace-nowrap">
         <a href="{% url 'downloadables' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'downloadables' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Downloads</a>
         <a href="{% url 'gallery' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'gallery' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Gallery</a>
         <a href="{% url 'realtors_check' %}" class="font-label text-label-sm uppercase tracking-widest {% if u == 'realtors_check' %}text-light-primary underline underline-offset-4{% else %}text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change{% endif %}">Check Realtor</a>
@@ -71,7 +80,8 @@
       <a href="{% url 'about' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">About Us</a>
       <a href="{% url 'estates' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Our Estates</a>
       {% for e in nav_estates %}<a href="{% url 'estate_detail' e.slug %}" class="block pl-gutter-xl pr-gutter-lg py-gutter-sm border-b border-light-outline-variant font-body text-body-md text-light-on-surface-variant">{{ e.name }}</a>{% endfor %}
-      <a href="{% url 'buildingprojects' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Building Projects</a>
+      <a href="{% url 'buildings_for_sale' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Buildings For Sale</a>
+      {% for b in nav_buildings %}<a href="{% url 'building_detail' b.slug %}" class="block pl-gutter-xl pr-gutter-lg py-gutter-sm border-b border-light-outline-variant font-body text-body-md text-light-on-surface-variant">{{ b.name }}</a>{% endfor %}
       <a href="{% url 'vigor_partnership' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Vigor Partnership</a>
       <a href="{% url 'downloadables' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Downloads</a>
       <a href="{% url 'gallery' %}" class="block px-gutter-lg py-gutter-md border-b border-light-outline-variant font-label text-label-lg uppercase tracking-widest">Gallery</a>
@@ -122,7 +132,7 @@
         <div class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant mb-gutter-xs">Developments</span>
           <a href="{% url 'estates' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Our Estates</a>
-          <a href="{% url 'buildingprojects' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Building Projects</a>
+          <a href="{% url 'buildings_for_sale' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Buildings For Sale</a>
           <a href="{% url 'ishiagu' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Ishiagu New Market Shops</a>
           <a href="{% url 'vigor_partnership' %}" class="font-body text-body-sm text-on-obsidian hover:underline">Vigor Partnership</a>
         </div>

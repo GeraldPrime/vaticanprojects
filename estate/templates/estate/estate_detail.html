@@ -20,7 +20,7 @@
   <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
       <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
-        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant"><a href="{% url 'estates' %}" class="underline underline-offset-4">Our Estates</a>{% if estate.location %} · {{ estate.location }}{% endif %}</span>
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{% if estate.is_building %}<a href="{% url 'buildings_for_sale' %}" class="underline underline-offset-4">Buildings For Sale</a>{% else %}<a href="{% url 'estates' %}" class="underline underline-offset-4">Our Estates</a>{% endif %}{% if estate.location %} · {{ estate.location }}{% endif %}</span>
         <h1 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">{{ estate.name }}</h1>
       </div>
       <div class="lg:col-span-4">{% if estate.summary %}<p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ estate.summary }}</p>{% endif %}</div>
@@ -31,9 +31,10 @@
   </div>
 </section>
 <section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
-  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl grid grid-cols-2 md:grid-cols-3 {% if estate.is_building %}lg:grid-cols-4{% endif %} gap-gutter-lg">
     {% if estate.location %}<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Location</span><p class="font-title text-title-lg text-light-primary">{{ estate.location }}</p></div>{% endif %}
     {% if estate.price %}<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Price</span><p class="font-title text-title-lg text-light-primary">{{ estate.price }}</p></div>{% endif %}
+    {% if estate.is_building %}{% if estate.bedrooms %}<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Bedrooms</span><p class="font-title text-title-lg text-light-primary">{{ estate.bedrooms }}</p></div>{% endif %}{% if estate.bathrooms %}<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Bathrooms</span><p class="font-title text-title-lg text-light-primary">{{ estate.bathrooms }}</p></div>{% endif %}{% if estate.building_size %}<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Building size</span><p class="font-title text-title-lg text-light-primary">{{ estate.building_size }}</p></div>{% endif %}<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Status</span><p class="font-title text-title-lg text-light-primary">{{ estate.get_status_display }}</p></div>{% endif %}
     <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Developer</span><p class="font-title text-title-lg text-light-primary">Vatican City Properties Ltd</p></div>
   </div>
 </section>
@@ -41,14 +42,14 @@
   <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
     <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
       {% if estate.has_details %}
-      <div class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md text-light-primary">About this estate</h2>
+      <div class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md text-light-primary">About this {% if estate.is_building %}building{% else %}estate{% endif %}</h2>
         {% if estate.layout_mode == 'guided' %}
         <div class="vx-rich">
           {% if estate.headline %}<h2>{{ estate.headline }}</h2>{% endif %}
           {% if estate.intro %}<p>{{ estate.intro|linebreaksbr }}</p>{% endif %}
           {% if estate.features %}<h3>Why buy here</h3><ul>{% for f in estate.features %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
-          {% if estate.plots %}<h3>Available plots</h3>
-          <table><thead><tr><th>Plot size</th><th>Price</th>{% if estate.plots_has_plan %}<th>Payment plan</th>{% endif %}</tr></thead>
+          {% if estate.plots %}<h3>{% if estate.is_building %}Available options{% else %}Available plots{% endif %}</h3>
+          <table><thead><tr><th>{% if estate.is_building %}Option{% else %}Plot size{% endif %}</th><th>Price</th>{% if estate.plots_has_plan %}<th>Payment plan</th>{% endif %}</tr></thead>
           <tbody>{% for r in estate.plots %}<tr><td>{{ r.size|default:"-" }}</td><td>{{ r.price|default:"-" }}</td>{% if estate.plots_has_plan %}<td>{{ r.plan|default:"-" }}</td>{% endif %}</tr>{% endfor %}</tbody></table>{% endif %}
           {% if estate.documents %}<h3>Documents</h3><ol>{% for d in estate.documents %}<li>{{ d }}</li>{% endfor %}</ol>{% endif %}
         </div>
@@ -58,7 +59,7 @@
       <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-sm"><h2 class="font-headline text-headline-md text-light-primary">Full details coming soon</h2><p class="font-body text-body-md text-light-on-surface-variant">We are preparing the complete information, pictures and flyers for {{ estate.name }}. Contact us for prices, availability and a site inspection.</p><div><a href="{% url 'contact' %}" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Enquire now</span></a></div></div>
       {% endif %}
       {% if estate.video_embed_url or estate.video_file %}
-      <div class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md text-light-primary">Watch the estate</h2>
+      <div class="flex flex-col gap-gutter-md"><h2 class="font-headline text-headline-md text-light-primary">Watch the {% if estate.is_building %}building{% else %}estate{% endif %}</h2>
         <div class="relative w-full bg-black border border-light-outline-variant" style="padding-top:56.25%">
           {% if estate.video_embed_url %}<iframe src="{{ estate.video_embed_url }}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" title="{{ estate.name }} video" class="absolute inset-0 w-full h-full border-0"></iframe>
           {% else %}<video controls preload="metadata" src="{{ estate.video_file.url }}" class="absolute inset-0 w-full h-full"></video>{% endif %}
@@ -84,7 +85,7 @@
     <aside class="lg:col-span-4 lg:sticky lg:top-28 bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
       <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{% if estate.price %}Price{% else %}Interested?{% endif %}</span>
       <p class="font-headline text-headline-md text-light-primary">{% if estate.price %}{{ estate.price }}{% else %}Ask for the latest price{% endif %}</p>
-      <a href="{% url 'contact' %}" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Enquire about this estate</span></a>
+      <a href="{% url 'contact' %}" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-primary-container"><span>Enquire about this {% if estate.is_building %}building{% else %}estate{% endif %}</span></a>
       {% get_site_settings as site_info %}
       <a href="https://wa.me/{{ site_info.whatsapp_number }}?text=Hello%2C%20I%20am%20interested%20in%20{{ estate.name|urlencode }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center border border-light-primary text-light-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-surface-container-high"><span>WhatsApp us</span></a>
       <a href="tel:{{ site_info.primary_phone|cut:' ' }}" class="inline-flex items-center justify-center border border-light-primary text-light-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change hover:bg-light-surface-container-high"><span>Call {{ site_info.primary_phone }}</span></a>
@@ -95,10 +96,10 @@
 {% if other_estates %}
 <section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
   <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
-    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">Other estates</h2>
+    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-light-primary">{% if estate.is_building %}Other buildings for sale{% else %}Other estates{% endif %}</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
       {% for o in other_estates|slice:":4" %}
-      <a href="{% url 'estate_detail' o.slug %}" class="block bg-light-surface border border-light-outline-variant">
+      <a href="{% if o.is_building %}{% url 'building_detail' o.slug %}{% else %}{% url 'estate_detail' o.slug %}{% endif %}" class="block bg-light-surface border border-light-outline-variant">
         <div class="aspect-[4/3] overflow-hidden bg-light-surface-container-high">{% if o.cover_image %}<img src="{{ o.cover_image.url }}" alt="{{ o.name }}" class="w-full h-full object-cover">{% endif %}</div>
         <div class="p-gutter-md"><span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{{ o.location }}</span><h3 class="font-title text-title-lg text-light-primary mt-gutter-xs">{{ o.name }}</h3></div>
       </a>

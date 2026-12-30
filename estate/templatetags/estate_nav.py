@@ -9,9 +9,18 @@ register = template.Library()
 def get_nav_estates():
     """Active estates for the public site menu."""
     try:
-        return list(Estate.objects.filter(is_active=True).only("name", "slug"))
+        return list(Estate.objects.filter(is_active=True, kind="estate").only("name", "slug"))
     except Exception:
         # e.g. migrations not yet applied
+        return []
+
+
+@register.simple_tag
+def get_nav_buildings():
+    """Active buildings for sale for the public site menu."""
+    try:
+        return list(Estate.objects.filter(is_active=True, kind="building").only("name", "slug"))
+    except Exception:
         return []
 
 
@@ -19,7 +28,16 @@ def get_nav_estates():
 def get_estates():
     """Active estates with everything a card needs."""
     try:
-        return list(Estate.objects.filter(is_active=True))
+        return list(Estate.objects.filter(is_active=True, kind="estate"))
+    except Exception:
+        return []
+
+
+@register.simple_tag
+def get_buildings():
+    """Active buildings for sale with everything a card needs."""
+    try:
+        return list(Estate.objects.filter(is_active=True, kind="building"))
     except Exception:
         return []
 

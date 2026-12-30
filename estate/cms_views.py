@@ -44,18 +44,33 @@ def clean_html(html):
 # ---------------------------------------------------------------- public
 
 def estates_public(request):
-    estates = Estate.objects.filter(is_active=True)
+    estates = Estate.objects.filter(is_active=True, kind="estate")
     return render(request, "estate/estates.html", {"estates": estates})
 
 
-def estate_detail(request, slug):
-    estate = get_object_or_404(Estate, slug=slug, is_active=True)
+def _detail_response(request, estate):
     return render(request, "estate/estate_detail.html", {
         "estate": estate,
         "pictures": estate.media.filter(kind="image"),
         "flyers": estate.media.filter(kind="flyer"),
-        "other_estates": Estate.objects.filter(is_active=True).exclude(pk=estate.pk),
+        "other_estates": Estate.objects.filter(is_active=True, kind=estate.kind).exclude(pk=estate.pk),
     })
+
+
+def estate_detail(request, slug):
+    estate = get_object_or_404(Estate, slug=slug, is_active=True)
+    if estate.is_building:
+        return redirect("building_detail", slug=estate.slug)
+    return _detail_response(request, estate)
+
+
+def buildings_for_sale(request):
+    return render(request, "estate/buildingprojects.html")
+
+
+def building_detail(request, slug):
+    estate = get_object_or_404(Estate, slug=slug, is_active=True, kind="building")
+    return _detail_response(request, estate)
 
 
 def site_page(request, slug):
@@ -156,9 +171,21 @@ ESTATE_STARTER = """<h2>Describe this estate in one headline</h2>
 @admin_required
 def estates_manage(request):
     return render(request, "user/estates_manage.html", {
-        "estates": Estate.objects.all(),
+        "estates": Estate.objects.filter(kind="estate"),
         "pages": SitePage.objects.all(),
     })
+
+
+@login_required
+@admin_required
+def buildings_manage(request):
+    return render(request, "user/buildings_manage.html", {
+        "buildings": Estate.objects.filter(kind="building"),
+    })
+
+
+def _manage_redirect(estate):
+    return redirect("buildings_manage" if estate.is_building else "estates_manage")
 
 
 MAX_ROWS = 30
@@ -193,6 +220,11 @@ def _save_estate_from_post(request, estate):
     estate.location = p.get("location", "").strip()
     estate.summary = p.get("summary", "").strip()
     estate.price = p.get("price", "").strip()
+    if estate.is_building:
+        estate.bedrooms = p.get("bedrooms", "").strip()[:30]
+        estate.bathrooms = p.get("bathrooms", "").strip()[:30]
+        estate.building_size = p.get("building_size", "").strip()[:80]
+        estate.status = p.get("status") if p.get("status") in ("available", "reserved", "sold") else "available"
     estate.video_url = p.get("video_url", "").strip()
     estate.content = clean_html(p.get("content", ""))
     estate.layout_mode = p.get("layout_mode") if p.get("layout_mode") in ("free", "guided") else "free"
@@ -234,19 +266,27 @@ def _save_estate_from_post(request, estate):
 
 @login_required
 @admin_required
-def estate_create(request):
+def estate_create(request, kind="estate"):
+    kind = "building" if kind == "building" else "estate"
     if request.method == "POST":
         if not request.POST.get("name", "").strip():
-            messages.error(request, "Estate name is required.")
+            messages.error(request, "Name is required.")
             return render(request, "user/estate_form.html", {
                 "estate": None,
+                "kind": kind,
                 "starter_content": request.POST.get("content", ""),
             })
-        estate = Estate()
+        estate = Estate(kind=kind)
         _save_estate_from_post(request, estate)
         messages.success(request, f"'{estate.name}' created.")
         return redirect("estate_edit", estate_id=estate.id)
-    return render(request, "user/estate_form.html", {"estate": None, "starter_content": ESTATE_STARTER})
+    return render(request, "user/estate_form.html", {"estate": None, "kind": kind, "starter_content": ESTATE_STARTER})
+
+
+@login_required
+@admin_required
+def building_create(request):
+    return estate_create(request, kind="building")
 
 
 @login_required
@@ -255,12 +295,12 @@ def estate_edit(request, estate_id):
     estate = get_object_or_404(Estate, id=estate_id)
     if request.method == "POST":
         if not request.POST.get("name", "").strip():
-            messages.error(request, "Estate name is required.")
+            messages.error(request, "Name is required.")
         else:
             _save_estate_from_post(request, estate)
             messages.success(request, f"'{estate.name}' saved.")
         return redirect("estate_edit", estate_id=estate.id)
-    return render(request, "user/estate_form.html", {"estate": estate})
+    return render(request, "user/estate_form.html", {"estate": estate, "kind": estate.kind})
 
 
 @login_required
@@ -269,9 +309,10 @@ def estate_edit(request, estate_id):
 def estate_delete(request, estate_id):
     estate = get_object_or_404(Estate, id=estate_id)
     name = estate.name
+    response = _manage_redirect(estate)
     estate.delete()
     messages.success(request, f"'{name}' deleted.")
-    return redirect("estates_manage")
+    return response
 
 
 @login_required
@@ -281,7 +322,7 @@ def estate_toggle(request, estate_id):
     estate = get_object_or_404(Estate, id=estate_id)
     estate.is_active = not estate.is_active
     estate.save(update_fields=["is_active", "updated_at"])
-    return redirect("estates_manage")
+    return _manage_redirect(estate)
 
 
 @login_required

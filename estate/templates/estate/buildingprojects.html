@@ -1,6 +1,6 @@
 {% extends 'estate/base.html' %}
 {% load static estate_nav %}
-{% block title %}Building Projects | Vatican City Properties{% endblock %}
+{% block title %}Buildings For Sale | Vatican City Properties{% endblock %}
 {% block body %}
 <section class="bg-light-surface border-b border-light-outline-variant">
         <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
@@ -10,7 +10,7 @@
                 Residential Architecture · 50+ Completed Structures
               </span>
               <h1 class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-primary text-balance">
-                Building Projects
+                Buildings For Sale
               </h1>
             </div>
             <div class="lg:col-span-5">
@@ -26,147 +26,36 @@
       </section>
 <section class="bg-light-surface border-b border-light-outline-variant">
   <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+    {% get_buildings as buildings %}
     <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
-      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter building projects">
-        <button type="button" data-type="all" class="type-btn bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none transition-colors duration-state-change"><span>All Residences (7)</span></button><button type="button" data-type="canaan" class="type-btn border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change"><span>Canaan City Estate</span></button><button type="button" data-type="redan" class="type-btn border border-light-outline-variant bg-transparent text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm uppercase tracking-widest rounded-none hover:bg-light-surface-container-high transition-colors duration-state-change"><span>Redan City Estate</span></button>
-      </div>
-      <span id="project-count" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">SHOWING 7 RESIDENCES</span>
+      <h2 class="font-headline text-headline-md text-light-primary">Available residences</h2>
+      <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">{{ buildings|length }} BUILDING{{ buildings|length|pluralize }}</span>
     </div>
+    {% if buildings %}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
-<article data-type="canaan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
-  <div>
+{% for b in buildings %}
+<article class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
+  <a href="{% url 'building_detail' b.slug %}" class="block">
     <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
-      <img src="{% hero_image 'build_1' %}" alt="3-Bedroom Bungalow" class="w-full h-full object-cover" loading="lazy">
+      <img src="{% if b.cover_image %}{{ b.cover_image.url }}{% else %}{% hero_image 'buildings' %}{% endif %}" alt="{{ b.name }}" class="w-full h-full object-cover" loading="lazy">
     </div>
     <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-      <div class="flex items-center justify-between gap-gutter-md">
-        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Canaan City · Enugu</span>
-        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">{{ b.location }}</span>
+        <span class="border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-widest text-light-primary">{{ b.get_status_display }}</span>
       </div>
-      <h2 class="font-headline text-headline-md text-light-primary">3-Bedroom Bungalow</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Fully finished bungalow on a 460m² plot, with installment available.</p>
+      <h2 class="font-headline text-headline-md text-light-primary">{{ b.name }}</h2>
+      {% if b.summary %}<p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ b.summary }}</p>{% endif %}
     </div>
-  </div>
-  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
-    <span class="font-mono text-mono-md text-light-on-surface-variant">132M² BUILDING · N65M</span>
-    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
+  </a>
+  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+    <span class="font-mono text-mono-md text-light-on-surface-variant uppercase">{% if b.bedrooms %}{{ b.bedrooms }} BED{% endif %}{% if b.building_size %}{% if b.bedrooms %} · {% endif %}{{ b.building_size }}{% endif %}{% if b.price %}{% if b.bedrooms or b.building_size %} · {% endif %}{{ b.price }}{% endif %}</span>
+    <a href="{% url 'building_detail' b.slug %}" class="font-label text-label-sm uppercase tracking-widest text-light-primary underline underline-offset-4">View Details →</a>
   </footer>
 </article>
-<article data-type="canaan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
-  <div>
-    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
-      <img src="{% hero_image 'build_2' %}" alt="4-Bedroom Fully Detached Duplex" class="w-full h-full object-cover" loading="lazy">
+{% endfor %}
     </div>
-    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-      <div class="flex items-center justify-between gap-gutter-md">
-        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Canaan City · Enugu</span>
-        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
-      </div>
-      <h2 class="font-headline text-headline-md text-light-primary">4-Bedroom Fully Detached Duplex</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">229.7m² duplex with a 14.2m² boys' quarters. Outright price N100M.</p>
-    </div>
-  </div>
-  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
-    <span class="font-mono text-mono-md text-light-on-surface-variant">229.7M² · BQ 14.2M² · N100M</span>
-    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
-  </footer>
-</article>
-<article data-type="redan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
-  <div>
-    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
-      <img src="{% hero_image 'build_3' %}" alt="5-Bedroom Duplex" class="w-full h-full object-cover" loading="lazy">
-    </div>
-    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-      <div class="flex items-center justify-between gap-gutter-md">
-        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City · Obinze, Owerri</span>
-        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
-      </div>
-      <h2 class="font-headline text-headline-md text-light-primary">5-Bedroom Duplex</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">277.23sqm building on a 500sqm plot, with 25.37sqm boys' quarters and an 18sqm gate house.</p>
-    </div>
-  </div>
-  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
-    <span class="font-mono text-mono-md text-light-on-surface-variant">277.23SQM · N157M</span>
-    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
-  </footer>
-</article>
-<article data-type="redan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
-  <div>
-    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
-      <img src="{% hero_image 'build_4' %}" alt="4-Bedroom Duplex" class="w-full h-full object-cover" loading="lazy">
-    </div>
-    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-      <div class="flex items-center justify-between gap-gutter-md">
-        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City · Obinze, Owerri</span>
-        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
-      </div>
-      <h2 class="font-headline text-headline-md text-light-primary">4-Bedroom Duplex</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">234.11sqm duplex with boys' quarters and gate house.</p>
-    </div>
-  </div>
-  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
-    <span class="font-mono text-mono-md text-light-on-surface-variant">234.11SQM · N132M</span>
-    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
-  </footer>
-</article>
-<article data-type="redan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
-  <div>
-    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
-      <img src="{% hero_image 'build_5' %}" alt="4-Bedroom Bungalow" class="w-full h-full object-cover" loading="lazy">
-    </div>
-    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-      <div class="flex items-center justify-between gap-gutter-md">
-        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City · Obinze, Owerri</span>
-        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
-      </div>
-      <h2 class="font-headline text-headline-md text-light-primary">4-Bedroom Bungalow</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">177.76sqm bungalow, built for comfortable family living.</p>
-    </div>
-  </div>
-  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
-    <span class="font-mono text-mono-md text-light-on-surface-variant">177.76SQM · N85M</span>
-    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
-  </footer>
-</article>
-<article data-type="redan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
-  <div>
-    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
-      <img src="{% hero_image 'build_6' %}" alt="3-Bedroom Bungalow" class="w-full h-full object-cover" loading="lazy">
-    </div>
-    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-      <div class="flex items-center justify-between gap-gutter-md">
-        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City · Obinze, Owerri</span>
-        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
-      </div>
-      <h2 class="font-headline text-headline-md text-light-primary">3-Bedroom Bungalow</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">160.88sqm bungalow with a practical, efficient layout.</p>
-    </div>
-  </div>
-  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
-    <span class="font-mono text-mono-md text-light-on-surface-variant">160.88SQM · N72M</span>
-    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
-  </footer>
-</article>
-<article data-type="redan" class="project-card bg-light-surface-container-low border border-light-outline-variant rounded-none flex flex-col justify-between h-full">
-  <div>
-    <div class="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-high border-b border-light-outline-variant">
-      <img src="{% hero_image 'build_7' %}" alt="2-Bedroom Semi-Detached Bungalow" class="w-full h-full object-cover" loading="lazy">
-    </div>
-    <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-      <div class="flex items-center justify-between gap-gutter-md">
-        <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Redan City · Obinze, Owerri</span>
-        <span class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm uppercase">Available</span>
-      </div>
-      <h2 class="font-headline text-headline-md text-light-primary">2-Bedroom Semi-Detached Bungalow</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">269.23sqm semi-detached bungalow, an entry point into Redan City.</p>
-    </div>
-  </div>
-  <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md tabular-nums">
-    <span class="font-mono text-mono-md text-light-on-surface-variant">269.23SQM · N50.4M</span>
-    <a href="{% url 'contact' %}" class="font-label text-label-lg uppercase tracking-widest text-light-primary underline underline-offset-4">Schedule Inspection →</a>
-  </footer>
-</article>
-    </div>
+    {% else %}<p class="font-body text-body-md text-light-on-surface-variant">No buildings are listed right now. Please check back soon or contact us.</p>{% endif %}
   </div>
 </section>
 <section class="bg-stone-mid text-on-stone-mid border-b border-light-outline-variant">
@@ -265,5 +154,4 @@
   window.vxWire=wire;
 })();
 </script>
-<script>vxWire('.type-btn','data-type','.project-card','data-type','project-count',['RESIDENCE','RESIDENCES']);</script>
 {% endblock %}

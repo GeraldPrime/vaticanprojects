@@ -941,6 +941,14 @@ class Estate(models.Model):
         max_length=200, blank=True,
         help_text="Free text, e.g. 'From N2,500,000 per plot'",
     )
+    KIND_CHOICES = [('estate', 'Estate'), ('building', 'Building for sale')]
+    kind = models.CharField(max_length=10, choices=KIND_CHOICES, default='estate', db_index=True)
+    # Building-for-sale details (only used when kind == 'building')
+    bedrooms = models.CharField(max_length=30, blank=True)
+    bathrooms = models.CharField(max_length=30, blank=True)
+    building_size = models.CharField(max_length=80, blank=True, help_text="e.g. 229.7 sqm")
+    STATUS_CHOICES = [('available', 'Available'), ('reserved', 'Reserved'), ('sold', 'Sold')]
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='available')
     LAYOUT_CHOICES = [('free', 'Free writing (editor)'), ('guided', 'Guided form (boxes)')]
     layout_mode = models.CharField(max_length=10, choices=LAYOUT_CHOICES, default='free')
     # Guided form fields (used when layout_mode == 'guided')
@@ -974,6 +982,10 @@ class Estate(models.Model):
                 n += 1
             self.slug = slug
         super().save(*args, **kwargs)
+
+    @property
+    def is_building(self):
+        return self.kind == 'building'
 
     @property
     def plots_has_plan(self):
